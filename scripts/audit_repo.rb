@@ -8,6 +8,8 @@
 #   4. Every relative Markdown image path resolves to an existing file on disk
 #   5. Required 17 U.S.C. § 102(b) originality & primary sources blocks in chapters
 
+require "rexml/document"
+
 ROOT = File.expand_path("..", __dir__)
 
 def audit_markdown(path)
@@ -50,15 +52,24 @@ end
 def audit_svg(path)
   rel = path.sub("#{ROOT}/", "")
   text = File.read(path, encoding: "UTF-8")
+  # Strict XML parse validation using REXML
+  xml_ok = true
+  xml_err = nil
+  begin
+    REXML::Document.new(text)
+  rescue REXML::ParseException => e
+    xml_ok = false
+    xml_err = e.message.lines.first.to_s.strip
+  end
   # Strip XML comments and check visible text nodes for exclamation marks
   stripped = text.gsub(/<!--.*?-->/m, "")
   visible_text = stripped.scan(/<text[^>]*>(.*?)<\/text>/m).flatten.join(" ")
   bangs = visible_text.scan(/!/)
   has_bg = text.include?("<rect")
-  well_formed = text.strip.start_with?("<svg") && text.strip.end_with?("</svg>")
+  well_formed = text.strip.start_with?("<svg") && text.strip.end_with?("</svg>") && xml_ok
   total = bangs.length + (has_bg ? 0 : 1) + (well_formed ? 0 : 1)
   status = total.zero? ? "PASS" : "FAIL (#{total})"
-  puts "[#{status}] #{rel} | bytes=#{text.bytesize} | visible_bangs=#{bangs.length} | bg_rect=#{has_bg} | svg_wrapper=#{well_formed}"
+  puts "[#{status}] #{rel} | bytes=#{text.bytesize} | visible_bangs=#{bangs.length} | bg_rect=#{has_bg} | xml_valid=#{xml_ok}#{xml_err ? " (#{xml_err})" : ""}"
   total
 end
 

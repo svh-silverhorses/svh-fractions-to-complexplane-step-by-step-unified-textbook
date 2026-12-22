@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Figure 2.10 — Class 07: Fractional-Pole Non-Monic Clocks (c = 2..6)">
+  <rect width="960" height="460" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Figure 2.10 — Class 07: Fractional-Pole Non-Monic Clocks (c = 2..6)</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Non-integer poles z_p = −d/c and fractional asymptotes a/c automatically tighten clock tick counts.</text>
+
+  <!-- LEFT PANEL: ACTUAL FUNCTION GRAPH + TANGENT LINE -->
+  <rect x="24" y="72" width="464" height="366" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="96" font-family="Avenir Next, sans-serif" font-size="12.2" font-weight="700" fill="#2563eb">A. Fractional-Pole Curve (pole x = −1/2) &amp; Tangent</text>
+
+  <rect x="64.00" y="112.00" width="408.00" height="274.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1='64.00' y1='275.64' x2='472.00' y2='275.64' stroke='#64748b' stroke-width='1.3'/>
+  <line x1='244.28' y1='112.00' x2='244.28' y2='386.00' stroke='#64748b' stroke-width='1.3'/>
+  <line x1='220.56' y1='112.00' x2='220.56' y2='386.00' stroke='#be123c' stroke-width='1.6' stroke-dasharray='5 4'/>
+  <line x1='64.00' y1='256.61' x2='472.00' y2='256.61' stroke='#059669' stroke-width='1.6' stroke-dasharray='5 4'/>
+  <path d='M 64.00 259.49 L 66.27 259.54 L 68.53 259.58 L 70.80 259.63 L 73.07 259.67 L 75.33 259.72 L 77.60 259.77 L 79.87 259.82 L 82.13 259.87 L 84.40 259.93 L 86.67 259.98 L 88.93 260.04 L 91.20 260.10 L 93.47 260.16 L 95.73 260.23 L 98.00 260.29 L 100.27 260.36 L 102.53 260.44 L 104.80 260.51 L 107.07 260.59 L 109.33 260.67 L 111.60 260.75 L 113.87 260.84 L 116.13 260.93 L 118.40 261.03 L 120.67 261.13 L 122.93 261.23 L 125.20 261.34 L 127.47 261.46 L 129.73 261.58 L 132.00 261.71 L 134.27 261.84 L 136.53 261.98 L 138.80 262.13 L 141.07 262.29 L 143.33 262.46 L 145.60 262.63 L 147.87 262.82 L 150.13 263.02 L 152.40 263.23 L 154.67 263.46 L 156.93 263.71 L 159.20 263.97 L 161.47 264.25 L 163.73 264.55 L 166.00 264.88 L 168.27 265.24 L 170.53 265.63 L 172.80 266.06 L 175.07 266.53 L 177.33 267.05 L 179.60 267.63 L 181.87 268.28 L 184.13 269.00 L 186.40 269.82 L 188.67 270.76 L 190.93 271.85 L 193.20 273.11 L 195.47 274.60 L 197.73 276.39 L 200.00 278.57 L 202.27 281.29 L 204.53 284.78 L 206.80 289.42 L 209.07 295.89 L 211.33 305.54 L 213.60 321.48' fill='none' stroke='#2563eb' stroke-width='2.6'/>
+      <path d='M 227.20 188.65 L 229.47 205.95 L 231.73 216.22 L 234.00 223.03 L 236.27 227.88 L 238.53 231.50 L 240.80 234.31 L 243.07 236.56 L 245.33 238.39 L 247.60 239.92 L 249.87 241.21 L 252.13 242.32 L 254.40 243.27 L 256.67 244.11 L 258.93 244.85 L 261.20 245.51 L 263.47 246.09 L 265.73 246.62 L 268.00 247.10 L 270.27 247.53 L 272.53 247.93 L 274.80 248.29 L 277.07 248.62 L 279.33 248.93 L 281.60 249.22 L 283.87 249.48 L 286.13 249.73 L 288.40 249.96 L 290.67 250.17 L 292.93 250.37 L 295.20 250.56 L 297.47 250.74 L 299.73 250.91 L 302.00 251.07 L 304.27 251.22 L 306.53 251.36 L 308.80 251.50 L 311.07 251.62 L 313.33 251.75 L 315.60 251.86 L 317.87 251.97 L 320.13 252.08 L 322.40 252.18 L 324.67 252.28 L 326.93 252.37 L 329.20 252.46 L 331.47 252.54 L 333.73 252.62 L 336.00 252.70 L 338.27 252.78 L 340.53 252.85 L 342.80 252.92 L 345.07 252.99 L 347.33 253.05 L 349.60 253.11 L 351.87 253.17 L 354.13 253.23 L 356.40 253.29 L 358.67 253.34 L 360.93 253.40 L 363.20 253.45 L 365.47 253.50 L 367.73 253.54 L 370.00 253.59 L 372.27 253.64 L 374.53 253.68 L 376.80 253.72 L 379.07 253.76 L 381.33 253.80 L 383.60 253.84 L 385.87 253.88 L 388.13 253.92 L 390.40 253.95 L 392.67 253.99 L 394.93 254.02 L 397.20 254.06 L 399.47 254.09 L 401.73 254.12 L 404.00 254.15 L 406.27 254.18 L 408.53 254.21 L 410.80 254.24 L 413.07 254.27 L 415.33 254.29 L 417.60 254.32 L 419.87 254.35 L 422.13 254.37 L 424.40 254.40 L 426.67 254.42 L 428.93 254.45 L 431.20 254.47 L 433.47 254.49 L 435.73 254.51 L 438.00 254.54 L 440.27 254.56 L 442.53 254.58 L 444.80 254.60 L 447.07 254.62 L 449.33 254.64 L 451.60 254.66 L 453.87 254.68 L 456.13 254.70 L 458.40 254.71 L 460.67 254.73 L 462.93 254.75 L 465.20 254.77 L 467.47 254.78 L 469.73 254.80 L 472.00 254.82' fill='none' stroke='#2563eb' stroke-width='2.6'/>
+  
+  <path d='M 90.23 114.01 L 428.29 385.18' fill='none' stroke='#be123c' stroke-width='2.3'/>
+  <circle cx='291.72' cy='250.27' r='4.8' fill='#ffffff' stroke='#0f172a' stroke-width='2.1'/>
+  <circle cx="244.28" cy="237.58" r="5.3" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+
+  <rect x="42" y="396" width="428" height="30" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+  <text x="256" y="415" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.3" font-weight="700" fill="#9f1239">CLK-2425: g(x) = 1/2 + 1/4/(x + 1/2)  |  T₀: y = 1 - 1x</text>
+
+  <!-- RIGHT PANEL: CALIBRATED ARGAND CLOCK + SPEC CARDS -->
+  <rect x="504" y="72" width="432" height="366" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="522" y="96" font-family="Avenir Next, sans-serif" font-size="12.2" font-weight="700" fill="#047857">B. High-Resolution Fractional Clock</text>
+
+  <circle cx="618.00" cy="248.00" r="82.00" fill="#fafcff" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="618.00" cy="248.00" r="54.00" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1='618.00' y1='172.00' x2='618.00' y2='162.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='624.89' y1='169.30' x2='625.32' y2='164.32' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='631.72' y1='170.20' x2='632.59' y2='165.28' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='638.45' y1='171.69' x2='639.74' y2='166.86' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='645.02' y1='173.76' x2='646.73' y2='169.07' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='651.39' y1='176.40' x2='653.50' y2='171.87' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='656.00' y1='182.18' x2='661.00' y2='173.52' stroke='#475569' stroke-width='1.3'/>
+      <line x1='663.31' y1='183.29' x2='666.18' y2='179.19' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='668.78' y1='187.48' x2='671.99' y2='183.65' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='673.86' y1='192.14' x2='677.40' y2='188.60' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='678.52' y1='197.22' x2='682.35' y2='194.01' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='682.71' y1='202.69' x2='686.81' y2='199.82' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='683.82' y1='210.00' x2='692.48' y2='205.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='689.60' y1='214.61' x2='694.13' y2='212.50' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='692.24' y1='220.98' x2='696.93' y2='219.27' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='694.31' y1='227.55' x2='699.14' y2='226.26' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='695.80' y1='234.28' x2='700.72' y2='233.41' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='696.70' y1='241.11' x2='701.68' y2='240.68' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='694.00' y1='248.00' x2='704.00' y2='248.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='696.70' y1='254.89' x2='701.68' y2='255.32' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='695.80' y1='261.72' x2='700.72' y2='262.59' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='694.31' y1='268.45' x2='699.14' y2='269.74' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='692.24' y1='275.02' x2='696.93' y2='276.73' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='689.60' y1='281.39' x2='694.13' y2='283.50' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='683.82' y1='286.00' x2='692.48' y2='291.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='682.71' y1='293.31' x2='686.81' y2='296.18' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='678.52' y1='298.78' x2='682.35' y2='301.99' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='673.86' y1='303.86' x2='677.40' y2='307.40' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='668.78' y1='308.52' x2='671.99' y2='312.35' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='663.31' y1='312.71' x2='666.18' y2='316.81' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='656.00' y1='313.82' x2='661.00' y2='322.48' stroke='#475569' stroke-width='1.3'/>
+      <line x1='651.39' y1='319.60' x2='653.50' y2='324.13' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='645.02' y1='322.24' x2='646.73' y2='326.93' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='638.45' y1='324.31' x2='639.74' y2='329.14' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='631.72' y1='325.80' x2='632.59' y2='330.72' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='624.89' y1='326.70' x2='625.32' y2='331.68' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='618.00' y1='324.00' x2='618.00' y2='334.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='611.11' y1='326.70' x2='610.68' y2='331.68' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='604.28' y1='325.80' x2='603.41' y2='330.72' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='597.55' y1='324.31' x2='596.26' y2='329.14' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='590.98' y1='322.24' x2='589.27' y2='326.93' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='584.61' y1='319.60' x2='582.50' y2='324.13' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='580.00' y1='313.82' x2='575.00' y2='322.48' stroke='#475569' stroke-width='1.3'/>
+      <line x1='572.69' y1='312.71' x2='569.82' y2='316.81' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='567.22' y1='308.52' x2='564.01' y2='312.35' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='562.14' y1='303.86' x2='558.60' y2='307.40' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='557.48' y1='298.78' x2='553.65' y2='301.99' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='553.29' y1='293.31' x2='549.19' y2='296.18' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='552.18' y1='286.00' x2='543.52' y2='291.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='546.40' y1='281.39' x2='541.87' y2='283.50' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='543.76' y1='275.02' x2='539.07' y2='276.73' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='541.69' y1='268.45' x2='536.86' y2='269.74' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='540.20' y1='261.72' x2='535.28' y2='262.59' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='539.30' y1='254.89' x2='534.32' y2='255.32' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='542.00' y1='248.00' x2='532.00' y2='248.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='539.30' y1='241.11' x2='534.32' y2='240.68' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='540.20' y1='234.28' x2='535.28' y2='233.41' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='541.69' y1='227.55' x2='536.86' y2='226.26' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='543.76' y1='220.98' x2='539.07' y2='219.27' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='546.40' y1='214.61' x2='541.87' y2='212.50' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='552.18' y1='210.00' x2='543.52' y2='205.00' stroke='#475569' stroke-width='1.3'/>
+      <line x1='553.29' y1='202.69' x2='549.19' y2='199.82' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='557.48' y1='197.22' x2='553.65' y2='194.01' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='562.14' y1='192.14' x2='558.60' y2='188.60' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='567.22' y1='187.48' x2='564.01' y2='183.65' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='572.69' y1='183.29' x2='569.82' y2='179.19' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='580.00' y1='182.18' x2='575.00' y2='173.52' stroke='#475569' stroke-width='1.3'/>
+      <line x1='584.61' y1='176.40' x2='582.50' y2='171.87' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='590.98' y1='173.76' x2='589.27' y2='169.07' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='597.55' y1='171.69' x2='596.26' y2='166.86' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='604.28' y1='170.20' x2='603.41' y2='165.28' stroke='#cbd5e1' stroke-width='0.75'/>
+      <line x1='611.11' y1='169.30' x2='610.68' y2='164.32' stroke='#cbd5e1' stroke-width='0.75'/>
+  <line x1="618.00" y1="248.00" x2="639.22" y2="168.79" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <line x1="618.00" y1="248.00" x2="646.05" y2="170.95" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="618.00" y1="248.00" x2="659.00" y2="176.99" stroke="#2563eb" stroke-width="2.8"/>
+  <line x1="634.75" y1="162.99" x2="683.25" y2="190.99" stroke="#be123c" stroke-width="2.2" stroke-dasharray="4 2.5"/>
+  <circle cx="618.00" cy="248.00" r="4" fill="#0f172a"/>
+  <circle cx="646.05" cy="170.95" r="4.6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="659.00" cy="176.99" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+
+  <rect x="572.00" y="232.00" width="92" height="32" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="618.00" y="246.00" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#2563eb">12:48 Clock</text>
+  <text x="618.00" y="258.00" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#334155">72 ticks</text>
+
+  <!-- Metric Cards neatly stacked on right side of Panel B (x: 734..920) -->
+  <rect x="734" y="116" width="186" height="82" rx="9" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="746" y="135" font-family="Avenir Next, sans-serif" font-size="10.2" font-weight="700" fill="#0369a1">Singularity &amp; Slope</text>
+  <text x="746" y="152" font-family="SF Mono, monospace" font-size="8.8" fill="#0c4a6e">Pole: -1/2 · Asym: 1/2</text>
+  <text x="746" y="167" font-family="SF Mono, monospace" font-size="8.8" fill="#0c4a6e">Hole: (1, 2/3)</text>
+  <text x="746" y="182" font-family="SF Mono, monospace" font-size="8.8" font-weight="700" fill="#be123c">g′(0)=-1 · g″(0)=4</text>
+
+  <rect x="734" y="210" width="186" height="82" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="746" y="229" font-family="Avenir Next, sans-serif" font-size="10.2" font-weight="700" fill="#047857">Argand &amp; Fractile</text>
+  <text x="746" y="246" font-family="SF Mono, monospace" font-size="8.8" fill="#065f46">Spoke: 1/4 (30°)</text>
+  <text x="746" y="261" font-family="SF Mono, monospace" font-size="8.8" fill="#065f46">F* = 0.667 · z* = +0.43</text>
+  <text x="746" y="276" font-family="SF Mono, monospace" font-size="8.8" fill="#065f46">R_iso = 0.50</text>
+
+  <rect x="734" y="304" width="186" height="72" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="746" y="323" font-family="Avenir Next, sans-serif" font-size="10.2" font-weight="700" fill="#6d28d9">Extended Plane Φ</text>
+  <text x="746" y="340" font-family="SF Mono, monospace" font-size="8.8" fill="#4c1d95">Unroll: Re(w) = 3/4</text>
+  <text x="746" y="355" font-family="SF Mono, monospace" font-size="8.8" fill="#4c1d95">Fixed: 0.71, -0.71</text>
+
+  <rect x="522" y="396" width="398" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="721" y="415" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">Volume 07 holds 404 verified clocks in this exact classification</text>
+</svg>
