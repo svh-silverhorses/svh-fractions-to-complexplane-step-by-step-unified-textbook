@@ -1,0 +1,20 @@
+# macOS & Editor Noise
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.swp
+*.swo
+*~
+
+# Local QA previews & temporary artifacts
+_qa_preview.html
+*.tmp
+*.log
+
+# Never commit tokens, API keys, or local env files
+.env
+.env.*
+*.pem
+*.key
+github_token*
