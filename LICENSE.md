@@ -1,6 +1,6 @@
 # License & Intellectual Property Notice
 
-**Project:** SVH Unified Textbook — *Fractions, Direct Proportionality, and the Argand Circle on $\Phi$*  
+**Project:** SVH Unified Textbook — *Fractions, Direct Proportionality, and the Argand Circle on Φ*  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 **Year:** 2026  
 

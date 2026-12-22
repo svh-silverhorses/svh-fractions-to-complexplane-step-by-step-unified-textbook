@@ -76,6 +76,10 @@ def fmt_rat(r)
   r.denominator == 1 ? r.numerator.to_s : "#{r.numerator}/#{r.denominator}"
 end
 
+def fmt_rat_uni(r)
+  fmt_rat(r).gsub("-", "−")
+end
+
 def fmt_rat_latex(r)
   r = Rational(r)
   if r.denominator == 1
@@ -112,6 +116,10 @@ def fmt_poly(a, b, c)
   terms.empty? ? "0" : terms.join
 end
 
+def fmt_poly_uni(a, b, c)
+  fmt_poly(a, b, c).gsub("x^2", "x²").gsub("-", "−")
+end
+
 def fmt_mixed_latex(a, b, c, d)
   # Flat, non-nested mixed form: a/c + (bc - ad) / (c*(cx + d))
   asym = Rational(a, c)
@@ -145,6 +153,22 @@ def fmt_mixed_plain(a, b, c, d)
   end
 end
 
+def fmt_mixed_uni(a, b, c, d)
+  asym = Rational(a, c)
+  r_num = b * c - a * d
+  g = r_num.abs.gcd(c)
+  p_num = r_num / g
+  p_den = c / g
+  lin = (c == 1 ? "x" : "#{c}x") + (d > 0 ? " + #{d}" : " − #{d.abs}")
+  den_str = p_den == 1 ? "(#{lin})" : "(#{p_den}(#{lin}))"
+  frac = "#{p_num.abs}/#{den_str}"
+  if asym == 0
+    p_num > 0 ? frac : "−#{frac}"
+  else
+    "#{fmt_rat_uni(asym)} #{p_num > 0 ? '+' : '−'} #{frac}"
+  end
+end
+
 def fmt_tangent_latex(y0, m0)
   y_str = fmt_rat_latex(y0)
   m_sign = m0 >= 0 ? "+" : "-"
@@ -153,16 +177,36 @@ def fmt_tangent_latex(y0, m0)
   "y = #{y_str} #{m_sign} #{m_str}x"
 end
 
+def fmt_tangent_uni(y0, m0)
+  y_str = fmt_rat_uni(y0)
+  m_sign = m0 >= 0 ? "+" : "−"
+  m_abs = m0.abs
+  m_str =
+    if m_abs == 1
+      ""
+    elsif m_abs.denominator == 1
+      m_abs.numerator.to_s
+    else
+      "(#{m_abs.numerator}/#{m_abs.denominator})"
+    end
+  "y = #{y_str} #{m_sign} #{m_str}x"
+end
+
 def fmt_fixed_pts(a, b, c, d)
   aa = c.to_f; bb = (d - a).to_f; cc = -b.to_f
   disc = bb * bb - 4.0 * aa * cc
   if disc.abs < 1e-12
-    format("%.2f (dbl)", -bb / (2.0 * aa))
+    val = (-bb / (2.0 * aa)) + 0.0
+    format("%.2f (dbl)", val)
   elsif disc > 0
     s = Math.sqrt(disc)
-    format("%.2f, %.2f", (-bb + s) / (2.0 * aa), (-bb - s) / (2.0 * aa))
+    r1 = ((-bb + s) / (2.0 * aa)) + 0.0
+    r2 = ((-bb - s) / (2.0 * aa)) + 0.0
+    format("%.2f, %.2f", r1, r2)
   else
-    format("%.2f ± %.2fi", -bb / (2.0 * aa), Math.sqrt(-disc) / (2.0 * aa))
+    re = (-bb / (2.0 * aa)) + 0.0
+    im = (Math.sqrt(-disc) / (2.0 * aa)) + 0.0
+    format("%.2f ± %.2fi", re, im)
   end
 end
 
@@ -250,13 +294,16 @@ def build_entry(cls_id, cls_name, a, b, c, d, r, note = "")
     a: a, b: b, c: c, d: d, r: r,
     n2: n2, n1: n1, n0: n0, d2: d2, d1: d1, d0: d0,
     unred_str: "(#{fmt_poly(n2, n1, n0)}) / (#{fmt_poly(d2, d1, d0)})",
+    unred_uni: "(#{fmt_poly_uni(n2, n1, n0)}) / (#{fmt_poly_uni(d2, d1, d0)})",
     unred_latex: "\\frac{#{fmt_poly(n2, n1, n0)}}{#{fmt_poly(d2, d1, d0)}}",
     mixed_latex: fmt_mixed_latex(a, b, c, d),
     mixed_plain: fmt_mixed_plain(a, b, c, d),
+    mixed_uni: fmt_mixed_uni(a, b, c, d),
     asym: asym, pole: pole, k_res: k_res,
     y_hole: y_hole, g0: g0, gp0: gp0, gpp0: gpp0,
     tangent_latex: fmt_tangent_latex(g0, gp0),
     tangent_plain: "y = #{fmt_rat(g0)} #{gp0 >= 0 ? '+' : '-'} #{fmt_rat(gp0.abs)}x",
+    tangent_uni: fmt_tangent_uni(g0, gp0),
     r_iso: r_iso, unroll_re: unroll_re,
     fixed_str: fmt_fixed_pts(a, b, c, d),
     k_mult: k_mult, outer_m: outer_m, inner_n: inner_n,
@@ -938,7 +985,7 @@ INTERLUDES = [
   },
   {
     topic: "Euler's Number $e$ & Continuous Clock Compounding",
-    body: "Where does Euler's number $e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n \\approx 2.7182818$ hide inside rational Argand clocks? Two places at once. First, stepping around a clock multiplicatively by tiny increments $H = r(1 + \\frac{\\alpha}{n})^n$ approaches smooth exponential growth $r e^{\\alpha}$ — and along imaginary steps $i\\theta/n$, it traces the exact unit Argand circle $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$. Second, the rational fraction $\\frac{2 + x}{2 - x}$ (Class 06) matches $e^x$, its tangent line $y = 1 + x$, and its curvature $y''(0) = 1$ at the origin, while $e^{-z^2/2}$ powers the Normal bell curve converting Newsvendor critical fractiles $F^*$ into safety-stock $z^*$."
+    body: "Where does Euler's number $e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n \\approx 2.7182818$ hide inside rational Argand clocks? Two places at once. First, stepping around a clock multiplicatively by tiny increments $H = r(1 + \\frac{\\alpha}{n})^n$ approaches smooth exponential growth $r e^{\\alpha}$ — and along imaginary steps $i\\theta/n$, it traces the exact unit Argand circle $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$. Second, the rational fraction $\\frac{2 + x}{2 - x}$ (Class 06) matches $e^x$, its tangent line $y = 1 + x$, and its curvature $y''(0) = 1$ at the origin, while $e^{-z^2/2}$ powers the Normal bell curve converting Newsvendor critical fractiles $F^{\\ast}$ into safety-stock $z^{\\ast}$."
   },
   {
     topic: "Reading Graphs of Actual Rational Functions",
@@ -984,10 +1031,10 @@ CLASSES.each_with_index do |cinfo, cidx|
     lines << "> **Teaching Commentary — #{interlude[:topic]}:**  "
     lines << "> #{interlude[:body]}"
     lines << ""
-    lines << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^* \\;/\\; z^*$ | Line $\\mathrm{Re}(w)$ | Fixed Points |"
+    lines << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\\ast} \\;/\\; z^{\\ast}$ | Line $\\mathrm{Re}(w)$ | Fixed Points |"
     lines << "| :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
     chunk.each do |e|
-      lines << "| `CLK-#{e[:id]}` | $#{e[:unred_latex]}$ | $#{e[:mixed_latex]}$ | $(#{e[:r]},\\; #{fmt_rat_latex(e[:y_hole])})$ | $#{fmt_rat_latex(e[:pole])}$ | $#{e[:tangent_latex]}$ | **#{e[:clock_scale]}** | #{e[:total_ticks]} | `#{e[:origin_spoke]}` (#{format('%.0f', e[:origin_deg])}°) | #{format('%.3f', e[:f_star].to_f)} / #{format('%+.2f', e[:z_star])} | $#{fmt_rat_latex(e[:unroll_re])}$ | #{e[:fixed_str]} |"
+      lines << "| `CLK-#{e[:id]}` | #{e[:unred_uni]} | #{e[:mixed_uni]} | (#{fmt_rat_uni(e[:r])}, #{fmt_rat_uni(e[:y_hole])}) | #{fmt_rat_uni(e[:pole])} | #{e[:tangent_uni]} | **#{e[:clock_scale]}** | #{e[:total_ticks]} | `#{e[:origin_spoke]}` (#{format('%.0f', e[:origin_deg])}°) | #{format('%.3f', e[:f_star].to_f)} / #{format('%+.2f', e[:z_star])} | #{fmt_rat_uni(e[:unroll_re])} | #{e[:fixed_str]} |"
     end
     lines << ""
   end
@@ -1009,7 +1056,7 @@ end
 ch2 = []
 ch2 << "# Chapter 2 — Eleven Rational-Function Classifications & The 4,444-Clock Critical-Fractile Atlas"
 ch2 << ""
-ch2 << "*An Illustrated Teaching Tour Across 11 Distinct Single-Variable Rational Classifications — Interleaving Function Graphs, Calibrated Argand Clocks, Tangent Lines, Derivatives, Euler's Number $e$, and 4,444 Machine-Verified Rational Clocks (`CLK-0001` through `CLK-4444`)*"
+ch2 << "> **Atlas Scope:** An illustrated teaching tour across 11 distinct single-variable rational classifications — interleaving function graphs, calibrated Argand clocks, tangent lines, derivatives, Euler's number $e$, and 4,444 machine-verified rational clocks (`CLK-0001` through `CLK-4444`)."
 ch2 << ""
 ch2 << "> **Series:** SVH ✧ Silver Horses — ⚜ The Philosophers  "
 ch2 << "> **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  "
@@ -1024,7 +1071,7 @@ ch2 << "## 2.1 Why Split 4,444 Rational Functions Into Eleven Illustrated Classi
 ch2 << ""
 ch2 << "Memorizing algebraic formulas in isolation rarely builds lasting intuition. What transforms a student into a confident mathematical thinker is **seeing how one family's geometry mutates into the next** as you shift a pole, flip a residue sign, lift an asymptote, approximate Euler's number $e^x$, or lock a trace-zero involution onto a circle."
 ch2 << ""
-ch2 << "In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating teaching commentaries** (cycling through **tangent lines**, **derivatives**, **Euler's number $e$**, **actual function graphs**, **clock tick calibration**, and **complex-plane fractals**) directly across all **11 classifications**. Each classification opens with its own illustrated two-panel diagram, a clear plain-English teaching note, a 6-row showcase table right here in Chapter 2, and a direct link to its complete **404-entry Volume** (`Vol_01` through `Vol_11`, totaling $11 \\times 404 = 4{,}444$ clocks — kept cleanly modular so every single table renders instantaneously with full LaTeX on GitHub)."
+ch2 << "In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating teaching commentaries** (cycling through **tangent lines**, **derivatives**, **Euler's number $e$**, **actual function graphs**, **clock tick calibration**, and **complex-plane fractals**) directly across all **11 classifications**. Each classification opens with its own illustrated two-panel diagram, a clear plain-English teaching note, a 6-row LaTeX showcase table right here in Chapter 2, and a direct link to its complete **404-entry Volume** (`Vol_01` through `Vol_11`, totaling $11 \\times 404 = 4{,}444$ clocks — kept cleanly modular with LaTeX commentaries and crisp Unicode catalog tables so every single volume loads instantaneously on GitHub without exceeding GitHub's per-page MathJax cap)."
 ch2 << ""
 ch2 << "### Quick Navigation Across All 11 Volumes (`CLK-0001` – `CLK-4444`)"
 ch2 << ""
@@ -1032,7 +1079,7 @@ ch2 << "| Volume | Entries | Rational Classification | Signature Property | Comp
 ch2 << "| :---: | :---: | :--- | :--- | :--- |"
 sig_notes = [
   "Concave-up right branch ($A = 1, K \\gt 0$); includes Ch.1 flagships `12:72` & `12:60`",
-  "Concave-down probability $\\phi(x) \\in [0, 1)$ feeding Normal $z^*$",
+  "Concave-down probability $\\phi(x) \\in [0, 1)$ feeding Normal $z^{\\ast}$",
   "Vertical staircase ($A = 2..7$); identical slope profile, rotated asymptote spoke",
   "Rising Michaelis–Menten saturation ceilings ($A = 2..7, K \\lt 0$)",
   "Pole on positive axis ($z_p \\gt 0$); reversed origin concavity $g''(0)$",
@@ -1055,7 +1102,7 @@ ch2 << "![Figure 2.2: Paired Cartesian hyperbolas and exact origin tangent lines
 ch2 << ""
 ch2 << "![Figure 2.3: Quantitative atlas of all 4,444 verified rational critical-fractile clocks](../figures/fig_10_4444_critical_fractile_atlas_distribution.svg)"
 ch2 << ""
-ch2 << "*Figures 2.1–2.3 give the bird's-eye map across all 4,444 verified clocks: representative calibrated Argand wheels (Fig. 2.1), their paired Cartesian tangent graphs (Fig. 2.2), and all 4,444 clocks plotted along the Normal critical-fractile curve $z^* = \\Phi_{\\text{norm}}^{-1}(F^*)$ alongside their top 9 outer tick counts (Fig. 2.3).*"
+ch2 << "> **Figures 2.1–2.3:** The bird's-eye map across all 4,444 verified clocks — representative calibrated Argand wheels (Fig. 2.1), their paired Cartesian tangent graphs (Fig. 2.2), and all 4,444 clocks plotted along the Normal critical-fractile curve $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$ alongside their top 9 outer tick counts (Fig. 2.3)."
 ch2 << ""
 ch2 << "---"
 ch2 << ""
@@ -1068,7 +1115,7 @@ class_commentaries = [
   ],
   [
     "Euler's Number $e$ Inside the Normal Bell Curve & Diminishing Derivatives",
-    "In Class 02, flipping $K$ from positive to negative turns our hyperbola into the **Newsvendor critical fractile** $\\phi(x) = 1 - \\frac{\\kappa}{x + m} \\in [0, 1)$. Now $g''(x) \\lt 0$ (concave down), so every tangent line sits strictly **above** the curve. Notice how **Euler's number $e \\approx 2.71828$** steps straight onto center stage here: converting the rational fractile $F^* = \\phi(x)$ into safety-stock standard deviations $z^* = \\Phi_{\\text{norm}}^{-1}(F^*)$ integrates the Gaussian bell density $\\frac{1}{\\sqrt{2\\pi}} e^{-t^2/2}$. Because $\\phi'(x) = \\frac{\\kappa}{(x+m)^2}$ collapses rapidly as $x$ increases, every extra percentage point near $99\\%$ demands exponentially steeper shortage-cost ratios."
+    "In Class 02, flipping $K$ from positive to negative turns our hyperbola into the **Newsvendor critical fractile** $\\phi(x) = 1 - \\frac{\\kappa}{x + m} \\in [0, 1)$. Now $g''(x) \\lt 0$ (concave down), so every tangent line sits strictly **above** the curve. Notice how **Euler's number $e \\approx 2.71828$** steps straight onto center stage here: converting the rational fractile $F^{\\ast} = \\phi(x)$ into safety-stock standard deviations $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$ integrates the Gaussian bell density $\\frac{1}{\\sqrt{2\\pi}} e^{-t^2/2}$. Because $\\phi'(x) = \\frac{\\kappa}{(x+m)^2}$ collapses rapidly as $x$ increases, every extra percentage point near $99\\%$ demands exponentially steeper shortage-cost ratios."
   ],
   [
     "Reading Actual Function Graphs — Vertical Shifts vs. Invariant Slopes",
@@ -1122,13 +1169,13 @@ CLASSES.each_with_index do |cinfo, idx|
   ch2 << ""
   ch2 << "**Showcase Sample (6 of 404 Verified Clocks in This Classification):**"
   ch2 << ""
-  ch2 << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \\;/\\; z^*$ | Line $\\mathrm{Re}(w)$ |"
+  ch2 << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\\ast} \\;/\\; z^{\\ast}$ | Line $\\mathrm{Re}(w)$ |"
   ch2 << "| :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |"
   # Pick 6 evenly spread representative rows (first 3 + 3 across the 404 range)
   sample_indices = [0, 1, 2, 134, 268, 403]
   sample_indices.each do |si|
     e = rows[si]
-    ch2 << "| `CLK-#{e[:id]}` | $#{e[:unred_latex]}$ | $#{e[:mixed_latex]}$ | $(#{e[:r]},\\; #{fmt_rat_latex(e[:y_hole])})$ | $#{fmt_rat_latex(e[:pole])}$ | $#{e[:tangent_latex]}$ | **#{e[:clock_scale]}** | #{e[:total_ticks]} | #{format('%.3f', e[:f_star].to_f)} / #{format('%+.2f', e[:z_star])} | $#{fmt_rat_latex(e[:unroll_re])}$ |"
+    ch2 << "| `CLK-#{e[:id]}` | $#{e[:unred_latex]}$ | $#{e[:mixed_latex]}$ | (#{fmt_rat_uni(e[:r])}, #{fmt_rat_uni(e[:y_hole])}) | #{fmt_rat_uni(e[:pole])} | $#{e[:tangent_latex]}$ | **#{e[:clock_scale]}** | #{e[:total_ticks]} | #{format('%.3f', e[:f_star].to_f)} / #{format('%+.2f', e[:z_star])} | #{fmt_rat_uni(e[:unroll_re])} |"
   end
   ch2 << ""
   ch2 << "**Open All 404 Verified Clocks in This Classification:** [`appendix_4444/#{cinfo[:slug]}.md`](../appendix_4444/#{cinfo[:slug]}.md) (`CLK-#{rows.first[:id]}` – `CLK-#{rows.last[:id]}`)"
