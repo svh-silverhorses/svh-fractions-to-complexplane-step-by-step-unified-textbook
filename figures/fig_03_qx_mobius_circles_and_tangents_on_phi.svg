@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" role="img" aria-label="Mobius concentric circle images and Apollonius ratio circles with explicit circle tangent lines for g(z) = 1 + 2/(z + 1)">
   <rect width="980" height="510" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.3 — Argand Circles &amp; Circle Tangent Lines on Φ for g(z) = (z + 3)/(z + 1)</text>
-  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Unit circle |z| = 1 unrolls into Re(w) = 2; concentric images carry orthogonal tangents. Right: Apollonius circles with rim tangents.</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Unit circle |z| = 1 unrolls into Re(w) = 2; concentric images carry orthogonal tangents. Right: Apollonius circles with Bezel-Barrier Tangents.</text>
 
   <!-- LEFT PANEL: w-PLANE MOBIUS IMAGES + CIRCLE TANGENTS -->
   <rect x="24" y="72" width="474" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
@@ -74,7 +74,7 @@
 
   <!-- RIGHT PANEL: APOLLONIUS CIRCLES FOR g(z) + EXPLICIT TANGENTS -->
   <rect x="514" y="72" width="442" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Apollonius Circles |(z + 3)/(z + 1)| = k &amp; Rim Tangents</text>
+  <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Apollonius Circles |(z + 3)/(z + 1)| = k &amp; Bezel-Barrier Tan</text>
 
   <!-- Real axis & k=1 vertical bisector Re(z) = -2 -->
   <line x1="532" y1="262.00" x2="938" y2="262.00" stroke="#64748b" stroke-width="1.4"/>
@@ -106,11 +106,11 @@
   <!-- Labels -->
   <rect x="530" y="116" width="136" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
   <text x="598" y="130" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#047857">k = 0.5 Circle</text>
-  <text x="598" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.7" fill="#065f46">+ Rim Tangent Line</text>
+  <text x="598" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" fill="#065f46">+ Bezel-Barrier Tan</text>
 
   <rect x="802" y="116" width="138" height="32" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
   <text x="871" y="130" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#be123c">k = 2.0 Circle</text>
-  <text x="871" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.7" fill="#881337">+ Rim Tangent Line</text>
+  <text x="871" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" fill="#881337">+ Bezel-Barrier Tan</text>
 
   <rect x="681" y="388" width="108" height="22" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
   <text x="735" y="403" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.3" font-weight="700" fill="#0f172a">k = 1: Re = −2</text>

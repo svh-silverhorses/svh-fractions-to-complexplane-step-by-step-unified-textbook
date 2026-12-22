@@ -891,19 +891,19 @@ end
 class_svg_specs = [
   [1,  "Figure 2.4 — Class 01: Unit-Asymptote Positive-Residue Hyperbola & Clock",
        "Concave-up right branch (g″ > 0) keeps crimson tangent line strictly underneath the hyperbola.",
-       "A. Graph of CLK-0001: f(x) = 1 + 1/(x + 2) & Tangent", "B. Calibrated 12 : 72 Clock & Rim Tangent", nil],
+       "A. Graph of CLK-0001: f(x) = 1 + 1/(x + 2) & Tangent", "B. Calibrated 12 : 72 Clock & Bezel-Barrier Tan", nil],
   [2,  "Figure 2.5 — Class 02: Newsvendor Critical Fractiles & Normal Bell Bridge",
        "Concave-down fractile curve φ(x) = x/(x + 1) lies strictly below its tangent line as x = c_u/c_o grows.",
        "A. Newsvendor Fractile φ(x) = 1 − 1/(x + 1) & Tangent", "B. Critical-Fractile Argand Clock (z* = 0)", :newsvendor],
   [3,  "Figure 2.6 — Class 03: Multi-Asymptote Positive-Floor Staircase (A = 2..7)",
        "Raising asymptote A shifts the entire hyperbola vertically while preserving identical derivative slopes.",
-       "A. Stacked Floor Curves (A = 2, 3, 4) & Tangent T₀", "B. Elevated-Asymptote Clock & Rim Tangent", :staircase],
+       "A. Stacked Floor Curves (A = 2, 3, 4) & Tangent T₀", "B. Elevated-Asymptote Clock & Bezel-Barrier Tan", :staircase],
   [4,  "Figure 2.7 — Class 04: Saturation Ceiling & Kinetics Curves (A = 2..7, K < 0)",
        "Rising Michaelis–Menten-style saturation curves flatten sharply as slope g′(x) decays as 1/(x − p)².",
-       "A. Saturation Ceiling Curves (A = 2, 3, 4) & Tangent", "B. Ceiling-Asymptote Clock & Rim Tangent", :saturation],
+       "A. Saturation Ceiling Curves (A = 2, 3, 4) & Tangent", "B. Ceiling-Asymptote Clock & Bezel-Barrier Tan", :saturation],
   [5,  "Figure 2.8 — Class 05: Positive-Pole Mirror Clocks (z_pole > 0)",
        "Moving the pole right of zero flips origin concavity g″(0), switching which side the tangent line hugs.",
-       "A. Positive-Pole Hyperbola (pole x = +1) & Tangent", "B. Mirror-Pole Clock & Rim Tangent", nil],
+       "A. Positive-Pole Hyperbola (pole x = +1) & Tangent", "B. Mirror-Pole Clock & Bezel-Barrier Tan", nil],
   [6,  "Figure 2.9 — Class 06: Euler's Number e & Padé Rational Approximant (2+x)/(2−x)",
        "The [1/1] Padé fraction matches eˣ, tangent y = 1 + x, AND curvature g″(0) = 1 at x = 0.",
        "A. True y = eˣ (green) vs. Padé (2+x)/(2−x) & Tangent", "B. Cayley-Euler Argand Clock (|w| = 1)", :euler_e],
@@ -1043,8 +1043,8 @@ def build_fig_00_reader_guide
     t_pts << [sx.call(tx), sy.call(ty)] if ty >= ymin && ty <= ymax
   end
 
-  # Mini 12:60 Argand Clock centered at (508, 374), ro=76, ri=50, 72 ticks (5 deg each)
-  cx = 508.0; cy = 374.0; ro = 76.0; ri = 50.0
+  # Mini 12:60 Argand Clock centered at (500, 374), ro=75, ri=49, 72 ticks (5 deg each)
+  cx = 500.0; cy = 374.0; ro = 75.0; ri = 49.0
   pt = ->(deg, rad) { a = deg * Math::PI / 180.0; [cx + rad * Math.sin(a), cy - rad * Math.cos(a)] }
   ticks_svg = (0...72).map do |t|
     deg = t * 5.0
@@ -1190,8 +1190,8 @@ def build_fig_00_reader_guide
       <text x="#{fmt(cx)}" y="#{fmt(cy - ro - 10)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.8" font-weight="700" fill="#334155">12 : 60 (0°)</text>
       <text x="#{fmt(cx)}" y="#{fmt(cy + ro + 16)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">6 : 30 (180°)</text>
       <text x="#{fmt(cx - ro - 10)}" y="#{fmt(cy + 3)}" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" fill="#475569">9 : 45</text>
-      <text x="#{fmt(px + 10)}" y="#{fmt(py - 5)}" font-family="SF Mono, monospace" font-size="8.8" font-weight="700" fill="#9f1239">3 : 15</text>
-      <text x="#{fmt(px + 10)}" y="#{fmt(py + 8)}" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">90° + rim tan</text>
+      <text x="#{fmt(px + 9)}" y="#{fmt(py - 4)}" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#9f1239">3 : 15 (90°)</text>
+      <text x="#{fmt(px + 9)}" y="#{fmt(py + 9)}" font-family="SF Mono, monospace" font-size="7.8" font-weight="700" fill="#be123c">bezel-barrier tan</text>
       <text x="#{fmt(ax + 6)}" y="#{fmt(ay - 9)}" font-family="SF Mono, monospace" font-size="8.2" font-weight="700" fill="#047857">A=1 (30°)</text>
 
       <rect x="#{fmt(cx - 42)}" y="#{fmt(cy - 15)}" width="84" height="30" rx="6" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/>
@@ -1442,7 +1442,7 @@ ch2 << ""
 class_commentaries = [
   [
     "Tangent Lines & Concavity ($g''$)",
-    "Start by watching the red tangent line in Figure 2.4 kiss the blue hyperbola at $(0, 1.5)$. Why does that straight line stay strictly **underneath** the entire right branch for every $x \\gt -2$? Compute one more derivative: $g''(x) = \\frac{2K}{(x - z_{\\text{pole}})^3}$. Because $K \\gt 0$ and $(x - z_{\\text{pole}}) \\gt 0$, $g''(x)$ is strictly positive — the curve bends upward like a bowl, so every tangent line acts as a supporting floor beneath it. Meanwhile, on the right-hand Argand circle, the dashed crimson rim tangent touches the $45^\\circ$ spoke at an exact $90^\\circ$ angle."
+    "Start by watching the red tangent line in Figure 2.4 kiss the blue hyperbola at $(0, 1.5)$. Why does that straight line stay strictly **underneath** the entire right branch for every $x \\gt -2$? Compute one more derivative: $g''(x) = \\frac{2K}{(x - z_{\\text{pole}})^3}$. Because $K \\gt 0$ and $(x - z_{\\text{pole}}) \\gt 0$, $g''(x)$ is strictly positive — the curve bends upward like a bowl, so every tangent line acts as a supporting floor beneath it. Meanwhile, on the right-hand Argand circle, the dashed crimson **Bezel-Barrier Tangent** kisses the $45^\\circ$ spoke at an exact $90^\\circ$ angle."
   ],
   [
     "Euler's Number $e$ Inside the Normal Bell Curve & Diminishing Derivatives",
@@ -1598,7 +1598,7 @@ guide = <<~MD
      - **Asymptote Spoke (Green Dashed):** Angle $\\theta_A = (360^\\circ / M) \\cdot A \\bmod 360^\\circ$.
      - **Removable Hole Spoke (Hollow White Dot):** Angle $\\theta_{\\text{hole}} = (360^\\circ / M) \\cdot y_{\\text{hole}} \\bmod 360^\\circ$.
      - **Flagship Origin Spoke (Solid Vector):** Angle given directly in the `Spoke` column, labeled `g(0) : k·g(0)`. Note that negative heights ($g(0) \\lt 0$, common in Class 09) wrap **counterclockwise** from 12 o'clock (for example, `−1` on a 12-hour dial lands at `330°`, 11 o'clock).
-  4. **Attach the Orthogonal Rim Tangent Line:** Draw a straight tangent line through the tip of the flagship origin spoke meeting the radial vector at an exact 90° angle. On the paired Cartesian plot, the tangent line $T_0(x)$ lies **strictly underneath** the curve whenever $g''(0) \\gt 0$ (concave up) and **strictly above** the curve whenever $g''(0) \\lt 0$ (concave down).
+  4. **Attach the Orthogonal Bezel-Barrier Tangent:** Draw a straight tangent line through the tip of the flagship origin spoke meeting the radial vector at an exact 90° angle along the graduated outer bezel. On the paired Cartesian plot, the tangent line $T_0(x)$ lies **strictly underneath** the curve whenever $g''(0) \\gt 0$ (concave up) and **strictly above** the curve whenever $g''(0) \\lt 0$ (concave down).
 
   ---
 

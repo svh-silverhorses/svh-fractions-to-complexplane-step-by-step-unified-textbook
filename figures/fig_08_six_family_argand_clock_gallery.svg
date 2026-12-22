@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 568" width="980" height="568" role="img" aria-label="Six-family showcase of calibrated fractional Argand clocks drawn from the 444-entry rational expression appendix">
   <rect width="980" height="568" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 2.1 — Six-Family Fractional Argand Clock Showcase (From the 444-Entry Atlas)</text>
-  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">One flagship clock from each of the 6 families (74 clocks each = 444 total), showing adjusted ticks, origin spokes, hollow holes, and rim tangents.</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">One flagship clock from each of the 6 families (74 clocks each = 444 total), showing adjusted ticks, origin spokes, hollow holes, and Bezel-Barrier Tangents.</text>
   <rect x="24.00" y="74.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
 <rect x="34.00" y="84.00" width="280" height="24" rx="6" fill="#f1f5f9"/>
 <text x="42.00" y="100.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#0284c7">CLK-0001 · Fam I (12:72)</text>

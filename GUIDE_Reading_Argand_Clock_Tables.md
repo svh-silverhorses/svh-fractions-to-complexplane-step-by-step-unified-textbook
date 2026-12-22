@@ -61,7 +61,7 @@ Given any row in Volumes 01–11, you can draw both its Cartesian tangent graph 
    - **Asymptote Spoke (Green Dashed):** Angle $\theta_A = (360^\circ / M) \cdot A \bmod 360^\circ$.
    - **Removable Hole Spoke (Hollow White Dot):** Angle $\theta_{\text{hole}} = (360^\circ / M) \cdot y_{\text{hole}} \bmod 360^\circ$.
    - **Flagship Origin Spoke (Solid Vector):** Angle given directly in the `Spoke` column, labeled `g(0) : k·g(0)`. Note that negative heights ($g(0) \lt 0$, common in Class 09) wrap **counterclockwise** from 12 o'clock (for example, `−1` on a 12-hour dial lands at `330°`, 11 o'clock).
-4. **Attach the Orthogonal Rim Tangent Line:** Draw a straight tangent line through the tip of the flagship origin spoke meeting the radial vector at an exact 90° angle. On the paired Cartesian plot, the tangent line $T_0(x)$ lies **strictly underneath** the curve whenever $g''(0) \gt 0$ (concave up) and **strictly above** the curve whenever $g''(0) \lt 0$ (concave down).
+4. **Attach the Orthogonal Bezel-Barrier Tangent:** Draw a straight tangent line through the tip of the flagship origin spoke meeting the radial vector at an exact 90° angle along the graduated outer bezel. On the paired Cartesian plot, the tangent line $T_0(x)$ lies **strictly underneath** the curve whenever $g''(0) \gt 0$ (concave up) and **strictly above** the curve whenever $g''(0) \lt 0$ (concave down).
 
 ---
 

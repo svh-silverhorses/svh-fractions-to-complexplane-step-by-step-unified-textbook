@@ -3,10 +3,10 @@
 # Reproducible Vector Figure Generator for SVH GitHub Textbook — Chapter 1
 # Produces 7 mathematically exact, GitHub light/dark-mode safe SVG figures covering:
 #   1.1  Q(x) = (x^2 - 2x - 15)/(x^2 - 4x - 5): Quadratic locks + Cartesian multi-tangent graph
-#   1.2  Q(x) -> g(x) = 1 + 2/(x + 1): Adjusted 12 : 60 Argand clock (72 outer sixth-ticks) + rim tangents
+#   1.2  Q(x) -> g(x) = 1 + 2/(x + 1): Adjusted 12 : 60 Argand clock (72 outer sixth-ticks) + Bezel-Barrier Tangents
 #   1.3  g(z) = 1 + 2/(z + 1): Concentric Mobius circles + Apollonius circles with explicit circle tangents
 #   1.4  Classic R(x) = (x^2 - 9)/(x^2 - x - 6): Cartesian multi-tangent graph + 12 : 72 (48-tick) clock
-#   1.5  Newsvendor phi(x) = x/(x + 1): Cartesian 3-tangent graph + 12 : 72 Argand circle with rim tangents
+#   1.5  Newsvendor phi(x) = x/(x + 1): Cartesian 3-tangent graph + 12 : 72 Argand circle with Bezel-Barrier Tangents
 #   1.6  Universal ANY rational fraction f(z) = (az + b)/(cz + d): Apollonius + Pole-Asymptote + 1:k conjugacy
 #   1.7  Concentric Mobius images & 400-circle 6-fold fractal seated inside the 12 : 72 Argand clock
 # Zero external dependencies; runs natively on macOS /usr/bin/ruby.
@@ -288,9 +288,9 @@ def build_fig_02
   p270 = pt.call(270, r_out)
 
   svg = <<~SVG
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="Calibrated 12 to 60 Argand clock for Q(x) with 72 outer sixth-ticks, 60 inner 1 to 5 units, and explicit rim tangent lines">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="Calibrated 12 to 60 Argand clock for Q(x) with 72 outer sixth-ticks, 60 inner 1 to 5 units, and explicit Bezel-Barrier Tangent lines">
       <rect width="980" height="540" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.2 — Calibrated 12 : 60 Argand Clock for Q(x): 72 Outer Sixth-Ticks &amp; Rim Tangent Lines</text>
+      <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.2 — Calibrated 12 : 60 Argand Clock for Q(x): 72 Outer Sixth-Ticks &amp; Bezel-Barrier Tangents</text>
       <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Multiplier k = 5 locks inner 5·g(x) (60 units, 6°) to outer g(x) (12 hours, 72 sixth-ticks at 5°). Dashed rim lines show exact circle tangents.</text>
 
       <!-- Main Wheel Canvas -->
@@ -366,7 +366,7 @@ def build_fig_02
       <polyline points="#{fmt(p60[0] + 7)},#{fmt(p60[1] + 2)} 424,208 442,208" fill="none" stroke="#0284c7" stroke-width="1.4"/>
       <rect x="442" y="190" width="244" height="36" rx="8" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.1"/>
       <text x="454" y="206" font-family="Avenir Next, sans-serif" font-size="10.3" font-weight="700" fill="#0369a1">60° (2/10) · x = 1 ⇒ g = 2 (10)</text>
-      <text x="454" y="220" font-family="SF Mono, monospace" font-size="9.3" fill="#0c4a6e">g′(1) = −0.50  (tick #12, rim tan)</text>
+      <text x="454" y="220" font-family="SF Mono, monospace" font-size="9.3" fill="#0c4a6e">g′(1) = −0.50 (bezel-barrier tan)</text>
 
       <polyline points="#{fmt(p72[0] + 6)},#{fmt(p72[1] + 2)} 424,254 442,254" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="3 2"/>
       <rect x="442" y="236" width="244" height="36" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.1"/>
@@ -463,7 +463,7 @@ def build_fig_03
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" role="img" aria-label="Mobius concentric circle images and Apollonius ratio circles with explicit circle tangent lines for g(z) = 1 + 2/(z + 1)">
       <rect width="980" height="510" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.3 — Argand Circles &amp; Circle Tangent Lines on Φ for g(z) = (z + 3)/(z + 1)</text>
-      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Unit circle |z| = 1 unrolls into Re(w) = 2; concentric images carry orthogonal tangents. Right: Apollonius circles with rim tangents.</text>
+      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Unit circle |z| = 1 unrolls into Re(w) = 2; concentric images carry orthogonal tangents. Right: Apollonius circles with Bezel-Barrier Tangents.</text>
 
       <!-- LEFT PANEL: w-PLANE MOBIUS IMAGES + CIRCLE TANGENTS -->
       <rect x="24" y="72" width="474" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
@@ -532,7 +532,7 @@ def build_fig_03
 
       <!-- RIGHT PANEL: APOLLONIUS CIRCLES FOR g(z) + EXPLICIT TANGENTS -->
       <rect x="514" y="72" width="442" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-      <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Apollonius Circles |(z + 3)/(z + 1)| = k &amp; Rim Tangents</text>
+      <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Apollonius Circles |(z + 3)/(z + 1)| = k &amp; Bezel-Barrier Tan</text>
 
       <!-- Real axis & k=1 vertical bisector Re(z) = -2 -->
       <line x1="532" y1="#{fmt(ay)}" x2="938" y2="#{fmt(ay)}" stroke="#64748b" stroke-width="1.4"/>
@@ -564,11 +564,11 @@ def build_fig_03
       <!-- Labels -->
       <rect x="530" y="116" width="136" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
       <text x="598" y="130" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#047857">k = 0.5 Circle</text>
-      <text x="598" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.7" fill="#065f46">+ Rim Tangent Line</text>
+      <text x="598" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" fill="#065f46">+ Bezel-Barrier Tan</text>
 
       <rect x="802" y="116" width="138" height="32" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
       <text x="871" y="130" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#be123c">k = 2.0 Circle</text>
-      <text x="871" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.7" fill="#881337">+ Rim Tangent Line</text>
+      <text x="871" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" fill="#881337">+ Bezel-Barrier Tan</text>
 
       <rect x="681" y="388" width="108" height="22" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
       <text x="735" y="403" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.3" font-weight="700" fill="#0f172a">k = 1: Re = −2</text>
@@ -626,7 +626,7 @@ def build_fig_04
   p45 = pt.call(45, ro); p60 = pt.call(60, ro); p90 = pt.call(90, ro); p180 = pt.call(180, ro)
 
   svg = <<~SVG
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="Classic 12 to 72 reference fraction f(x) = 1 + 1/(x + 2) with three Cartesian tangent lines paired with its 48-tick Argand clock and rim tangents">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="Classic 12 to 72 reference fraction f(x) = 1 + 1/(x + 2) with three Cartesian tangent lines paired with its 48-tick Argand clock and Bezel-Barrier Tangents">
       <rect width="980" height="540" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.4 — Classic 12 : 72 Reference R(x) = (x² − 9)/(x² − x − 6): Tangents &amp; 48-Tick Wheel</text>
       <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Compare directly against 12 : 60 (Figs. 1.1–1.2): here k = 6 gives 12 : 72, quarter-ticks (48), and flagship 1.5 / 9 spoke at 45° (f′(0) = −0.25).</text>
@@ -689,7 +689,7 @@ def build_fig_04
 
       <!-- RIGHT PANEL: 12:72 48-TICK ARGAND CIRCLE WITH RIM TANGENTS -->
       <rect x="514" y="72" width="442" height="446" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-      <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Classic 12 : 72 Clock (48 Ticks) &amp; Rim Tangent Lines</text>
+      <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Classic 12 : 72 Clock (48 Ticks) &amp; Bezel-Barrier Tan</text>
 
       <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ro)}" fill="#ffffff" stroke="#0284c7" stroke-width="2.4"/>
       <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ri)}" fill="rgba(5,150,105,0.04)" stroke="#059669" stroke-width="1.7" stroke-dasharray="5 4"/>
@@ -782,10 +782,10 @@ def build_fig_05
   p180 = pt.call(180, ro); p270 = pt.call(270, ro); p315 = pt.call(315, ro); p342 = pt.call(342, ro)
 
   svg = <<~SVG
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="Newsvendor critical fractile function phi(x) = x/(x+1) with exact tangent lines paired with its 12 to 72 directly proportional Argand circle and rim tangents">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="Newsvendor critical fractile function phi(x) = x/(x+1) with exact tangent lines paired with its 12 to 72 directly proportional Argand circle and Bezel-Barrier Tangents">
       <rect width="980" height="540" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.5 — Newsvendor Critical Fractile φ(x) = x / (x + 1): Function Tangents &amp; Argand Circle</text>
-      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Cost ratio x = c_u / c_o with exact tangents at x = 0, 1, 3. Right: Proportional 12 : 72 Argand wheel with rim tangents, z*, and φ′(x).</text>
+      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Cost ratio x = c_u / c_o with exact tangents at x = 0, 1, 3. Right: Proportional 12 : 72 Argand wheel with Bezel-Barrier Tangents, z*, and φ′(x).</text>
 
       <!-- LEFT PANEL -->
       <rect x="24" y="72" width="474" height="446" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
@@ -846,7 +846,7 @@ def build_fig_05
 
       <!-- RIGHT PANEL: ARGAND CIRCLE WITH RIM TANGENTS -->
       <rect x="514" y="72" width="442" height="446" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-      <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Newsvendor Fractile, z* &amp; Rim Tangents on 12 : 72</text>
+      <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Newsvendor Fractile, z* &amp; Bezel-Barrier Tan (12:72)</text>
 
       <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ro)}" fill="#ffffff" stroke="#0284c7" stroke-width="2.4"/>
       <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ri)}" fill="rgba(5,150,105,0.04)" stroke="#059669" stroke-width="1.7" stroke-dasharray="5 4"/>
@@ -893,7 +893,7 @@ def build_fig_05
 
       <rect x="562" y="390" width="346" height="40" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
       <text x="735" y="407" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="800" fill="#be123c">180° (6/36) · x = 1 (c_u = c_o) ⇒ φ = 50% · z* = 0</text>
-      <text x="735" y="422" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#9f1239">Horizontal Rim Tangent + Quarter-Slope φ′(1) = +0.25</text>
+      <text x="735" y="422" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.3" font-weight="700" fill="#9f1239">Horizontal Bezel-Barrier Tangent + φ′(1) = +0.25</text>
 
       <text x="630" y="268" text-anchor="end" font-family="Avenir Next, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1">270° (9/54)</text>
       <text x="630" y="281" text-anchor="end" font-family="SF Mono, monospace" font-size="9" fill="#0c4a6e">x=3 · φ=75%</text>
@@ -944,7 +944,7 @@ def build_fig_06
       </defs>
       <rect width="960" height="470" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.6 — Why ANY Rational Fraction Generates Directly Proportional Argand Circles on Φ</text>
-      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Mechanism A: Apollonius ratio |z − z₁|/|z − z₂| = k with rim tangent. Mechanisms B &amp; C: Pole inversion with −2θ tangent spin and 1 : k conjugacy.</text>
+      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Mechanism A: Apollonius ratio |z − z₁|/|z − z₂| = k with Bezel-Barrier Tangent. Mechanisms B &amp; C: Pole inversion with −2θ spin and 1 : k conjugacy.</text>
 
       <!-- LEFT PANEL -->
       <rect x="24" y="72" width="444" height="376" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
@@ -1160,9 +1160,7 @@ def build_fig_07
   File.write(File.join(FIG_DIR, "fig_07_mobius_circles_and_fractal_bridge.svg"), svg)
 end
 
-# Clean out previous SVG files before regenerating canonical 7-figure set
-Dir.glob(File.join(FIG_DIR, "*.svg")).each { |old| File.delete(old) }
-
+# Regenerate canonical 7 Chapter 1 SVG figures in place (preserving Ch02 & Study Guide SVGs)
 build_fig_01
 build_fig_02
 build_fig_03
@@ -1171,7 +1169,4 @@ build_fig_05
 build_fig_06
 build_fig_07
 
-puts "Generated 7 exact vector SVG figures in #{FIG_DIR}:"
-Dir.glob(File.join(FIG_DIR, "*.svg")).sort.each do |fp|
-  puts "  - #{File.basename(fp)} (#{File.size(fp)} bytes)"
-end
+puts "Generated 7 exact Chapter 1 vector SVG figures in #{FIG_DIR}."

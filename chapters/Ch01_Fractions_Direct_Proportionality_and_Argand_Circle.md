@@ -277,22 +277,22 @@ Taking the least common denominator gives **$d = \mathrm{lcm}(2, 3) = 6$ ticks p
 | **−3** | **0** | 0 | **0°** | Tick #0 (12/60) | −0.5000 | Top zero anchor; Zone 1 |
 | **$x \to \infty$** | **1** | 5 | **30°** | Tick #6 (1/5) | 0 | Horizontal asymptote |
 | **11** | 7/6 ≈ 1.167 | 5.83 | **35°** | Tick #7 | −0.0139 | One sixth-tick past asymptote |
-| **5** (hole) | **4/3 ≈ 1.333** | 6.67 | **40°** | **Tick #8** | −1/18 ≈ −0.0556 | **Removable hole + rim tangent** |
+| **5** (hole) | **4/3 ≈ 1.333** | 6.67 | **40°** | **Tick #8** | −1/18 ≈ −0.0556 | **Removable hole + Bezel-Barrier Tangent** |
 | **3** | **3/2 = 1.500** | 7.50 | **45°** | **Tick #9** | −0.1250 | Major octant; Zone 1 |
 | **2** | **5/3 ≈ 1.667** | 8.33 | **50°** | **Tick #10** | −2/9 ≈ −0.2222 | Exact third-hour tick; Zone 1 |
 | **$z_+ = \sqrt{3}$** | **$\sqrt{3} \approx 1.732$** | 8.66 | 51.96° | Between #10 & #11 | $-(2 - \sqrt{3}) \approx -0.268$ | **Attracting fixed point** |
-| **1** | **2** | 10 | **60°** | **Tick #12 (2/10)** | **−0.5000** | **Blue spoke + rim tangent** |
+| **1** | **2** | 10 | **60°** | **Tick #12 (2/10)** | **−0.5000** | **Blue spoke + Bezel-Barrier Tangent** |
 | **$\sqrt{2} - 1$** | $1 + \sqrt{2} \approx 2.414$ | 12.07 | 72.43° | Isometric ring | **−1.0000** | **Zone 2 Isometric boundary ($\lvert x+1 \rvert = \sqrt{2}$)** |
-| **0** | **3** | **15** | **90°** | **Tick #18 (3/15)** | **−2.0000** | **Flagship crimson East vector + vertical rim tangent** |
+| **0** | **3** | **15** | **90°** | **Tick #18 (3/15)** | **−2.0000** | **Flagship crimson East vector + vertical Bezel-Barrier Tangent** |
 | **−0.5** | **5** | 25 | **150°** | Tick #30 (5/25) | −8.0000 | Zone 3 (8× stretch) |
 | **−0.6** | **6** | 30 | **180°** | Tick #36 (6/30) | −12.5000 | South 6/30 anchor |
 | **−1** (pole) | **∞** | ∞ | Pole on Φ | ∞ | −∞ | Vertical pole on Φ |
 
 Notice the dramatic **Derivative Zone Shift** caused by $K$ doubling from 1 to 2: the Isometric Ring radius expands to $R_{\text{iso}} = \sqrt{\lvert K \rvert} = \sqrt{2} \approx 1.4142$. Because the origin $x = 0$ sits only distance $\lvert 0 - (-1) \rvert = 1 \lt \sqrt{2}$ from the pole, **$x = 0$ is now captured INSIDE Zone 3 (Pole Blow-Up)** with 2× expansion ($\lvert g'(0) \rvert = 2$), whereas for $f(x) = 1 + \frac{1}{x+2}$ the origin sat outside the isometric ring in Zone 1 ($\lvert f'(0) \rvert = 0.25$).
 
-![Figure 1.2: Calibrated 12:60 Argand clock for Q(x) displaying 72 outer sixth-hour ticks, 60 inner 1:5 units, explicit rim tangent lines, and the sqrt(2) isometric ring](../figures/fig_02_qx_adjusted_12_60_argand_clock.svg)
+![Figure 1.2: Calibrated 12:60 Argand clock for Q(x) displaying 72 outer sixth-hour ticks, 60 inner 1:5 units, explicit Bezel-Barrier Tangent lines, and the sqrt(2) isometric ring](../figures/fig_02_qx_adjusted_12_60_argand_clock.svg)
 
-> **Figure 1.2:** Completed adjusted 12 : 60 Argand clock for $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ — every landmark spoke carries $(x,\; g(x),\; 5g(x),\; g'(x))$, dashed lines along the circumference show exact orthogonal rim tangent lines at 40°, 60°, and the flagship crimson 90° (`3/15`) vector, and the far-right cards track the expanded $\sqrt{2}$ isometric boundary.
+> **Figure 1.2:** Completed adjusted 12 : 60 Argand clock for $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ — every landmark spoke carries $(x,\; g(x),\; 5g(x),\; g'(x))$, dashed lines along the circumference show exact orthogonal Bezel-Barrier Tangent lines at 40°, 60°, and the flagship crimson 90° (`3/15`) vector, and the far-right cards track the expanded $\sqrt{2}$ isometric boundary.
 
 ---
 
@@ -332,7 +332,7 @@ with k = 1 tracing the vertical bisector $\mathrm{Re}(z) = -2$, k = 0.5 giving c
 
 ![Figure 1.3: Concentric Mobius circle images and Apollonius ratio circles with explicit orthogonal circle tangent lines for g(z) = 1 + 2/(z + 1)](../figures/fig_03_qx_mobius_circles_and_tangents_on_phi.svg)
 
-> **Figure 1.3:** Both circular geometries for $g(z) = \frac{z+3}{z+1}$ with explicit circle tangent lines — Left: exact $w$-plane images of $\lvert z \rvert = 1$ (vertical line $\mathrm{Re}(w) = 2$), 2, 3, 5, 12 carrying orthogonal rim tangents and the orbit into $z_+ = \sqrt{3}$; Right: Apollonius ratio circles around $z_1 = -3$ and $z_2 = -1$ with tangent lines drawn at k = 0.5 and k = 2.0.
+> **Figure 1.3:** Both circular geometries for $g(z) = \frac{z+3}{z+1}$ with explicit circle tangent lines — Left: exact $w$-plane images of $\lvert z \rvert = 1$ (vertical line $\mathrm{Re}(w) = 2$), 2, 3, 5, 12 carrying orthogonal Bezel-Barrier Tangents and the orbit into $z_+ = \sqrt{3}$; Right: Apollonius ratio circles around $z_1 = -3$ and $z_2 = -1$ with tangent lines drawn at k = 0.5 and k = 2.0.
 
 ---
 
@@ -348,7 +348,7 @@ Use the exact checklist below whenever you are handed **any** new single-variabl
 | **4** | **Graph Curve & Explicit Tangent Lines** | Plot asymptotes, hole, fixed points ($g(z) = z$), and tangent lines $T_{x_0}(x) = g(x_0) + g'(x_0)(x - x_0)$ at the origin, isometric ring, and integer landmarks; verify the midpoint hit law $x_{\text{hit}} = 2x_0 - z_{\text{pole}}$. |
 | **5** | **Calibrate Multiplier $k$ & Wheel $M : kM$** | Set $k = \lvert c_{\text{den}} \rvert$ (unreduced denominator constant, or natural scale ratio) so $n_{\text{inner}} = k \cdot h_{\text{outer}}$ and $k \cdot g(0)$ reproduces the unreduced numerator constant. Choose outer ring $M$ (typically 12, giving $\theta(x) = \frac{360^\circ}{M} g(x)$ in degrees). |
 | **6** | **Adjust Tick Resolution ($T = M \cdot d$)** | Take $d = \mathrm{lcm}$ of denominators of key landmark outputs $g(x)$ (hole, origin slope $g'(0)$, and integer landmarks). Carve $d$ ticks per outer hour ($\Delta h = \frac{1}{d}$, angle $\frac{360^\circ}{Md}$) alongside $kM$ inner units ($\frac{360^\circ}{kM}$). |
-| **7** | **Lay Out $(x, g, kg, g')$ & Lift to $\Phi$** | Plot every spoke with $(x,\; g(x),\; kg(x),\; g'(x))$ plus orthogonal rim tangent lines; map concentric circles $\lvert z \rvert = R$ (noting $\lvert z \rvert = \lvert z_{\text{pole}} \rvert$ unrolls into a straight line) and Apollonius circles $\lvert g(z) \rvert = k$. |
+| **7** | **Lay Out $(x, g, kg, g')$ & Lift to $\Phi$** | Plot every spoke with $(x,\; g(x),\; kg(x),\; g'(x))$ plus orthogonal Bezel-Barrier Tangent lines; map concentric circles $\lvert z \rvert = R$ (noting $\lvert z \rvert = \lvert z_{\text{pole}} \rvert$ unrolls into a straight line) and Apollonius circles $\lvert g(z) \rvert = k$. |
 
 ### Master Calibration Matrix: Three Rational Functions Side by Side
 
@@ -391,9 +391,9 @@ $$
 
 **Why Its Clock Locks to 12 : 72 With 48 Ticks:** Denominator constant $\lvert -6 \rvert = 6$ locks **k = 6** ($n_{\text{inner}} = 6 \cdot h_{\text{outer}}$, so f(0) = 1.5 pairs with 6 × 1.5 = 9 at 45° echoing 9 in $x^2 - 9$), and $\mathrm{lcm}(2, 4) = 4$ gives **48 quarter-hour ticks** (7.5°, $\Delta h = 0.25 = \lvert f'(0) \rvert$).
 
-![Figure 1.4: Classic 12:72 reference fraction f(x) = 1 + 1/(x + 2) with three Cartesian tangent lines paired alongside its 48-tick wheel and rim tangents](../figures/fig_04_rx_classic_12_72_tangents_and_clock.svg)
+![Figure 1.4: Classic 12:72 reference fraction f(x) = 1 + 1/(x + 2) with three Cartesian tangent lines paired alongside its 48-tick wheel and Bezel-Barrier Tangents](../figures/fig_04_rx_classic_12_72_tangents_and_clock.svg)
 
-> **Figure 1.4:** Comparing the classic 12 : 72 (48-tick) clock directly against our new 12 : 60 (72-tick) clock from Figures 1.1–1.2, displaying all three Cartesian tangent lines $T_{-1}, T_0, T_2$ on the left and orthogonal rim tangent lines at 45°, 60°, and 90° on the right.
+> **Figure 1.4:** Comparing the classic 12 : 72 (48-tick) clock directly against our new 12 : 60 (72-tick) clock from Figures 1.1–1.2, displaying all three Cartesian tangent lines $T_{-1}, T_0, T_2$ on the left and orthogonal Bezel-Barrier Tangent lines at 45°, 60°, and 90° on the right.
 
 ---
 
@@ -425,7 +425,7 @@ Because $\phi(x)$ and our new flagship $g(x) = 1 + \frac{2}{x + 1}$ share the **
 
 ### Complete Newsvendor Tangent-Line & 12 : 72 Argand Wheel Layout
 
-Wrapping $\theta(x) = 360^\circ \cdot \phi(x)$ around the 12 : 72 wheel ($h = 12\phi(x),\; n = 72\phi(x) = 6h$) maps every operating state onto a single proportional spoke with orthogonal rim tangent lines:
+Wrapping $\theta(x) = 360^\circ \cdot \phi(x)$ around the 12 : 72 wheel ($h = 12\phi(x),\; n = 72\phi(x) = 6h$) maps every operating state onto a single proportional spoke with orthogonal Bezel-Barrier Tangent lines:
 
 | Cost Ratio $x = c_u / c_o$ | Fractile $\phi(x) = F^{\ast}$ | Normal $z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})$ | Tangent Slope $\phi'(x) = \frac{1}{(x+1)^2}$ | Wheel Angle $\theta$ | 12 : 72 Spoke | Exact Tangent Line $T_{x_0}(x)$ |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -441,9 +441,9 @@ Wrapping $\theta(x) = 360^\circ \cdot \phi(x)$ around the 12 : 72 wheel ($h = 12
 
 Notice the **Reciprocal Mirror Symmetry** across the vertical `12/72`–`6/36` diameter: swapping $c_u$ and $c_o$ sends $x \mapsto 1/x$, giving $\phi(1/x) = 1 - \phi(x)$, $z^{\ast}(1/x) = -z^{\ast}(x)$, and exact derivative ratio $\frac{\phi'(1/x)}{\phi'(x)} = x^2$. Meanwhile, $\phi'(x)$ collapses 400× between x = 0 (φ′ = 1.0) and x = 19 (φ′ = 0.0025), proving quantitatively why pushing fill rates from 95% toward 99% demands steep underage-to-overage ratios (x = 19 → 99).
 
-![Figure 1.5: Newsvendor critical fractile function phi(x) = x/(x+1) with three exact Cartesian tangent lines paired with its 12:72 Argand circle and rim tangents](../figures/fig_05_newsvendor_tangents_and_argand_circle.svg)
+![Figure 1.5: Newsvendor critical fractile function phi(x) = x/(x+1) with three exact Cartesian tangent lines paired with its 12:72 Argand circle and Bezel-Barrier Tangents](../figures/fig_05_newsvendor_tangents_and_argand_circle.svg)
 
-> **Figure 1.5:** Pairing the Cartesian Newsvendor hyperbola and three explicit tangent lines ($T_0, T_1, T_3$, left) directly with the 12 : 72 Argand wheel carrying Normal $z^{\ast}$, reciprocal mirror chord, and orthogonal rim tangent lines at 180° (`6/36`) and 270° (`9/54`).
+> **Figure 1.5:** Pairing the Cartesian Newsvendor hyperbola and three explicit tangent lines ($T_0, T_1, T_3$, left) directly with the 12 : 72 Argand wheel carrying Normal $z^{\ast}$, reciprocal mirror chord, and orthogonal Bezel-Barrier Tangent lines at 180° (`6/36`) and 270° (`9/54`).
 
 ---
 
@@ -485,7 +485,7 @@ $$
 
 ![Figure 1.6: Universal proof showing why any rational fraction creates directly proportional Argand circles via Apollonius, pole-to-asymptote inversion, and 1:k conjugacy](../figures/fig_06_universal_any_rational_fraction_circles.svg)
 
-> **Figure 1.6:** Summary of all three universal circle generators for any rational fraction on $\Phi$ — Apollonius constant-ratio circles with rim tangent (left), pole-to-asymptote circle inversion with −2θ derivative arrow, and 1:k conjugacy (right).
+> **Figure 1.6:** Summary of all three universal circle generators for any rational fraction on $\Phi$ — Apollonius constant-ratio circles with Bezel-Barrier Tangent (left), pole-to-asymptote circle inversion with −2θ derivative arrow, and 1:k conjugacy (right).
 
 ---
 

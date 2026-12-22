@@ -83,7 +83,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 ## 2.2 Class 01 — Unit-Asymptote Positive-Residue Clocks (A = 1, K > 0)
 
 > **Teaching Commentary — Tangent Lines & Concavity ($g''$):**  
-> Start by watching the red tangent line in Figure 2.4 kiss the blue hyperbola at $(0, 1.5)$. Why does that straight line stay strictly **underneath** the entire right branch for every $x \gt -2$? Compute one more derivative: $g''(x) = \frac{2K}{(x - z_{\text{pole}})^3}$. Because $K \gt 0$ and $(x - z_{\text{pole}}) \gt 0$, $g''(x)$ is strictly positive — the curve bends upward like a bowl, so every tangent line acts as a supporting floor beneath it. Meanwhile, on the right-hand Argand circle, the dashed crimson rim tangent touches the $45^\circ$ spoke at an exact $90^\circ$ angle.
+> Start by watching the red tangent line in Figure 2.4 kiss the blue hyperbola at $(0, 1.5)$. Why does that straight line stay strictly **underneath** the entire right branch for every $x \gt -2$? Compute one more derivative: $g''(x) = \frac{2K}{(x - z_{\text{pole}})^3}$. Because $K \gt 0$ and $(x - z_{\text{pole}}) \gt 0$, $g''(x)$ is strictly positive — the curve bends upward like a bowl, so every tangent line acts as a supporting floor beneath it. Meanwhile, on the right-hand Argand circle, the dashed crimson **Bezel-Barrier Tangent** kisses the $45^\circ$ spoke at an exact $90^\circ$ angle.
 
 ![Class 01 — Unit-Asymptote Positive-Residue Clocks (A = 1, K > 0)](../figures/fig_11_class01_unit_asymptote_clocks.svg)
 
