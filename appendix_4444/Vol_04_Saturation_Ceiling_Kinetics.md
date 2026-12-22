@@ -24,8 +24,8 @@
 | **Origin Tangent T₀(x)** | Exact straight tangent line `y = g(0) + g′(0)x` kissing the curve at `x = 0` | `y = 3 − 2x` (height 3, slope −2) |
 | **Clock (M:kM)** | Outer ring `M` (12 or 24) paired with inner ring `kM` (`inner = k × outer`) | `12:60` (1 : 5 ratio) |
 | **Ticks** | Total fine outer divisions (`360° / Ticks` per mark) from landmark LCD | `72` (5° per tick) |
-| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `` `3 : 15` (90°) `` |
-| **F* / z*** | Critical fractile `F* ∈ (0, 1)` and Normal quantile `z* = Φ_norm⁻¹(F*)` | `0.333 / −0.43` |
+| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `3 : 15` (90°) |
+| **F∗ / z∗** | Critical fractile `F∗ ∈ (0, 1)` and Normal quantile `z∗ = Φ_norm⁻¹(F∗)` | `0.333 / −0.43` |
 | **Line Re(w)** | Vertical line `Re(w) = const` produced when circle `∣z∣ = ∣pole∣` unrolls on Φ | `2` |
 | **Fixed Points** | Solutions of `g(z) = z` (real attractors/repellers, `a ± bi` elliptic, or `dbl`) | `1.73, −1.73` (`±√3`) |
 
@@ -42,7 +42,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Reading Graphs of Actual Rational Functions:**  
 > You can sketch **any** rational function in this 4,444-entry catalog in under ten seconds without a calculator: draw the red vertical wall at $x = z_{\text{pole}}$, draw the green horizontal floor or ceiling at $y = A$, check the sign of residue $K$ ($K \gt 0$ puts branches in upper-right and lower-left quadrants around $(z_{\text{pole}}, A)$; $K \lt 0$ flips them to lower-right and upper-left), punch a hollow white circle at $(r, y_{\text{hole}})$, and lay the crimson tangent line right through $(0, g(0))$.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-1213` | (2x² − x − 1) / (x² − 1) | 2 − 1/(x + 1) | (1, 3/2) | −1 | y = 1 + x | **12:48** | 24 | `1 : 4` (30°) | 0.500 / +0.00 | 3/2 | 1.62, -0.62 |
 | `CLK-1214` | (2x² − 3x − 2) / (x² − x − 2) | 2 − 1/(x + 1) | (2, 5/3) | −1 | y = 1 + x | **12:24** | 72 | `1 : 2` (30°) | 0.500 / +0.00 | 3/2 | 1.62, -0.62 |
@@ -151,7 +151,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Clock Tick Mechanics & Direct Proportionality:**  
 > Every dual-scale wheel $M : kM$ enforces $n_{\text{inner}} = k \cdot h_{\text{outer}}$ so every single spoke preserves the constant ratio $\frac{1}{k}$. Because $k$ is chosen to clear the denominator of $g(0)$, **100% of all 4,444 clocks** land their flagship origin height on an exact integer inner partner $k \cdot g(0)$, while the fine outer ticks $T = M \cdot d$ come directly from the least common denominator of the landmark outputs.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-1314` | (2x² − 5x + 2) / (x² − 4) | 2 − 5/(x + 2) | (2, 3/4) | −2 | y = −1/2 + (5/4)x | **12:48** | 48 | `-1/2 : -2` (345°) | 0.286 / -0.57 | 3/4 | 0.00 ± 1.00i |
 | `CLK-1315` | (2x² − 7x + 3) / (x² − x − 6) | 2 − 5/(x + 2) | (3, 1) | −2 | y = −1/2 + (5/4)x | **12:72** | 48 | `-1/2 : -3` (345°) | 0.286 / -0.57 | 3/4 | 0.00 ± 1.00i |
@@ -260,7 +260,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Fixed Points, Unrolling Circles & Degree-2 Fractals:**  
 > Whenever an origin-centered circle $\lvert z \rvert = \lvert z_{\text{pole}} \rvert$ touches the pole, the map sends that single point to $\infty \in \Phi$ and **unrolls the entire circle into the exact vertical straight line** $\mathrm{Re}(w) = A - \frac{K}{2 z_{\text{pole}}}$. Under iteration $z_{n+1} = g(z_n)$, orbits flow smoothly from the repelling fixed point into the attracting fixed point — and replacing the unreduced numerator constant $-br$ by $-br + \varepsilon$ ($\varepsilon \neq 0$) prevents factor cancellation, awakening both poles into a genuine degree-2 rational Julia fractal.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-1415` | (2x² − x − 15) / (x² + x − 12) | 2 − 3/(x + 4) | (3, 11/7) | −4 | y = 5/4 + (3/16)x | **12:144** | 48 | `5/4 : 15` (38°) | 0.571 / +0.18 | 13/8 | 1.45, -3.45 |
 | `CLK-1416` | (2x² − 3x − 20) / (x² − 16) | 2 − 3/(x + 4) | (4, 13/8) | −4 | y = 5/4 + (3/16)x | **12:48** | 48 | `5/4 : 5` (38°) | 0.571 / +0.18 | 13/8 | 1.45, -3.45 |
@@ -369,7 +369,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Tangent Line Spotlight:**  
 > A tangent line $T_{x_0}(x) = g(x_0) + g'(x_0)(x - x_0)$ is the **best straight-line imitation** of a curved rational function right next to $x_0$. Whenever the second derivative satisfies $g''(x_0) \gt 0$ (concave up, as on the right branch of positive-residue hyperbolas), the entire tangent line rests strictly **underneath** the curve; whenever $g''(x_0) \lt 0$ (concave down, as in Newsvendor critical fractiles), the tangent line sits strictly **above** the curve. On the corresponding Argand circle, that same tangent geometry appears as a straight line touching the rim at an exact $90^\circ$ right angle to the radial spoke.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-1516` | (2x² + 3x − 44) / (x² + 2x − 24) | 2 − 1/(x + 6) | (4, 19/10) | −6 | y = 11/6 + (1/36)x | **12:72** | 72 | `11/6 : 11` (55°) | 0.857 / +1.07 | 23/12 | 1.87, -5.87 |
 | `CLK-1517` | (2x² + x − 55) / (x² + x − 30) | 2 − 1/(x + 6) | (5, 21/11) | −6 | y = 11/6 + (1/36)x | **12:72** | 72 | `11/6 : 11` (55°) | 0.857 / +1.07 | 23/12 | 1.87, -5.87 |

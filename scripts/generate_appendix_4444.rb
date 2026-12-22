@@ -998,8 +998,8 @@ def build_fig_00_reader_guide
     t_pts << [sx.call(tx), sy.call(ty)] if ty >= ymin && ty <= ymax
   end
 
-  # Mini 12:60 Argand Clock centered at (520, 374), ro=80, ri=52, 72 ticks (5 deg each)
-  cx = 520.0; cy = 374.0; ro = 80.0; ri = 52.0
+  # Mini 12:60 Argand Clock centered at (508, 374), ro=76, ri=50, 72 ticks (5 deg each)
+  cx = 508.0; cy = 374.0; ro = 76.0; ri = 50.0
   pt = ->(deg, rad) { a = deg * Math::PI / 180.0; [cx + rad * Math.sin(a), cy - rad * Math.cos(a)] }
   ticks_svg = (0...72).map do |t|
     deg = t * 5.0
@@ -1258,8 +1258,8 @@ CLASSES.each_with_index do |cinfo, cidx|
   lines << "| **Origin Tangent T₀(x)** | Exact straight tangent line `y = g(0) + g′(0)x` kissing the curve at `x = 0` | `y = 3 − 2x` (height 3, slope −2) |"
   lines << "| **Clock (M:kM)** | Outer ring `M` (12 or 24) paired with inner ring `kM` (`inner = k × outer`) | `12:60` (1 : 5 ratio) |"
   lines << "| **Ticks** | Total fine outer divisions (`360° / Ticks` per mark) from landmark LCD | `72` (5° per tick) |"
-  lines << "| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `` `3 : 15` (90°) `` |"
-  lines << "| **F* / z*** | Critical fractile `F* ∈ (0, 1)` and Normal quantile `z* = Φ_norm⁻¹(F*)` | `0.333 / −0.43` |"
+  lines << "| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `3 : 15` (90°) |"
+  lines << "| **F∗ / z∗** | Critical fractile `F∗ ∈ (0, 1)` and Normal quantile `z∗ = Φ_norm⁻¹(F∗)` | `0.333 / −0.43` |"
   lines << "| **Line Re(w)** | Vertical line `Re(w) = const` produced when circle `∣z∣ = ∣pole∣` unrolls on Φ | `2` |"
   lines << "| **Fixed Points** | Solutions of `g(z) = z` (real attractors/repellers, `a ± bi` elliptic, or `dbl`) | `1.73, −1.73` (`±√3`) |"
   lines << ""
@@ -1280,7 +1280,7 @@ CLASSES.each_with_index do |cinfo, cidx|
     lines << "> **Teaching Commentary — #{interlude[:topic]}:**  "
     lines << "> #{interlude[:body]}"
     lines << ""
-    lines << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\\ast} \\;/\\; z^{\\ast}$ | Line $\\mathrm{Re}(w)$ | Fixed Points |"
+    lines << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\\ast} / z^{\\ast}$ | Line $\\mathrm{Re}(w)$ | Fixed Points |"
     lines << "| :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
     chunk.each do |e|
       lines << "| `CLK-#{e[:id]}` | #{e[:unred_uni]} | #{e[:mixed_uni]} | (#{fmt_rat_uni(e[:r])}, #{fmt_rat_uni(e[:y_hole])}) | #{fmt_rat_uni(e[:pole])} | #{e[:tangent_uni]} | **#{e[:clock_scale]}** | #{e[:total_ticks]} | `#{e[:origin_spoke]}` (#{format('%.0f', e[:origin_deg])}°) | #{format('%.3f', e[:f_star].to_f)} / #{format('%+.2f', e[:z_star])} | #{fmt_rat_uni(e[:unroll_re])} | #{e[:fixed_str]} |"
@@ -1338,7 +1338,7 @@ ch2 << "| **Origin Tangent $T_0(x)$** | Calculus | Tangent line $y = g(0) + g'(0
 ch2 << "| **Clock ($M:kM$)** | Argand | Outer ring $M$ (12 or 24) locked to inner ring $kM$ via $n_{\\text{inner}} = k \\cdot h_{\\text{outer}}$ | **12:60** (k = 5) |"
 ch2 << "| **Ticks** | Argand | Fine outer tick count $T$ from landmark LCD; spacing is $360^\\circ / T$ | 72 (5° per tick) |"
 ch2 << "| **Spoke** *(Volumes)* | Argand | Origin pair `g(0) : k·g(0)` and clockwise angle $(360^\\circ/M)\\cdot g(0) \\bmod 360^\\circ$ | `3 : 15` (90° East) |"
-ch2 << "| **$F^{\\ast} \\;/\\; z^{\\ast}$** | Fractile | Critical fractile $F^{\\ast} \\in (0, 1)$ and standard Normal quantile $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$ | 0.333 / −0.43 |"
+ch2 << "| **$F^{\\ast} / z^{\\ast}$** | Fractile | Critical fractile $F^{\\ast} \\in (0, 1)$ and standard Normal quantile $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$ | 0.333 / −0.43 |"
 ch2 << "| **Line $\\mathrm{Re}(w)$** | Plane Φ | Vertical line produced when origin-centered circle $\\lvert z \\rvert = \\lvert p \\rvert$ unrolls on $\\Phi$ | 2 |"
 ch2 << "| **Fixed Points** *(Volumes)* | Plane Φ | Solutions of $g(z) = z$: real attractors/repellers, `a ± bi` elliptic, or `(dbl)` parabolic | 1.73, −1.73 (±√3) |"
 ch2 << ""
@@ -1455,7 +1455,7 @@ CLASSES.each_with_index do |cinfo, idx|
   ch2 << ""
   ch2 << "**Showcase Sample (6 of 404 Verified Clocks in This Classification):**"
   ch2 << ""
-  ch2 << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\\ast} \\;/\\; z^{\\ast}$ | Line $\\mathrm{Re}(w)$ |"
+  ch2 << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\\ast} / z^{\\ast}$ | Line $\\mathrm{Re}(w)$ |"
   ch2 << "| :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |"
   # Pick 6 evenly spread representative rows (first 3 + 3 across the 404 range)
   sample_indices = [0, 1, 2, 134, 268, 403]
@@ -1506,7 +1506,7 @@ guide = <<~MD
 
   Look at the first two rows of [Volume 01](appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md):
 
-  | ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\\ast} \\;/\\; z^{\\ast}$ | Line $\\mathrm{Re}(w)$ | Fixed Points |
+  | ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\\ast} / z^{\\ast}$ | Line $\\mathrm{Re}(w)$ | Fixed Points |
   | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
   | `CLK-0001` | (x² − 9) / (x² − x − 6) | 1 + 1/(x + 2) | (3, 6/5) | −2 | y = 3/2 − (1/4)x | **12:72** | 48 | `3/2 : 9` (45°) | 0.667 / +0.43 | 5/4 | 1.30, −2.30 |
   | `CLK-0002` | (x² − 2x − 15) / (x² − 4x − 5) | 1 + 2/(x + 1) | (5, 4/3) | −1 | y = 3 − 2x | **12:60** | 72 | `3 : 15` (90°) | 0.333 / −0.43 | 2 | 1.73, −1.73 |
@@ -1534,8 +1534,8 @@ guide = <<~MD
   | **Origin Tangent $T_0(x)$** | `Origin_Tangent_T0`, `Origin_g0`, `Origin_Slope_gp0` | Exact straight line $y = g(0) + g'(0)x$ kissing the curve at $x = 0$. Fractional slopes appear in parentheses like `y = 3/2 − (1/4)x` so `(1/4)x` is never misread as `1/(4x)`. |
   | **Clock ($M:kM$)** | `Clock_Scale_M_kM`, `Multiplier_k` | Direct-proportionality ring pair: outer ring has $M$ hours ($M = 12$, or $M = 24$ when $\\lvert g(0) \\rvert \\ge 12$), and inner ring has $N = kM$ units so every spoke satisfies $n_{\\text{inner}} = k \\cdot h_{\\text{outer}}$. |
   | **Ticks** | `Outer_Ticks_T`, `Deg_Per_Tick` | Total fine ticks carved around the outer rim, chosen via least common denominator of landmark outputs. Angular spacing between adjacent ticks is $\\Delta\\theta = 360^\\circ / T$. |
-  | **Spoke** | `Origin_Spoke`, `Origin_Angle_Deg` | Flagship origin vector written `` `h : n` (θ°) `` where $h = g(0)$ (outer ring), $n = k \\cdot g(0)$ (guaranteed exact integer on the inner ring for all 4,444 clocks), and clockwise angle $\\theta = (360^\\circ / M) \\cdot g(0) \\bmod 360^\\circ$. |
-  | **$F^{\\ast} \\;/\\; z^{\\ast}$** | `Critical_Fractile_F_Star`, `Normal_z_Star` | Critical fractile ratio $F^{\\ast} \\in (0, 1)$ paired with its standard Normal quantile $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$. For Class 02 (Newsvendor), $F^{\\ast} = \\phi(1)$; for general clocks, $F^{\\ast} = \\frac{\\lvert p \\rvert}{\\lvert p \\rvert + \\lvert K \\rvert}$. |
+  | **Spoke** | `Origin_Spoke`, `Origin_Angle_Deg` | Flagship origin vector written `h : n` (θ°) where $h = g(0)$ (outer ring), $n = k \\cdot g(0)$ (guaranteed exact integer on the inner ring for all 4,444 clocks), and clockwise angle $\\theta = (360^\\circ / M) \\cdot g(0) \\bmod 360^\\circ$. |
+  | **$F^{\\ast} / z^{\\ast}$** | `Critical_Fractile_F_Star`, `Normal_z_Star` | Critical fractile ratio $F^{\\ast} \\in (0, 1)$ paired with its standard Normal quantile $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$. For Class 02 (Newsvendor), $F^{\\ast} = \\phi(1)$; for general clocks, $F^{\\ast} = \\frac{\\lvert p \\rvert}{\\lvert p \\rvert + \\lvert K \\rvert}$. |
   | **Line $\\mathrm{Re}(w)$** | `Unrolling_Line_Re_w` | On $\\Phi$, the unique origin-centered circle $\\lvert z \\rvert = \\lvert p \\rvert$ touches the pole and unrolls into the exact vertical straight line $\\mathrm{Re}(w) = A - \\frac{K}{2p}$. |
   | **Fixed Points** | `Fixed_Points` | Solutions of $g(z) = z$ ($cz^2 + (d - a)z - b = 0$): two real numbers (attractor + repeller), a complex conjugate pair `a ± bi` (elliptic rotation around circles), or `x (dbl)` (parabolic double fixed point). |
 

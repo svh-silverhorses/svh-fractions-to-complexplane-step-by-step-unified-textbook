@@ -24,8 +24,8 @@
 | **Origin Tangent T₀(x)** | Exact straight tangent line `y = g(0) + g′(0)x` kissing the curve at `x = 0` | `y = 3 − 2x` (height 3, slope −2) |
 | **Clock (M:kM)** | Outer ring `M` (12 or 24) paired with inner ring `kM` (`inner = k × outer`) | `12:60` (1 : 5 ratio) |
 | **Ticks** | Total fine outer divisions (`360° / Ticks` per mark) from landmark LCD | `72` (5° per tick) |
-| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `` `3 : 15` (90°) `` |
-| **F* / z*** | Critical fractile `F* ∈ (0, 1)` and Normal quantile `z* = Φ_norm⁻¹(F*)` | `0.333 / −0.43` |
+| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `3 : 15` (90°) |
+| **F∗ / z∗** | Critical fractile `F∗ ∈ (0, 1)` and Normal quantile `z∗ = Φ_norm⁻¹(F∗)` | `0.333 / −0.43` |
 | **Line Re(w)** | Vertical line `Re(w) = const` produced when circle `∣z∣ = ∣pole∣` unrolls on Φ | `2` |
 | **Fixed Points** | Solutions of `g(z) = z` (real attractors/repellers, `a ± bi` elliptic, or `dbl`) | `1.73, −1.73` (`±√3`) |
 
@@ -42,7 +42,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Clock Tick Mechanics & Direct Proportionality:**  
 > Every dual-scale wheel $M : kM$ enforces $n_{\text{inner}} = k \cdot h_{\text{outer}}$ so every single spoke preserves the constant ratio $\frac{1}{k}$. Because $k$ is chosen to clear the denominator of $g(0)$, **100% of all 4,444 clocks** land their flagship origin height on an exact integer inner partner $k \cdot g(0)$, while the fine outer ticks $T = M \cdot d$ come directly from the least common denominator of the landmark outputs.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-4041` | (x² + 2x + 1) / (2x² + x − 1) | 1/2 + 3/(2(2x − 1)) | (−1, 0) | 1/2 | y = −1 − 3x | **12:48** | 24 | `-1 : -4` (330°) | 0.400 / -0.25 | −1/4 | 1.37, -0.37 |
 | `CLK-4042` | (x² + 3x + 2) / (2x² + 3x − 2) | 1/2 + 3/(2(2x − 1)) | (−2, 1/5) | 1/2 | y = −1 − 3x | **12:24** | 24 | `-1 : -2` (330°) | 0.400 / -0.25 | −1/4 | 1.37, -0.37 |
@@ -151,7 +151,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Fixed Points, Unrolling Circles & Degree-2 Fractals:**  
 > Whenever an origin-centered circle $\lvert z \rvert = \lvert z_{\text{pole}} \rvert$ touches the pole, the map sends that single point to $\infty \in \Phi$ and **unrolls the entire circle into the exact vertical straight line** $\mathrm{Re}(w) = A - \frac{K}{2 z_{\text{pole}}}$. Under iteration $z_{n+1} = g(z_n)$, orbits flow smoothly from the repelling fixed point into the attracting fixed point — and replacing the unreduced numerator constant $-br$ by $-br + \varepsilon$ ($\varepsilon \neq 0$) prevents factor cancellation, awakening both poles into a genuine degree-2 rational Julia fractal.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-4142` | (x² + 5x + 6) / (2x² + 3x − 2) | 1/2 + 7/(2(2x − 1)) | (−2, −1/5) | 1/2 | y = −3 − 7x | **12:24** | 24 | `-3 : -6` (270°) | 0.222 / -0.76 | −5/4 | 1.82, -0.82 |
 | `CLK-4143` | (x² + 6x + 9) / (2x² + 5x − 3) | 1/2 + 7/(2(2x − 1)) | (−3, 0) | 1/2 | y = −3 − 7x | **12:36** | 24 | `-3 : -9` (270°) | 0.222 / -0.76 | −5/4 | 1.82, -0.82 |
@@ -260,7 +260,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Tangent Line Spotlight:**  
 > A tangent line $T_{x_0}(x) = g(x_0) + g'(x_0)(x - x_0)$ is the **best straight-line imitation** of a curved rational function right next to $x_0$. Whenever the second derivative satisfies $g''(x_0) \gt 0$ (concave up, as on the right branch of positive-residue hyperbolas), the entire tangent line rests strictly **underneath** the curve; whenever $g''(x_0) \lt 0$ (concave down, as in Newsvendor critical fractiles), the tangent line sits strictly **above** the curve. On the corresponding Argand circle, that same tangent geometry appears as a straight line touching the rim at an exact $90^\circ$ right angle to the radial spoke.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-4243` | (x² + 7x + 12) / (6x² + 17x − 3) | 1/6 + 25/(6(6x − 1)) | (−3, −1/19) | 1/6 | y = −4 − 25x | **12:36** | 72 | `-4 : -12` (240°) | 0.194 / -0.86 | −23/12 | 1.00, -0.67 |
 | `CLK-4244` | (x² + 8x + 16) / (6x² + 23x − 4) | 1/6 + 25/(6(6x − 1)) | (−4, 0) | 1/6 | y = −4 − 25x | **12:48** | 72 | `-4 : -16` (240°) | 0.194 / -0.86 | −23/12 | 1.00, -0.67 |
@@ -369,7 +369,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 > **Teaching Commentary — Derivative & Local Circle Scaling:**  
 > The derivative $g'(x) = -\frac{K}{(x - z_{\text{pole}})^2}$ is far more than a flat Cartesian slope. On the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$, its magnitude $\lvert g'(z) \rvert = \frac{\lvert K \rvert}{\lvert z - z_{\text{pole}} \rvert^2}$ is the **exact zoom factor** applied to microscopic circles centered at $z$. Outside the Isometric Ring ($\lvert z - z_{\text{pole}} \rvert \gt \sqrt{\lvert K \rvert}$), circles shrink cleanly; inside the ring, they stretch toward $\infty$ as you approach the pole.
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-4344` | (x² + 10x + 24) / (4x² + 15x − 4) | 1/4 + 25/(4(4x − 1)) | (−4, −2/17) | 1/4 | y = −6 − 25x | **12:48** | 48 | `-6 : -24` (180°) | 0.138 / -1.09 | −23/8 | 1.50, -1.00 |
 | `CLK-4345` | (x² + 4x − 12) / (4x² − 9x + 2) | 1/4 + 25/(4(4x − 1)) | (2, 8/7) | 1/4 | y = −6 − 25x | **12:24** | 48 | `-6 : -12` (180°) | 0.138 / -1.09 | −23/8 | 1.50, -1.00 |

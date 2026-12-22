@@ -14,7 +14,7 @@
 
 Look at the first two rows of [Volume 01](appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md):
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CLK-0001` | (x² − 9) / (x² − x − 6) | 1 + 1/(x + 2) | (3, 6/5) | −2 | y = 3/2 − (1/4)x | **12:72** | 48 | `3/2 : 9` (45°) | 0.667 / +0.43 | 5/4 | 1.30, −2.30 |
 | `CLK-0002` | (x² − 2x − 15) / (x² − 4x − 5) | 1 + 2/(x + 1) | (5, 4/3) | −1 | y = 3 − 2x | **12:60** | 72 | `3 : 15` (90°) | 0.333 / −0.43 | 2 | 1.73, −1.73 |
@@ -42,8 +42,8 @@ Every column in the Chapter 2 showcase tables and the 11 Volume catalogs maps di
 | **Origin Tangent $T_0(x)$** | `Origin_Tangent_T0`, `Origin_g0`, `Origin_Slope_gp0` | Exact straight line $y = g(0) + g'(0)x$ kissing the curve at $x = 0$. Fractional slopes appear in parentheses like `y = 3/2 − (1/4)x` so `(1/4)x` is never misread as `1/(4x)`. |
 | **Clock ($M:kM$)** | `Clock_Scale_M_kM`, `Multiplier_k` | Direct-proportionality ring pair: outer ring has $M$ hours ($M = 12$, or $M = 24$ when $\lvert g(0) \rvert \ge 12$), and inner ring has $N = kM$ units so every spoke satisfies $n_{\text{inner}} = k \cdot h_{\text{outer}}$. |
 | **Ticks** | `Outer_Ticks_T`, `Deg_Per_Tick` | Total fine ticks carved around the outer rim, chosen via least common denominator of landmark outputs. Angular spacing between adjacent ticks is $\Delta\theta = 360^\circ / T$. |
-| **Spoke** | `Origin_Spoke`, `Origin_Angle_Deg` | Flagship origin vector written `` `h : n` (θ°) `` where $h = g(0)$ (outer ring), $n = k \cdot g(0)$ (guaranteed exact integer on the inner ring for all 4,444 clocks), and clockwise angle $\theta = (360^\circ / M) \cdot g(0) \bmod 360^\circ$. |
-| **$F^{\ast} \;/\; z^{\ast}$** | `Critical_Fractile_F_Star`, `Normal_z_Star` | Critical fractile ratio $F^{\ast} \in (0, 1)$ paired with its standard Normal quantile $z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})$. For Class 02 (Newsvendor), $F^{\ast} = \phi(1)$; for general clocks, $F^{\ast} = \frac{\lvert p \rvert}{\lvert p \rvert + \lvert K \rvert}$. |
+| **Spoke** | `Origin_Spoke`, `Origin_Angle_Deg` | Flagship origin vector written `h : n` (θ°) where $h = g(0)$ (outer ring), $n = k \cdot g(0)$ (guaranteed exact integer on the inner ring for all 4,444 clocks), and clockwise angle $\theta = (360^\circ / M) \cdot g(0) \bmod 360^\circ$. |
+| **$F^{\ast} / z^{\ast}$** | `Critical_Fractile_F_Star`, `Normal_z_Star` | Critical fractile ratio $F^{\ast} \in (0, 1)$ paired with its standard Normal quantile $z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})$. For Class 02 (Newsvendor), $F^{\ast} = \phi(1)$; for general clocks, $F^{\ast} = \frac{\lvert p \rvert}{\lvert p \rvert + \lvert K \rvert}$. |
 | **Line $\mathrm{Re}(w)$** | `Unrolling_Line_Re_w` | On $\Phi$, the unique origin-centered circle $\lvert z \rvert = \lvert p \rvert$ touches the pole and unrolls into the exact vertical straight line $\mathrm{Re}(w) = A - \frac{K}{2p}$. |
 | **Fixed Points** | `Fixed_Points` | Solutions of $g(z) = z$ ($cz^2 + (d - a)z - b = 0$): two real numbers (attractor + repeller), a complex conjugate pair `a ± bi` (elliptic rotation around circles), or `x (dbl)` (parabolic double fixed point). |
 

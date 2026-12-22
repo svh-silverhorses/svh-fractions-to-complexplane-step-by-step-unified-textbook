@@ -33,7 +33,7 @@ Before diving into the 11 classifications and 4,444 clocks below, use this two-m
 | **Clock ($M:kM$)** | Argand | Outer ring $M$ (12 or 24) locked to inner ring $kM$ via $n_{\text{inner}} = k \cdot h_{\text{outer}}$ | **12:60** (k = 5) |
 | **Ticks** | Argand | Fine outer tick count $T$ from landmark LCD; spacing is $360^\circ / T$ | 72 (5° per tick) |
 | **Spoke** *(Volumes)* | Argand | Origin pair `g(0) : k·g(0)` and clockwise angle $(360^\circ/M)\cdot g(0) \bmod 360^\circ$ | `3 : 15` (90° East) |
-| **$F^{\ast} \;/\; z^{\ast}$** | Fractile | Critical fractile $F^{\ast} \in (0, 1)$ and standard Normal quantile $z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})$ | 0.333 / −0.43 |
+| **$F^{\ast} / z^{\ast}$** | Fractile | Critical fractile $F^{\ast} \in (0, 1)$ and standard Normal quantile $z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})$ | 0.333 / −0.43 |
 | **Line $\mathrm{Re}(w)$** | Plane Φ | Vertical line produced when origin-centered circle $\lvert z \rvert = \lvert p \rvert$ unrolls on $\Phi$ | 2 |
 | **Fixed Points** *(Volumes)* | Plane Φ | Solutions of $g(z) = z$: real attractors/repellers, `a ± bi` elliptic, or `(dbl)` parabolic | 1.73, −1.73 (±√3) |
 
@@ -89,7 +89,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-0001` | $\frac{x^2 - 9}{x^2 - x - 6}$ | $1 + \frac{1}{x + 2}$ | (3, 6/5) | −2 | $y = \frac{3}{2} - \frac{1}{4}x$ | **12:72** | 48 | 0.667 / +0.43 | 5/4 |
 | `CLK-0002` | $\frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ | $1 + \frac{2}{x + 1}$ | (5, 4/3) | −1 | $y = 3 - 2x$ | **12:60** | 72 | 0.333 / -0.43 | 2 |
@@ -111,7 +111,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-0405` | $\frac{x^2 - x}{x^2 - 1}$ | $1 - \frac{1}{x + 1}$ | (1, 1/2) | −1 | $y = 0 + x$ | **12:48** | 24 | 0.500 / +0.00 | 1/2 |
 | `CLK-0406` | $\frac{x^2 - 3x}{x^2 - 2x - 3}$ | $1 - \frac{1}{x + 1}$ | (3, 3/4) | −1 | $y = 0 + x$ | **12:36** | 48 | 0.500 / +0.00 | 1/2 |
@@ -133,7 +133,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-0809` | $\frac{2x^2 + x - 3}{x^2 - 1}$ | $2 + \frac{1}{x + 1}$ | (1, 5/2) | −1 | $y = 3 - x$ | **12:48** | 24 | 0.500 / +0.00 | 5/2 |
 | `CLK-0810` | $\frac{2x^2 - x - 6}{x^2 - x - 2}$ | $2 + \frac{1}{x + 1}$ | (2, 7/3) | −1 | $y = 3 - x$ | **12:24** | 72 | 0.500 / +0.00 | 5/2 |
@@ -155,7 +155,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-1213` | $\frac{2x^2 - x - 1}{x^2 - 1}$ | $2 - \frac{1}{x + 1}$ | (1, 3/2) | −1 | $y = 1 + x$ | **12:48** | 24 | 0.500 / +0.00 | 3/2 |
 | `CLK-1214` | $\frac{2x^2 - 3x - 2}{x^2 - x - 2}$ | $2 - \frac{1}{x + 1}$ | (2, 5/3) | −1 | $y = 1 + x$ | **12:24** | 72 | 0.500 / +0.00 | 3/2 |
@@ -177,7 +177,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-1617` | $\frac{x^2 + x}{x^2 - 1}$ | $1 + \frac{1}{x - 1}$ | (−1, 1/2) | 1 | $y = 0 - x$ | **12:48** | 24 | 0.500 / +0.00 | 1/2 |
 | `CLK-1618` | $\frac{x^2 + 2x}{x^2 + x - 2}$ | $1 + \frac{1}{x - 1}$ | (−2, 2/3) | 1 | $y = 0 - x$ | **12:24** | 72 | 0.500 / +0.00 | 1/2 |
@@ -199,7 +199,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-2021` | $\frac{-x^2 - x + 2}{x^2 - 3x + 2}$ | $-1 - \frac{4}{x - 2}$ | (1, 3) | 2 | $y = 1 + x$ | **12:24** | 48 | 0.333 / -0.43 | 0 |
 | `CLK-2022` | $\frac{-x^2 + x + 2}{x^2 - 3x + 2}$ | $-1 - \frac{2}{x - 1}$ | (2, −3) | 1 | $y = 1 + 2x$ | **12:24** | 48 | 0.333 / -0.43 | 0 |
@@ -221,7 +221,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-2425` | $\frac{x^2 - 1}{2x^2 - x - 1}$ | $\frac{1}{2} + \frac{1}{2(2x + 1)}$ | (1, 2/3) | −1/2 | $y = 1 - x$ | **12:48** | 72 | 0.667 / +0.43 | 3/4 |
 | `CLK-2426` | $\frac{x^2 - x - 2}{2x^2 - 3x - 2}$ | $\frac{1}{2} + \frac{1}{2(2x + 1)}$ | (2, 3/5) | −1/2 | $y = 1 - x$ | **12:24** | 24 | 0.667 / +0.43 | 3/4 |
@@ -243,7 +243,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-2829` | $\frac{x - 1}{x^2 - 1}$ | $\frac{1}{x + 1}$ | (1, 1/2) | −1 | $y = 1 - x$ | **12:48** | 24 | 0.500 / +0.00 | 1/2 |
 | `CLK-2830` | $\frac{x - 2}{x^2 - x - 2}$ | $\frac{1}{x + 1}$ | (2, 1/3) | −1 | $y = 1 - x$ | **12:24** | 72 | 0.500 / +0.00 | 1/2 |
@@ -265,7 +265,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-3233` | $\frac{-x^2 - 4x + 5}{x^2 - 1}$ | $-1 - \frac{4}{x + 1}$ | (1, −3) | −1 | $y = -5 + 4x$ | **12:48** | 48 | 0.200 / -0.84 | −3 |
 | `CLK-3234` | $\frac{-x^2 - 3x + 10}{x^2 - x - 2}$ | $-1 - \frac{4}{x + 1}$ | (2, −7/3) | −1 | $y = -5 + 4x$ | **12:24** | 72 | 0.200 / -0.84 | −3 |
@@ -287,7 +287,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-3637` | $\frac{3x^2 - 5x - 2}{x^2 - x - 2}$ | $3 - \frac{2}{x + 1}$ | (2, 7/3) | −1 | $y = 1 + 2x$ | **12:24** | 72 | 0.333 / -0.43 | 2 |
 | `CLK-3638` | $\frac{4x^2 - 7x - 2}{x^2 - x - 2}$ | $4 - \frac{3}{x + 1}$ | (2, 3) | −1 | $y = 1 + 3x$ | **12:24** | 48 | 0.250 / -0.67 | 5/2 |
@@ -309,7 +309,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} \;/\; z^{\ast}$ | Line $\mathrm{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-4041` | $\frac{x^2 + 2x + 1}{2x^2 + x - 1}$ | $\frac{1}{2} + \frac{3}{2(2x - 1)}$ | (−1, 0) | 1/2 | $y = -1 - 3x$ | **12:48** | 24 | 0.400 / -0.25 | −1/4 |
 | `CLK-4042` | $\frac{x^2 + 3x + 2}{2x^2 + 3x - 2}$ | $\frac{1}{2} + \frac{3}{2(2x - 1)}$ | (−2, 1/5) | 1/2 | $y = -1 - 3x$ | **12:24** | 24 | 0.400 / -0.25 | −1/4 |
