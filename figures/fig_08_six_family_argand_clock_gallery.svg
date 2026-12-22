@@ -1,0 +1,449 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 568" width="980" height="568" role="img" aria-label="Six-family showcase of calibrated fractional Argand clocks drawn from the 444-entry rational expression appendix">
+  <rect width="980" height="568" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 2.1 — Six-Family Fractional Argand Clock Showcase (From the 444-Entry Atlas)</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">One flagship clock from each of the 6 families (74 clocks each = 444 total), showing adjusted ticks, origin spokes, hollow holes, and rim tangents.</text>
+  <rect x="24.00" y="74.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="34.00" y="84.00" width="280" height="24" rx="6" fill="#f1f5f9"/>
+<text x="42.00" y="100.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#0284c7">CLK-001 · Fam I (12:72)</text>
+<text x="306.00" y="100.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#334155">120 ticks</text>
+
+<circle cx="100.00" cy="202.00" r="54.00" fill="#fafcff" stroke="#0284c7" stroke-width="2"/>
+<circle cx="100.00" cy="202.00" r="36.00" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1='100.00' y1='153.00' x2='100.00' y2='145.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='104.49' y1='150.70' x2='104.84' y2='146.71' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='108.94' y1='151.28' x2='109.64' y2='147.34' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='113.33' y1='152.25' x2='114.36' y2='148.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='117.61' y1='153.61' x2='118.98' y2='149.85' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='121.76' y1='155.33' x2='123.46' y2='151.70' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='124.50' y1='159.56' x2='128.50' y2='152.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='129.54' y1='159.81' x2='131.83' y2='156.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='133.10' y1='162.55' x2='135.67' y2='159.48' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='136.42' y1='165.58' x2='139.24' y2='162.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='139.45' y1='168.90' x2='142.52' y2='166.33' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='142.19' y1='172.46' x2='145.46' y2='170.17' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='142.44' y1='177.50' x2='149.36' y2='173.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='146.67' y1='180.24' x2='150.30' y2='178.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='148.39' y1='184.39' x2='152.15' y2='183.02' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='149.75' y1='188.67' x2='153.61' y2='187.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='150.72' y1='193.06' x2='154.66' y2='192.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='151.30' y1='197.51' x2='155.29' y2='197.16' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='149.00' y1='202.00' x2='157.00' y2='202.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='151.30' y1='206.49' x2='155.29' y2='206.84' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='150.72' y1='210.94' x2='154.66' y2='211.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='149.75' y1='215.33' x2='153.61' y2='216.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='148.39' y1='219.61' x2='152.15' y2='220.98' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='146.67' y1='223.76' x2='150.30' y2='225.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='142.44' y1='226.50' x2='149.36' y2='230.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='142.19' y1='231.54' x2='145.46' y2='233.83' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='139.45' y1='235.10' x2='142.52' y2='237.67' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='136.42' y1='238.42' x2='139.24' y2='241.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='133.10' y1='241.45' x2='135.67' y2='244.52' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='129.54' y1='244.19' x2='131.83' y2='247.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='124.50' y1='244.44' x2='128.50' y2='251.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='121.76' y1='248.67' x2='123.46' y2='252.30' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='117.61' y1='250.39' x2='118.98' y2='254.15' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='113.33' y1='251.75' x2='114.36' y2='255.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='108.94' y1='252.72' x2='109.64' y2='256.66' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='104.49' y1='253.30' x2='104.84' y2='257.29' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='100.00' y1='251.00' x2='100.00' y2='259.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='95.51' y1='253.30' x2='95.16' y2='257.29' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='91.06' y1='252.72' x2='90.36' y2='256.66' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='86.67' y1='251.75' x2='85.64' y2='255.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='82.39' y1='250.39' x2='81.02' y2='254.15' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='78.24' y1='248.67' x2='76.54' y2='252.30' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='75.50' y1='244.44' x2='71.50' y2='251.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='70.46' y1='244.19' x2='68.17' y2='247.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='66.90' y1='241.45' x2='64.33' y2='244.52' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='63.58' y1='238.42' x2='60.76' y2='241.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='60.55' y1='235.10' x2='57.48' y2='237.67' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='57.81' y1='231.54' x2='54.54' y2='233.83' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='57.56' y1='226.50' x2='50.64' y2='230.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='53.33' y1='223.76' x2='49.70' y2='225.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='51.61' y1='219.61' x2='47.85' y2='220.98' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='50.25' y1='215.33' x2='46.39' y2='216.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='49.28' y1='210.94' x2='45.34' y2='211.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='48.70' y1='206.49' x2='44.71' y2='206.84' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='51.00' y1='202.00' x2='43.00' y2='202.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='48.70' y1='197.51' x2='44.71' y2='197.16' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='49.28' y1='193.06' x2='45.34' y2='192.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='50.25' y1='188.67' x2='46.39' y2='187.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='51.61' y1='184.39' x2='47.85' y2='183.02' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='53.33' y1='180.24' x2='49.70' y2='178.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='57.56' y1='177.50' x2='50.64' y2='173.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='57.81' y1='172.46' x2='54.54' y2='170.17' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='60.55' y1='168.90' x2='57.48' y2='166.33' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='63.58' y1='165.58' x2='60.76' y2='162.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='66.90' y1='162.55' x2='64.33' y2='159.48' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='70.46' y1='159.81' x2='68.17' y2='156.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='75.50' y1='159.56' x2='71.50' y2='152.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='78.24' y1='155.33' x2='76.54' y2='151.70' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='82.39' y1='153.61' x2='81.02' y2='149.85' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='86.67' y1='152.25' x2='85.64' y2='148.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='91.06' y1='151.28' x2='90.36' y2='147.34' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='95.51' y1='150.70' x2='95.16' y2='146.71' stroke='#cbd5e1' stroke-width='0.7'/>
+<line x1="100.00" y1="202.00" x2="127.00" y2="155.23" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="100.00" y1="202.00" x2="131.74" y2="158.31" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="100.00" y1="202.00" x2="138.18" y2="163.82" stroke="#0284c7" stroke-width="2.5"/>
+<line x1="124.75" y1="150.38" x2="151.62" y2="177.25" stroke="#be123c" stroke-width="1.9" stroke-dasharray="3.5 2"/>
+<circle cx="100.00" cy="202.00" r="3.4" fill="#0f172a"/>
+<circle cx="131.74" cy="158.31" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+<circle cx="138.18" cy="163.82" r="4.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+
+<text x="168.00" y="140.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">g(x) = 1 + 1/(x + 2)</text>
+<text x="168.00" y="158.00" font-family="SF Mono, monospace" font-size="8.4" fill="#334155">Pole: -2 · Hole: 3</text>
+<text x="168.00" y="175.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0284c7">Origin: 3/2/9 (45°)</text>
+<text x="168.00" y="192.00" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">g′(0) = -1/4</text>
+<text x="168.00" y="209.00" font-family="SF Mono, monospace" font-size="8.4" fill="#047857">F* = 0.667 · z* = +0.43</text>
+<text x="168.00" y="226.00" font-family="SF Mono, monospace" font-size="8.4" fill="#475569">Line: Re(w) = 5/4</text>
+<text x="168.00" y="243.00" font-family="SF Mono, monospace" font-size="8.4" fill="#6d28d9">R_iso = 1.00</text>
+
+<rect x="36.00" y="275.00" width="276" height="19" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="174.00" y="287.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#334155">T₀: y = 3/2 - 1/4x</text>
+
+<rect x="340.00" y="74.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="350.00" y="84.00" width="280" height="24" rx="6" fill="#f1f5f9"/>
+<text x="358.00" y="100.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#059669">CLK-075 · Fam II (12:48)</text>
+<text x="622.00" y="100.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#334155">24 ticks</text>
+
+<circle cx="416.00" cy="202.00" r="54.00" fill="#fafcff" stroke="#059669" stroke-width="2"/>
+<circle cx="416.00" cy="202.00" r="36.00" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1='416.00' y1='153.00' x2='416.00' y2='145.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='429.33' y1='152.25' x2='430.36' y2='148.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='440.50' y1='159.56' x2='444.50' y2='152.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='452.42' y1='165.58' x2='455.24' y2='162.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='458.44' y1='177.50' x2='465.36' y2='173.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='465.75' y1='188.67' x2='469.61' y2='187.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='465.00' y1='202.00' x2='473.00' y2='202.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='465.75' y1='215.33' x2='469.61' y2='216.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='458.44' y1='226.50' x2='465.36' y2='230.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='452.42' y1='238.42' x2='455.24' y2='241.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='440.50' y1='244.44' x2='444.50' y2='251.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='429.33' y1='251.75' x2='430.36' y2='255.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='416.00' y1='251.00' x2='416.00' y2='259.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='402.67' y1='251.75' x2='401.64' y2='255.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='391.50' y1='244.44' x2='387.50' y2='251.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='379.58' y1='238.42' x2='376.76' y2='241.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='373.56' y1='226.50' x2='366.64' y2='230.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='366.25' y1='215.33' x2='362.39' y2='216.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='367.00' y1='202.00' x2='359.00' y2='202.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='366.25' y1='188.67' x2='362.39' y2='187.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='373.56' y1='177.50' x2='366.64' y2='173.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='379.58' y1='165.58' x2='376.76' y2='162.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='391.50' y1='159.56' x2='387.50' y2='152.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='402.67' y1='152.25' x2='401.64' y2='148.39' stroke='#cbd5e1' stroke-width='0.7'/>
+<line x1="416.00" y1="202.00" x2="443.00" y2="155.23" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="416.00" y1="202.00" x2="429.98" y2="149.84" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="416.00" y1="202.00" x2="416.00" y2="148.00" stroke="#059669" stroke-width="2.5"/>
+<line x1="397.00" y1="148.00" x2="435.00" y2="148.00" stroke="#be123c" stroke-width="1.9" stroke-dasharray="3.5 2"/>
+<circle cx="416.00" cy="202.00" r="3.4" fill="#0f172a"/>
+<circle cx="429.98" cy="149.84" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+<circle cx="416.00" cy="148.00" r="4.8" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+
+<text x="484.00" y="140.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">g(x) = 1 - 1/(x + 1)</text>
+<text x="484.00" y="158.00" font-family="SF Mono, monospace" font-size="8.4" fill="#334155">Pole: -1 · Hole: 1</text>
+<text x="484.00" y="175.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#059669">Origin: 0/0 (0°)</text>
+<text x="484.00" y="192.00" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">g′(0) = 1</text>
+<text x="484.00" y="209.00" font-family="SF Mono, monospace" font-size="8.4" fill="#047857">F* = 0.500 · z* = +0.00</text>
+<text x="484.00" y="226.00" font-family="SF Mono, monospace" font-size="8.4" fill="#475569">Line: Re(w) = 1/2</text>
+<text x="484.00" y="243.00" font-family="SF Mono, monospace" font-size="8.4" fill="#6d28d9">R_iso = 1.00</text>
+
+<rect x="352.00" y="275.00" width="276" height="19" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="490.00" y="287.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#334155">T₀: y = 0 + 1x</text>
+
+<rect x="656.00" y="74.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="666.00" y="84.00" width="280" height="24" rx="6" fill="#f1f5f9"/>
+<text x="674.00" y="100.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#7c3aed">CLK-149 · Fam III (12:48)</text>
+<text x="938.00" y="100.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#334155">24 ticks</text>
+
+<circle cx="732.00" cy="202.00" r="54.00" fill="#fafcff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="732.00" cy="202.00" r="36.00" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1='732.00' y1='153.00' x2='732.00' y2='145.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='745.33' y1='152.25' x2='746.36' y2='148.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='756.50' y1='159.56' x2='760.50' y2='152.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='768.42' y1='165.58' x2='771.24' y2='162.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='774.44' y1='177.50' x2='781.36' y2='173.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='781.75' y1='188.67' x2='785.61' y2='187.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='781.00' y1='202.00' x2='789.00' y2='202.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='781.75' y1='215.33' x2='785.61' y2='216.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='774.44' y1='226.50' x2='781.36' y2='230.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='768.42' y1='238.42' x2='771.24' y2='241.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='756.50' y1='244.44' x2='760.50' y2='251.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='745.33' y1='251.75' x2='746.36' y2='255.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='732.00' y1='251.00' x2='732.00' y2='259.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='718.67' y1='251.75' x2='717.64' y2='255.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='707.50' y1='244.44' x2='703.50' y2='251.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='695.58' y1='238.42' x2='692.76' y2='241.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='689.56' y1='226.50' x2='682.64' y2='230.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='682.25' y1='215.33' x2='678.39' y2='216.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='683.00' y1='202.00' x2='675.00' y2='202.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='682.25' y1='188.67' x2='678.39' y2='187.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='689.56' y1='177.50' x2='682.64' y2='173.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='695.58' y1='165.58' x2='692.76' y2='162.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='707.50' y1='159.56' x2='703.50' y2='152.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='718.67' y1='152.25' x2='717.64' y2='148.39' stroke='#cbd5e1' stroke-width='0.7'/>
+<line x1="732.00" y1="202.00" x2="778.77" y2="175.00" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="732.00" y1="202.00" x2="784.16" y2="188.02" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="732.00" y1="202.00" x2="786.00" y2="202.00" stroke="#7c3aed" stroke-width="2.5"/>
+<line x1="786.00" y1="183.00" x2="786.00" y2="221.00" stroke="#be123c" stroke-width="1.9" stroke-dasharray="3.5 2"/>
+<circle cx="732.00" cy="202.00" r="3.4" fill="#0f172a"/>
+<circle cx="784.16" cy="188.02" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+<circle cx="786.00" cy="202.00" r="4.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+
+<text x="800.00" y="140.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">g(x) = 2 + 1/(x + 1)</text>
+<text x="800.00" y="158.00" font-family="SF Mono, monospace" font-size="8.4" fill="#334155">Pole: -1 · Hole: 1</text>
+<text x="800.00" y="175.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#7c3aed">Origin: 3/12 (90°)</text>
+<text x="800.00" y="192.00" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">g′(0) = -1</text>
+<text x="800.00" y="209.00" font-family="SF Mono, monospace" font-size="8.4" fill="#047857">F* = 0.500 · z* = +0.00</text>
+<text x="800.00" y="226.00" font-family="SF Mono, monospace" font-size="8.4" fill="#475569">Line: Re(w) = 5/2</text>
+<text x="800.00" y="243.00" font-family="SF Mono, monospace" font-size="8.4" fill="#6d28d9">R_iso = 1.00</text>
+
+<rect x="668.00" y="275.00" width="276" height="19" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="806.00" y="287.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#334155">T₀: y = 3 - 1x</text>
+
+<rect x="24.00" y="318.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="34.00" y="328.00" width="280" height="24" rx="6" fill="#f1f5f9"/>
+<text x="42.00" y="344.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#d97706">CLK-223 · Fam IV (12:48)</text>
+<text x="306.00" y="344.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#334155">24 ticks</text>
+
+<circle cx="100.00" cy="446.00" r="54.00" fill="#fafcff" stroke="#d97706" stroke-width="2"/>
+<circle cx="100.00" cy="446.00" r="36.00" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1='100.00' y1='397.00' x2='100.00' y2='389.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='113.33' y1='396.25' x2='114.36' y2='392.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='124.50' y1='403.56' x2='128.50' y2='396.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='136.42' y1='409.58' x2='139.24' y2='406.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='142.44' y1='421.50' x2='149.36' y2='417.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='149.75' y1='432.67' x2='153.61' y2='431.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='149.00' y1='446.00' x2='157.00' y2='446.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='149.75' y1='459.33' x2='153.61' y2='460.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='142.44' y1='470.50' x2='149.36' y2='474.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='136.42' y1='482.42' x2='139.24' y2='485.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='124.50' y1='488.44' x2='128.50' y2='495.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='113.33' y1='495.75' x2='114.36' y2='499.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='100.00' y1='495.00' x2='100.00' y2='503.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='86.67' y1='495.75' x2='85.64' y2='499.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='75.50' y1='488.44' x2='71.50' y2='495.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='63.58' y1='482.42' x2='60.76' y2='485.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='57.56' y1='470.50' x2='50.64' y2='474.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='50.25' y1='459.33' x2='46.39' y2='460.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='51.00' y1='446.00' x2='43.00' y2='446.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='50.25' y1='432.67' x2='46.39' y2='431.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='57.56' y1='421.50' x2='50.64' y2='417.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='63.58' y1='409.58' x2='60.76' y2='406.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='75.50' y1='403.56' x2='71.50' y2='396.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='86.67' y1='396.25' x2='85.64' y2='392.39' stroke='#cbd5e1' stroke-width='0.7'/>
+<line x1="100.00" y1="446.00" x2="127.00" y2="399.23" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="100.00" y1="446.00" x2="113.98" y2="393.84" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="100.00" y1="446.00" x2="100.00" y2="392.00" stroke="#d97706" stroke-width="2.5"/>
+<line x1="81.00" y1="392.00" x2="119.00" y2="392.00" stroke="#be123c" stroke-width="1.9" stroke-dasharray="3.5 2"/>
+<circle cx="100.00" cy="446.00" r="3.4" fill="#0f172a"/>
+<circle cx="113.98" cy="393.84" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+<circle cx="100.00" cy="392.00" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+
+<text x="168.00" y="384.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">g(x) = 1 + 1/(x - 1)</text>
+<text x="168.00" y="402.00" font-family="SF Mono, monospace" font-size="8.4" fill="#334155">Pole: 1 · Hole: -1</text>
+<text x="168.00" y="419.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#d97706">Origin: 0/0 (0°)</text>
+<text x="168.00" y="436.00" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">g′(0) = -1</text>
+<text x="168.00" y="453.00" font-family="SF Mono, monospace" font-size="8.4" fill="#047857">F* = 0.500 · z* = +0.00</text>
+<text x="168.00" y="470.00" font-family="SF Mono, monospace" font-size="8.4" fill="#475569">Line: Re(w) = 1/2</text>
+<text x="168.00" y="487.00" font-family="SF Mono, monospace" font-size="8.4" fill="#6d28d9">R_iso = 1.00</text>
+
+<rect x="36.00" y="519.00" width="276" height="19" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="174.00" y="531.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#334155">T₀: y = 0 - 1x</text>
+
+<rect x="340.00" y="318.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="350.00" y="328.00" width="280" height="24" rx="6" fill="#f1f5f9"/>
+<text x="358.00" y="344.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#0d9488">CLK-297 · Fam V (12:48)</text>
+<text x="622.00" y="344.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#334155">72 ticks</text>
+
+<circle cx="416.00" cy="446.00" r="54.00" fill="#fafcff" stroke="#0d9488" stroke-width="2"/>
+<circle cx="416.00" cy="446.00" r="36.00" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1='416.00' y1='397.00' x2='416.00' y2='389.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='420.49' y1='394.70' x2='420.84' y2='390.71' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='424.94' y1='395.28' x2='425.64' y2='391.34' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='429.33' y1='396.25' x2='430.36' y2='392.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='433.61' y1='397.61' x2='434.98' y2='393.85' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='437.76' y1='399.33' x2='439.46' y2='395.70' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='440.50' y1='403.56' x2='444.50' y2='396.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='445.54' y1='403.81' x2='447.83' y2='400.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='449.10' y1='406.55' x2='451.67' y2='403.48' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='452.42' y1='409.58' x2='455.24' y2='406.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='455.45' y1='412.90' x2='458.52' y2='410.33' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='458.19' y1='416.46' x2='461.46' y2='414.17' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='458.44' y1='421.50' x2='465.36' y2='417.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='462.67' y1='424.24' x2='466.30' y2='422.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='464.39' y1='428.39' x2='468.15' y2='427.02' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='465.75' y1='432.67' x2='469.61' y2='431.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='466.72' y1='437.06' x2='470.66' y2='436.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='467.30' y1='441.51' x2='471.29' y2='441.16' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='465.00' y1='446.00' x2='473.00' y2='446.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='467.30' y1='450.49' x2='471.29' y2='450.84' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='466.72' y1='454.94' x2='470.66' y2='455.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='465.75' y1='459.33' x2='469.61' y2='460.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='464.39' y1='463.61' x2='468.15' y2='464.98' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='462.67' y1='467.76' x2='466.30' y2='469.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='458.44' y1='470.50' x2='465.36' y2='474.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='458.19' y1='475.54' x2='461.46' y2='477.83' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='455.45' y1='479.10' x2='458.52' y2='481.67' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='452.42' y1='482.42' x2='455.24' y2='485.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='449.10' y1='485.45' x2='451.67' y2='488.52' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='445.54' y1='488.19' x2='447.83' y2='491.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='440.50' y1='488.44' x2='444.50' y2='495.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='437.76' y1='492.67' x2='439.46' y2='496.30' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='433.61' y1='494.39' x2='434.98' y2='498.15' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='429.33' y1='495.75' x2='430.36' y2='499.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='424.94' y1='496.72' x2='425.64' y2='500.66' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='420.49' y1='497.30' x2='420.84' y2='501.29' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='416.00' y1='495.00' x2='416.00' y2='503.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='411.51' y1='497.30' x2='411.16' y2='501.29' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='407.06' y1='496.72' x2='406.36' y2='500.66' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='402.67' y1='495.75' x2='401.64' y2='499.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='398.39' y1='494.39' x2='397.02' y2='498.15' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='394.24' y1='492.67' x2='392.54' y2='496.30' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='391.50' y1='488.44' x2='387.50' y2='495.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='386.46' y1='488.19' x2='384.17' y2='491.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='382.90' y1='485.45' x2='380.33' y2='488.52' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='379.58' y1='482.42' x2='376.76' y2='485.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='376.55' y1='479.10' x2='373.48' y2='481.67' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='373.81' y1='475.54' x2='370.54' y2='477.83' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='373.56' y1='470.50' x2='366.64' y2='474.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='369.33' y1='467.76' x2='365.70' y2='469.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='367.61' y1='463.61' x2='363.85' y2='464.98' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='366.25' y1='459.33' x2='362.39' y2='460.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='365.28' y1='454.94' x2='361.34' y2='455.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='364.70' y1='450.49' x2='360.71' y2='450.84' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='367.00' y1='446.00' x2='359.00' y2='446.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='364.70' y1='441.51' x2='360.71' y2='441.16' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='365.28' y1='437.06' x2='361.34' y2='436.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='366.25' y1='432.67' x2='362.39' y2='431.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='367.61' y1='428.39' x2='363.85' y2='427.02' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='369.33' y1='424.24' x2='365.70' y2='422.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='373.56' y1='421.50' x2='366.64' y2='417.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='373.81' y1='416.46' x2='370.54' y2='414.17' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='376.55' y1='412.90' x2='373.48' y2='410.33' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='379.58' y1='409.58' x2='376.76' y2='406.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='382.90' y1='406.55' x2='380.33' y2='403.48' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='386.46' y1='403.81' x2='384.17' y2='400.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='391.50' y1='403.56' x2='387.50' y2='396.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='394.24' y1='399.33' x2='392.54' y2='395.70' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='398.39' y1='397.61' x2='397.02' y2='393.85' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='402.67' y1='396.25' x2='401.64' y2='392.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='407.06' y1='395.28' x2='406.36' y2='391.34' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='411.51' y1='394.70' x2='411.16' y2='390.71' stroke='#cbd5e1' stroke-width='0.7'/>
+<line x1="416.00" y1="446.00" x2="429.98" y2="393.84" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="416.00" y1="446.00" x2="434.47" y2="395.26" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="416.00" y1="446.00" x2="443.00" y2="399.23" stroke="#0d9488" stroke-width="2.5"/>
+<line x1="426.55" y1="389.73" x2="459.45" y2="408.73" stroke="#be123c" stroke-width="1.9" stroke-dasharray="3.5 2"/>
+<circle cx="416.00" cy="446.00" r="3.4" fill="#0f172a"/>
+<circle cx="434.47" cy="395.26" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+<circle cx="443.00" cy="399.23" r="4.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+
+<text x="484.00" y="384.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">g(x) = 1/2 + 1/4/(x + 1/2)</text>
+<text x="484.00" y="402.00" font-family="SF Mono, monospace" font-size="8.4" fill="#334155">Pole: -1/2 · Hole: 1</text>
+<text x="484.00" y="419.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0d9488">Origin: 1/4 (30°)</text>
+<text x="484.00" y="436.00" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">g′(0) = -1</text>
+<text x="484.00" y="453.00" font-family="SF Mono, monospace" font-size="8.4" fill="#047857">F* = 0.667 · z* = +0.43</text>
+<text x="484.00" y="470.00" font-family="SF Mono, monospace" font-size="8.4" fill="#475569">Line: Re(w) = 3/4</text>
+<text x="484.00" y="487.00" font-family="SF Mono, monospace" font-size="8.4" fill="#6d28d9">R_iso = 0.50</text>
+
+<rect x="352.00" y="519.00" width="276" height="19" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="490.00" y="531.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#334155">T₀: y = 1 - 1x</text>
+
+<rect x="656.00" y="318.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="666.00" y="328.00" width="280" height="24" rx="6" fill="#f1f5f9"/>
+<text x="674.00" y="344.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#be123c">CLK-371 · Fam VI (12:24)</text>
+<text x="938.00" y="344.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#334155">72 ticks</text>
+
+<circle cx="732.00" cy="446.00" r="54.00" fill="#fafcff" stroke="#be123c" stroke-width="2"/>
+<circle cx="732.00" cy="446.00" r="36.00" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1='732.00' y1='397.00' x2='732.00' y2='389.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='736.49' y1='394.70' x2='736.84' y2='390.71' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='740.94' y1='395.28' x2='741.64' y2='391.34' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='745.33' y1='396.25' x2='746.36' y2='392.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='749.61' y1='397.61' x2='750.98' y2='393.85' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='753.76' y1='399.33' x2='755.46' y2='395.70' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='756.50' y1='403.56' x2='760.50' y2='396.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='761.54' y1='403.81' x2='763.83' y2='400.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='765.10' y1='406.55' x2='767.67' y2='403.48' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='768.42' y1='409.58' x2='771.24' y2='406.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='771.45' y1='412.90' x2='774.52' y2='410.33' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='774.19' y1='416.46' x2='777.46' y2='414.17' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='774.44' y1='421.50' x2='781.36' y2='417.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='778.67' y1='424.24' x2='782.30' y2='422.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='780.39' y1='428.39' x2='784.15' y2='427.02' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='781.75' y1='432.67' x2='785.61' y2='431.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='782.72' y1='437.06' x2='786.66' y2='436.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='783.30' y1='441.51' x2='787.29' y2='441.16' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='781.00' y1='446.00' x2='789.00' y2='446.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='783.30' y1='450.49' x2='787.29' y2='450.84' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='782.72' y1='454.94' x2='786.66' y2='455.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='781.75' y1='459.33' x2='785.61' y2='460.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='780.39' y1='463.61' x2='784.15' y2='464.98' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='778.67' y1='467.76' x2='782.30' y2='469.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='774.44' y1='470.50' x2='781.36' y2='474.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='774.19' y1='475.54' x2='777.46' y2='477.83' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='771.45' y1='479.10' x2='774.52' y2='481.67' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='768.42' y1='482.42' x2='771.24' y2='485.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='765.10' y1='485.45' x2='767.67' y2='488.52' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='761.54' y1='488.19' x2='763.83' y2='491.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='756.50' y1='488.44' x2='760.50' y2='495.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='753.76' y1='492.67' x2='755.46' y2='496.30' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='749.61' y1='494.39' x2='750.98' y2='498.15' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='745.33' y1='495.75' x2='746.36' y2='499.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='740.94' y1='496.72' x2='741.64' y2='500.66' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='736.49' y1='497.30' x2='736.84' y2='501.29' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='732.00' y1='495.00' x2='732.00' y2='503.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='727.51' y1='497.30' x2='727.16' y2='501.29' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='723.06' y1='496.72' x2='722.36' y2='500.66' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='718.67' y1='495.75' x2='717.64' y2='499.61' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='714.39' y1='494.39' x2='713.02' y2='498.15' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='710.24' y1='492.67' x2='708.54' y2='496.30' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='707.50' y1='488.44' x2='703.50' y2='495.36' stroke='#475569' stroke-width='1.2'/>
+      <line x1='702.46' y1='488.19' x2='700.17' y2='491.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='698.90' y1='485.45' x2='696.33' y2='488.52' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='695.58' y1='482.42' x2='692.76' y2='485.24' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='692.55' y1='479.10' x2='689.48' y2='481.67' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='689.81' y1='475.54' x2='686.54' y2='477.83' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='689.56' y1='470.50' x2='682.64' y2='474.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='685.33' y1='467.76' x2='681.70' y2='469.46' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='683.61' y1='463.61' x2='679.85' y2='464.98' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='682.25' y1='459.33' x2='678.39' y2='460.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='681.28' y1='454.94' x2='677.34' y2='455.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='680.70' y1='450.49' x2='676.71' y2='450.84' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='683.00' y1='446.00' x2='675.00' y2='446.00' stroke='#475569' stroke-width='1.2'/>
+      <line x1='680.70' y1='441.51' x2='676.71' y2='441.16' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='681.28' y1='437.06' x2='677.34' y2='436.36' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='682.25' y1='432.67' x2='678.39' y2='431.64' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='683.61' y1='428.39' x2='679.85' y2='427.02' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='685.33' y1='424.24' x2='681.70' y2='422.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='689.56' y1='421.50' x2='682.64' y2='417.50' stroke='#475569' stroke-width='1.2'/>
+      <line x1='689.81' y1='416.46' x2='686.54' y2='414.17' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='692.55' y1='412.90' x2='689.48' y2='410.33' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='695.58' y1='409.58' x2='692.76' y2='406.76' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='698.90' y1='406.55' x2='696.33' y2='403.48' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='702.46' y1='403.81' x2='700.17' y2='400.54' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='707.50' y1='403.56' x2='703.50' y2='396.64' stroke='#475569' stroke-width='1.2'/>
+      <line x1='710.24' y1='399.33' x2='708.54' y2='395.70' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='714.39' y1='397.61' x2='713.02' y2='393.85' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='718.67' y1='396.25' x2='717.64' y2='392.39' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='723.06' y1='395.28' x2='722.36' y2='391.34' stroke='#cbd5e1' stroke-width='0.7'/>
+      <line x1='727.51' y1='394.70' x2='727.16' y2='390.71' stroke='#cbd5e1' stroke-width='0.7'/>
+<line x1="732.00" y1="446.00" x2="786.00" y2="446.00" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="732.00" y1="446.00" x2="782.74" y2="427.53" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="732.00" y1="446.00" x2="759.00" y2="399.23" stroke="#be123c" stroke-width="2.5"/>
+<line x1="742.55" y1="389.73" x2="775.45" y2="408.73" stroke="#be123c" stroke-width="1.9" stroke-dasharray="3.5 2"/>
+<circle cx="732.00" cy="446.00" r="3.4" fill="#0f172a"/>
+<circle cx="782.74" cy="427.53" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+<circle cx="759.00" cy="399.23" r="4.8" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+
+<text x="800.00" y="384.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">g(x) = 3 - 2/(x + 1)</text>
+<text x="800.00" y="402.00" font-family="SF Mono, monospace" font-size="8.4" fill="#334155">Pole: -1 · Hole: 2</text>
+<text x="800.00" y="419.00" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#be123c">Origin: 1/2 (30°)</text>
+<text x="800.00" y="436.00" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">g′(0) = 2</text>
+<text x="800.00" y="453.00" font-family="SF Mono, monospace" font-size="8.4" fill="#047857">F* = 0.333 · z* = -0.43</text>
+<text x="800.00" y="470.00" font-family="SF Mono, monospace" font-size="8.4" fill="#475569">Line: Re(w) = 2</text>
+<text x="800.00" y="487.00" font-family="SF Mono, monospace" font-size="8.4" fill="#6d28d9">R_iso = 1.41</text>
+
+<rect x="668.00" y="519.00" width="276" height="19" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="806.00" y="531.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#334155">T₀: y = 1 + 2x</text>
+
+</svg>
