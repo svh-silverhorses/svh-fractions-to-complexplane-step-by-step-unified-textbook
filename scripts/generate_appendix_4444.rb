@@ -746,9 +746,11 @@ def build_class_svg(cls_info, reps, title, subtitle, left_title, right_title, ex
     hole_svg = "<circle cx='#{fmt(sx.call(hx))}' cy='#{fmt(sy.call(hy))}' r='4.8' fill='#ffffff' stroke='#0f172a' stroke-width='2.1'/>"
   end
 
-  # Right Panel: Calibrated Argand Clock centered at (626, 246), ro=88, ri=58 + clean metric cards at x: 742..924
-  cx = 618.0; cy = 248.0; ro = 82.0; ri = 54.0
+  # Right Panel: Calibrated Argand Clock centered at (619, 248), ro=75, ri=49 + clean metric cards at x: 734..920
+  cx = 619.0; cy = 248.0; ro = 75.0; ri = 49.0
   pt = ->(deg, rad) { a = deg * Math::PI / 180.0; [cx + rad * Math.sin(a), cy - rad * Math.cos(a)] }
+  ang_dist = ->(a, b) { diff = (a - b).abs % 360.0; [diff, 360.0 - diff].min }
+
   vis_t = [e0[:total_ticks], 72].min
   ticks = (0...vis_t).map do |t|
     deg = t * (360.0 / vis_t)
@@ -761,12 +763,53 @@ def build_class_svg(cls_info, reps, title, subtitle, left_title, right_title, ex
   deg0 = e0[:origin_deg]
   px, py = pt.call(deg0, ro)
   a0 = deg0 * Math::PI / 180.0
-  tx1 = px - 28.0 * Math.cos(a0); ty1 = py - 28.0 * Math.sin(a0)
-  tx2 = px + 28.0 * Math.cos(a0); ty2 = py + 28.0 * Math.sin(a0)
+  tx1 = px - 24.0 * Math.cos(a0); ty1 = py - 24.0 * Math.sin(a0)
+  tx2 = px + 24.0 * Math.cos(a0); ty2 = py + 24.0 * Math.sin(a0)
   deg_h = ((360.0 / e0[:outer_m]) * e0[:y_hole].to_f) % 360.0
   hpx, hpy = pt.call(deg_h, ro)
   deg_a = ((360.0 / e0[:outer_m]) * e0[:asym].to_f) % 360.0
   apx, apy = pt.call(deg_a, ro)
+
+  # Direct-proportionality cardinal fraction labels (M/kM, 3/(3k), 6/(6k), 9/(9k)) + fine fractional tick labels
+  om = e0[:outer_m]
+  km = e0[:k_mult]
+  cardinals = [
+    [0.0,   "#{om}/#{om * km}",               "middle", 0.0,  -12.0],
+    [90.0,  "#{om / 4}/#{(om / 4) * km}",     "start",   9.0,   3.0],
+    [180.0, "#{om / 2}/#{(om / 2) * km}",     "middle", 0.0,   16.0],
+    [270.0, "#{(3 * om) / 4}/#{((3 * om) / 4) * km}", "end", -9.0, 3.0]
+  ]
+  card_labels = cardinals.map do |cdeg, clbl, anc, dx_off, dy_off|
+    busy = (ang_dist.call(cdeg, deg0) < 16.0 || ang_dist.call(cdeg, deg_h) < 13.0)
+    extra = busy ? 7.0 : 0.0
+    rx, ry = pt.call(cdeg, ro + extra)
+    "<text x='#{fmt(rx + dx_off)}' y='#{fmt(ry + dy_off)}' text-anchor='#{anc}' font-family='SF Mono, monospace' font-size='8.4' font-weight='700' fill='#334155'>#{clbl}</text>"
+  end.join("\n      ")
+
+  # Pick 2–3 clean fractional sub-ticks matching the clock's exact tick resolution d_tick (avoiding spokes!)
+  d_sub = e0[:d_tick]
+  sub_candidates =
+    if d_sub == 2
+      [[45.0, "3/2"], [135.0, "9/2"], [225.0, "15/2"], [315.0, "21/2"]]
+    elsif d_sub == 4
+      [[45.0, "3/2"], [127.5, "17/4"], [217.5, "29/4"], [315.0, "21/2"]]
+    elsif d_sub == 6
+      [[45.0, "3/2"], [125.0, "25/6"], [220.0, "22/3"], [315.0, "21/2"]]
+    else
+      [[45.0, "3/2"], [135.0, "9/2"], [225.0, "15/2"], [315.0, "21/2"]]
+    end
+
+  sub_labels = sub_candidates.select do |sdeg, _|
+    ang_dist.call(sdeg, deg0) > 22.0 && ang_dist.call(sdeg, deg_h) > 18.0 && ang_dist.call(sdeg, deg_a) > 15.0
+  end.first(3).map do |sdeg, slbl|
+    tx_in, ty_in = pt.call(sdeg, ro - 4.0)
+    tx_out, ty_out = pt.call(sdeg, ro + 5.0)
+    lx, ly = pt.call(sdeg, ro + 16.5)
+    anc = (sdeg > 10.0 && sdeg < 170.0) ? "start" : ((sdeg > 190.0 && sdeg < 350.0) ? "end" : "middle")
+    dx_nudge = anc == "start" ? -3.0 : (anc == "end" ? 3.0 : 0.0)
+    "<line x1='#{fmt(tx_in)}' y1='#{fmt(ty_in)}' x2='#{fmt(tx_out)}' y2='#{fmt(ty_out)}' stroke='#{col}' stroke-width='1.5'/>" \
+    "<text x='#{fmt(lx + dx_nudge)}' y='#{fmt(ly + 3.0)}' text-anchor='#{anc}' font-family='SF Mono, monospace' font-size='8' font-weight='700' fill='#{col}'>#{slbl}</text>"
+  end.join("\n      ")
 
   # Axes inside plot rect (only draw if 0 lies in window)
   xaxis_svg = (ymin <= 0 && ymax >= 0) ? "<line x1='#{fmt(lx0)}' y1='#{fmt(sy.call(0))}' x2='#{fmt(lx1)}' y2='#{fmt(sy.call(0))}' stroke='#64748b' stroke-width='1.3'/>" : ""
@@ -805,6 +848,8 @@ def build_class_svg(cls_info, reps, title, subtitle, left_title, right_title, ex
       <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ro)}" fill="#fafcff" stroke="#{col}" stroke-width="2.2"/>
       <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ri)}" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
       #{ticks}
+      #{card_labels}
+      #{sub_labels}
       <line x1="#{fmt(cx)}" y1="#{fmt(cy)}" x2="#{fmt(apx)}" y2="#{fmt(apy)}" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/>
       <line x1="#{fmt(cx)}" y1="#{fmt(cy)}" x2="#{fmt(hpx)}" y2="#{fmt(hpy)}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2"/>
       <line x1="#{fmt(cx)}" y1="#{fmt(cy)}" x2="#{fmt(px)}" y2="#{fmt(py)}" stroke="#{col}" stroke-width="2.8"/>
@@ -813,9 +858,9 @@ def build_class_svg(cls_info, reps, title, subtitle, left_title, right_title, ex
       <circle cx="#{fmt(hpx)}" cy="#{fmt(hpy)}" r="4.6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
       <circle cx="#{fmt(px)}" cy="#{fmt(py)}" r="5.5" fill="#{col}" stroke="#ffffff" stroke-width="1.8"/>
 
-      <rect x="#{fmt(cx - 46)}" y="#{fmt(cy - 16)}" width="92" height="32" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/>
-      <text x="#{fmt(cx)}" y="#{fmt(cy - 2)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#{col}">#{e0[:clock_scale]} Clock</text>
-      <text x="#{fmt(cx)}" y="#{fmt(cy + 10)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#334155">#{e0[:total_ticks]} ticks</text>
+      <rect x="#{fmt(cx - 48)}" y="#{fmt(cy - 16)}" width="96" height="32" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="#{fmt(cx)}" y="#{fmt(cy - 2)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#{col}">#{e0[:clock_scale]} Clock</text>
+      <text x="#{fmt(cx)}" y="#{fmt(cy + 10)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.1" fill="#334155">#{e0[:total_ticks]} ticks (Δ=1/#{d_sub})</text>
 
       <!-- Metric Cards neatly stacked on right side of Panel B (x: 734..920) -->
       <rect x="734" y="116" width="186" height="82" rx="9" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
