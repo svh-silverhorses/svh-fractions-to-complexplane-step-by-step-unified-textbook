@@ -2,12 +2,49 @@
 
 > **Atlas Scope:** An illustrated teaching tour across 11 distinct single-variable rational classifications — interleaving function graphs, calibrated Argand clocks, tangent lines, derivatives, Euler's number $e$, and 4,444 machine-verified rational clocks (`CLK-0001` through `CLK-4444`).
 
+> **Start Here — Reader's Guide:** [Complete Visual Guide to Reading the Argand Clock Tables & 11 Categorizations](../GUIDE_Reading_Argand_Clock_Tables.md)  
 > **Series:** SVH ✧ Silver Horses — ⚜ The Philosophers  
 > **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 > **Verified Atlas Size:** Exactly **4,444** distinct single-variable rational expressions (`11 Classifications × 404 Clocks = 4,444`, stopped cleanly at `CLK-4444`)  
 > **Full Machine-Readable CSV:** [`data/SVH_4444_Rational_Argand_Clocks.csv`](../data/SVH_4444_Rational_Argand_Clocks.csv)  
 > **Reproducible Generator:** [`scripts/generate_appendix_4444.rb`](../scripts/generate_appendix_4444.rb)  
 > **Originality & IP Status:** 17 U.S.C. § 102(b) Cleared — 100% original SVH prose, classification atlas, teaching commentaries, and reproducible SVG diagrams; primary sources credited in Section 2.13.
+
+---
+
+## 2.0 Reader's Guide — How to Read Every Argand Clock Table & Categorization
+
+Before diving into the 11 classifications and 4,444 clocks below, use this two-minute visual key to decode **every column of every table** and **how the 11 classifications divide the space of rational functions**. For the expanded standalone manual with CSV crosswalks and step-by-step paper-sketching instructions, open [`GUIDE_Reading_Argand_Clock_Tables.md`](../GUIDE_Reading_Argand_Clock_Tables.md).
+
+![Reader's Blueprint — How to decode every column of the 4,444 Argand clock tables and all 11 rational classifications](../figures/fig_00_how_to_read_argand_clock_tables.svg)
+
+> **Figure 2.0 (Reader's Blueprint):** Every row in Chapter 2 and Appendix Volumes 01–11 flows left to right across four linked layers — **Algebra & Singularities**, **Origin Tangent Calculus**, **Dual-Scale Argand Clock Construction**, and **Critical Fractiles & Extended Plane $\Phi$**.
+
+### How to Decode Any Table Row (Column-by-Column Key)
+
+| Table Column | Layer | Exact Meaning & Formula | Sample (`CLK-0002`) |
+| :--- | :---: | :--- | :--- |
+| **ID** | Algebra | Unique catalog key (`CLK-0001`–`CLK-4444`; 404 entries per class) | `CLK-0002` |
+| **Rational Expression $R(x)$** | Algebra | Unreduced fraction $\frac{P(x)}{Q(x)}$ carrying a hidden shared factor $(x - r)$ | $(x^2 - 2x - 15)/(x^2 - 4x - 5)$ |
+| **Reduced Form $g(x)$** | Algebra | Mixed form $A + \frac{K}{x - p}$ exposing asymptote $A$, residue $K$, and pole $p$ | $1 + \frac{2}{x + 1}$ |
+| **Hole $(r, y)$** | Algebra | Removable $0/0$ puncture at $x = r$ with exact limit $y = \lim_{x \to r} R(x)$ | (5, 4/3) |
+| **Pole** | Algebra | Uncancelable vertical asymptote $x = p$ mapped to $\infty \in \Phi$ | −1 |
+| **Origin Tangent $T_0(x)$** | Calculus | Tangent line $y = g(0) + g'(0)x$ kissing the curve at $x = 0$ (height & slope) | $y = 3 - 2x$ |
+| **Clock ($M:kM$)** | Argand | Outer ring $M$ (12 or 24) locked to inner ring $kM$ via $n_{\text{inner}} = k \cdot h_{\text{outer}}$ | **12:60** (k = 5) |
+| **Ticks** | Argand | Fine outer tick count $T$ from landmark LCD; spacing is $360^\circ / T$ | 72 (5° per tick) |
+| **Spoke** *(Volumes)* | Argand | Origin pair `g(0) : k·g(0)` and clockwise angle $(360^\circ/M)\cdot g(0) \bmod 360^\circ$ | `3 : 15` (90° East) |
+| **$F^{\ast} \;/\; z^{\ast}$** | Fractile | Critical fractile $F^{\ast} \in (0, 1)$ and standard Normal quantile $z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})$ | 0.333 / −0.43 |
+| **Line $\mathrm{Re}(w)$** | Plane Φ | Vertical line produced when origin-centered circle $\lvert z \rvert = \lvert p \rvert$ unrolls on $\Phi$ | 2 |
+| **Fixed Points** *(Volumes)* | Plane Φ | Solutions of $g(z) = z$: real attractors/repellers, `a ± bi` elliptic, or `(dbl)` parabolic | 1.73, −1.73 (±√3) |
+
+### How the 11 Categorizations Sort All 4,444 Clocks
+
+| Bucket | Classes | Algebraic Signature | Geometric Behavior on Graph & Argand Circle |
+| :--- | :---: | :--- | :--- |
+| **Positive Floors & Ceilings** | **C01–C04** | $A \in \{1..7\}$, $z_p \lt 0$, $K \gt 0$ or $K \lt 0$ | Standard descending floors (C01, C03) vs. concave-down Newsvendor & saturation ceilings (C02, C04) |
+| **Mirror, Euler $e$ & Non-Monic** | **C05–C07** | $z_p \gt 0$, Padé $(b+ax)/(d-cx)$, or $c \in \{2..6\}$ | Reversed origin concavity (C05), $[1/1]$ Padé $e^x$ / unit-circle Cayley maps (C06), and high-tick fractional poles (C07) |
+| **Zero & Negative Asymptotes** | **C08–C09** | $A = 0$ (proper) or $A \lt 0$ (inverted) | Pure reciprocal hyperbolas with constant-area tangent triangles (C08) and counterclockwise negative dial wraps (C09) |
+| **Orbits & Fractal Threshold** | **C10–C11** | Metallic/root fixed points or trace $a + d = 0$ | Cobweb staircases into Golden $\varphi$ & $\sqrt{N}$ (C10) and exact period-2 involutions $g(g(z)) = z$ bordering Julia fractals (C11) |
 
 ---
 

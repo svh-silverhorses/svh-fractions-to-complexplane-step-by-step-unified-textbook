@@ -2,9 +2,36 @@
 
 *Entries `CLK-1213` through `CLK-1616` (404 Verified Rational Expressions & Calibrated Argand Clocks)*
 
+> **Reader's Guide:** [How to Read These Argand Clock Tables & Categorizations](../GUIDE_Reading_Argand_Clock_Tables.md)  
 > **Parent Chapter:** [Chapter 2 — 11 Rational Classifications & 4,444-Clock Atlas](../chapters/Ch02_Rational_Classifications_and_4444_Clock_Atlas.md)  
 > **Master CSV:** [`data/SVH_4444_Rational_Argand_Clocks.csv`](../data/SVH_4444_Rational_Argand_Clocks.csv)  
 > **Originality & IP Status:** 17 U.S.C. § 102(b) Cleared — 100% original SVH catalog and figures.
+
+## How to Read Every Row in This Volume
+
+> **Four-Layer Reading Flow (Left to Right):** **1. Algebra** (`R(x)` cancels `(x − r)` to give reduced `g(x) = A + K/(x − p)`, hollow `Hole (r, y)`, and vertical `Pole`) → **2. Tangent** (`T₀(x) = g(0) + g′(0)x` gives origin height and slope at `x = 0`) → **3. Argand Clock** (`Clock M:kM` locks inner = `k × outer`, `Ticks` gives spacing `360°/T`, and `Spoke h : k·h (θ°)` locates the origin rotation vector clockwise from 12 o'clock) → **4. Extended Plane Φ** (`F* / z*` gives critical fractile and Normal quantile, `Line Re(w)` is the vertical line onto which `|z| = |pole|` unrolls, and `Fixed Points` solve `g(z) = z`).
+
+<details>
+<summary><strong>Quick 12-Column Symbol Decoder (Click to Expand or Open Full Visual Guide)</strong></summary>
+
+| Column | What It Means | Quick Example (`CLK-0002`) |
+| :--- | :--- | :--- |
+| **ID** | Unique catalog number (`CLK-0001`–`CLK-4444`) | `CLK-0002` |
+| **Rational Expression R(x)** | Unreduced single-variable rational fraction before canceling `(x − r)` | `(x² − 2x − 15) / (x² − 4x − 5)` |
+| **Reduced Form g(x)** | Mixed form `A + K/(x − p)` exposing asymptote `A`, residue `K`, and pole `p` | `1 + 2/(x + 1)` |
+| **Hole (r, y)** | Removable `0/0` puncture coordinate `(r, lim_{x→r} R(x))` | `(5, 4/3)` |
+| **Pole** | Vertical asymptote `x = p` where `g(p) = ∞` on Φ | `−1` |
+| **Origin Tangent T₀(x)** | Exact straight tangent line `y = g(0) + g′(0)x` kissing the curve at `x = 0` | `y = 3 − 2x` (height 3, slope −2) |
+| **Clock (M:kM)** | Outer ring `M` (12 or 24) paired with inner ring `kM` (`inner = k × outer`) | `12:60` (1 : 5 ratio) |
+| **Ticks** | Total fine outer divisions (`360° / Ticks` per mark) from landmark LCD | `72` (5° per tick) |
+| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `` `3 : 15` (90°) `` |
+| **F* / z*** | Critical fractile `F* ∈ (0, 1)` and Normal quantile `z* = Φ_norm⁻¹(F*)` | `0.333 / −0.43` |
+| **Line Re(w)** | Vertical line `Re(w) = const` produced when circle `∣z∣ = ∣pole∣` unrolls on Φ | `2` |
+| **Fixed Points** | Solutions of `g(z) = z` (real attractors/repellers, `a ± bi` elliptic, or `dbl`) | `1.73, −1.73` (`±√3`) |
+
+See the complete illustrated manual and 11-class categorization compass in [`GUIDE_Reading_Argand_Clock_Tables.md`](../GUIDE_Reading_Argand_Clock_Tables.md).
+
+</details>
 
 ![Class 04 — Saturation Ceiling & Kinetics Clocks (A = 2..7, K < 0)](../figures/fig_14_class04_saturation_ceiling_tangents.svg)
 

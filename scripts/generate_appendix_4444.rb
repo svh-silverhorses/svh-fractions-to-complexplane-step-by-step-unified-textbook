@@ -971,6 +971,228 @@ end
 
 build_fig_10_4444(all_entries)
 
+# Build Figure 0.0 — Visual Reader's Blueprint for Decoding Argand Clock Tables & 11 Classifications
+def build_fig_00_reader_guide
+  # Mini Cartesian plot of CLK-0002: g(x) = 1 + 2/(x + 1), pole=-1, asym=1, hole=(5, 4/3), T0: y = 3 - 2x
+  lx0 = 46.0; lx1 = 326.0; ly0 = 266.0; ly1 = 482.0
+  xmin = -3.8; xmax = 6.2; ymin = -2.2; ymax = 5.4
+  sx = ->(x) { lx0 + (x - xmin) / (xmax - xmin) * (lx1 - lx0) }
+  sy = ->(y) { ly1 - (y - ymin) / (ymax - ymin) * (ly1 - ly0) }
+
+  lp = []; rp = []
+  xv = xmin
+  while xv <= xmax
+    if (xv + 1.0).abs > 0.14
+      yv = 1.0 + 2.0 / (xv + 1.0)
+      if yv >= ymin && yv <= ymax
+        (xv < -1.0 ? lp : rp) << [sx.call(xv), sy.call(yv)]
+      end
+    end
+    xv += 0.05
+  end
+
+  # Tangent T0(x) = 3 - 2x clipped cleanly to plot window
+  t_pts = []
+  (-1.2..2.6).step(0.05) do |tx|
+    ty = 3.0 - 2.0 * tx
+    t_pts << [sx.call(tx), sy.call(ty)] if ty >= ymin && ty <= ymax
+  end
+
+  # Mini 12:60 Argand Clock centered at (520, 374), ro=80, ri=52, 72 ticks (5 deg each)
+  cx = 520.0; cy = 374.0; ro = 80.0; ri = 52.0
+  pt = ->(deg, rad) { a = deg * Math::PI / 180.0; [cx + rad * Math.sin(a), cy - rad * Math.cos(a)] }
+  ticks_svg = (0...72).map do |t|
+    deg = t * 5.0
+    maj = (t % 6 == 0)
+    x1, y1 = pt.call(deg, maj ? ro - 6 : ro - 3)
+    x2, y2 = pt.call(deg, maj ? ro + 4 : ro + 2)
+    "<line x1='#{fmt(x1)}' y1='#{fmt(y1)}' x2='#{fmt(x2)}' y2='#{fmt(y2)}' stroke='#{maj ? '#334155' : '#cbd5e1'}' stroke-width='#{maj ? 1.35 : 0.75}'/>"
+  end.join("\n      ")
+
+  ax, ay = pt.call(30.0, ro)   # Asymptote y = 1 (30 deg)
+  hx, hy = pt.call(40.0, ro)   # Hole y = 4/3 (40 deg)
+  px, py = pt.call(90.0, ro)   # Flagship origin g(0) = 3 -> 3:15 at 90 deg
+
+  svg = <<~SVG
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="1040" height="620" role="img" aria-label="Reader blueprint explaining how to decode every column of the 4,444 Argand clock tables and all 11 rational function classifications">
+      <rect width="1040" height="620" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="24" y="33" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16.2" font-weight="700" fill="#0f172a">Reader's Blueprint — How to Decode Any Row in the 4,444 Argand Clock Tables &amp; 11 Classifications</text>
+      <text x="24" y="52" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Worked example row CLK-0002: every table row reads left-to-right across four linked layers — Algebra → Calculus → Argand Clock → Extended Plane Φ.</text>
+
+      <!-- BAND 1: ANNOTATED LIVE TABLE ROW (CLK-0002) -->
+      <rect x="20" y="66" width="1000" height="150" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+
+      <!-- 4 Group Header Pills -->
+      <rect x="28" y="74" width="440" height="22" rx="6" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1"/>
+      <text x="248" y="88.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="10" font-weight="700" fill="#3730a3">LAYER 1 · ALGEBRA &amp; SINGULARITIES</text>
+
+      <rect x="474" y="74" width="108" height="22" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+      <text x="528" y="88.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="10" font-weight="700" fill="#9f1239">LAYER 2 · TANGENT</text>
+
+      <rect x="588" y="74" width="208" height="22" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+      <text x="692" y="88.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="10" font-weight="700" fill="#065f46">LAYER 3 · ARGAND CLOCK</text>
+
+      <rect x="802" y="74" width="210" height="22" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="907" y="88.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="10" font-weight="700" fill="#5b21b6">LAYER 4 · FRACTILE &amp; PLANE Φ</text>
+
+      <!-- Table Header Strip (y=100..124) -->
+      <rect x="28" y="100" width="984" height="24" rx="4" fill="#0f172a"/>
+      <text x="60"  y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#f8fafc">ID</text>
+      <text x="172" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#f8fafc">Rational Expression R(x)</text>
+      <text x="298" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#f8fafc">Reduced g(x)</text>
+      <text x="382" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#f8fafc">Hole (r, y)</text>
+      <text x="444" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#f8fafc">Pole</text>
+      <text x="528" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#fecdd3">Tangent T₀(x)</text>
+      <text x="615" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#a7f3d0">Clock</text>
+      <text x="665" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#a7f3d0">Ticks</text>
+      <text x="742" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#a7f3d0">Spoke (Angle)</text>
+      <text x="845" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#ddd6fe">F* / z*</text>
+      <text x="910" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#ddd6fe">Re(w)</text>
+      <text x="973" y="115.5" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#ddd6fe">Fixed Pts</text>
+
+      <!-- Live Data Row Strip (y=124..152) -->
+      <rect x="28"  y="124" width="440" height="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+      <rect x="474" y="124" width="108" height="28" fill="#fff5f6" stroke="#fda4af" stroke-width="0.9"/>
+      <rect x="588" y="124" width="208" height="28" fill="#f0fdf9" stroke="#6ee7b7" stroke-width="0.9"/>
+      <rect x="802" y="124" width="210" height="28" fill="#faf5ff" stroke="#c4b5fd" stroke-width="0.9"/>
+
+      <!-- Column Dividers -->
+      <line x1="92"  y1="100" x2="92"  y2="152" stroke="#cbd5e1" stroke-width="0.8"/>
+      <line x1="252" y1="100" x2="252" y2="152" stroke="#cbd5e1" stroke-width="0.8"/>
+      <line x1="344" y1="100" x2="344" y2="152" stroke="#cbd5e1" stroke-width="0.8"/>
+      <line x1="420" y1="100" x2="420" y2="152" stroke="#cbd5e1" stroke-width="0.8"/>
+      <line x1="642" y1="100" x2="642" y2="152" stroke="#a7f3d0" stroke-width="0.8"/>
+      <line x1="688" y1="100" x2="688" y2="152" stroke="#a7f3d0" stroke-width="0.8"/>
+      <line x1="888" y1="100" x2="888" y2="152" stroke="#ddd6fe" stroke-width="0.8"/>
+      <line x1="934" y1="100" x2="934" y2="152" stroke="#ddd6fe" stroke-width="0.8"/>
+
+      <text x="60"  y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#1e293b">CLK-0002</text>
+      <text x="172" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.8" fill="#0f172a">(x²−2x−15)/(x²−4x−5)</text>
+      <text x="298" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#3730a3">1 + 2/(x+1)</text>
+      <text x="382" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9" fill="#0f172a">(5, 4/3)</text>
+      <text x="444" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#be123c">−1</text>
+      <text x="528" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#9f1239">y = 3 − 2x</text>
+      <text x="615" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#047857">12:60</text>
+      <text x="665" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" fill="#065f46">72</text>
+      <text x="742" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9" font-weight="700" fill="#047857">3 : 15 (90°)</text>
+      <text x="845" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#4c1d95">0.333 / −0.43</text>
+      <text x="910" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#5b21b6">2</text>
+      <text x="973" y="141.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#4c1d95">1.73, −1.73</text>
+
+      <!-- 4 Plain-English Decode Callout Cards (y=158..208) -->
+      <rect x="28" y="158" width="440" height="50" rx="7" fill="#f8fafc" stroke="#c7d2fe" stroke-width="1"/>
+      <text x="38" y="175" font-family="Avenir Next, sans-serif" font-size="9.5" font-weight="700" fill="#3730a3">Cancel common factor (x − r) to reveal mixed form g(x) = A + K/(x − p):</text>
+      <text x="38" y="191" font-family="Avenir Next, sans-serif" font-size="9.2" fill="#334155">Asymptote A = 1 (green floor) · Residue K = +2 (branch side) · Pole x = −1 (red wall) · Hole (5, 4/3).</text>
+
+      <rect x="474" y="158" width="108" height="50" rx="7" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+      <text x="528" y="174" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#9f1239">Origin Kiss:</text>
+      <text x="528" y="188" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#881337">g(0) = 3</text>
+      <text x="528" y="201" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#881337">g′(0) = −2</text>
+
+      <rect x="588" y="158" width="208" height="50" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+      <text x="692" y="174" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#065f46">1 : 5 Dual-Scale Wheel:</text>
+      <text x="692" y="188" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="8.8" fill="#047857">Outer 12 · Inner 60 (k = 5) · 72 ticks (5°)</text>
+      <text x="692" y="201" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="8.8" fill="#047857">Origin spoke 3 : 15 at θ = 90° East</text>
+
+      <rect x="802" y="158" width="210" height="50" rx="7" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+      <text x="907" y="174" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.2" font-weight="700" fill="#5b21b6">Fractile &amp; Plane Φ Geometry:</text>
+      <text x="907" y="188" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="8.8" fill="#4c1d95">F* → z* = Φ_norm⁻¹(F*) · |z|=1 → Re(w)=2</text>
+      <text x="907" y="201" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="8.8" fill="#4c1d95">Orbits zₙ₊₁ = g(zₙ) attract to +√3 ≈ 1.73</text>
+
+      <!-- BAND 2: THREE VISUAL READOUT PANELS (y=228..562) -->
+      <!-- PANEL A: CARTESIAN CURVE READOUT -->
+      <rect x="20" y="228" width="324" height="334" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="36" y="252" font-family="Avenir Next, sans-serif" font-size="11.8" font-weight="700" fill="#3730a3">1. Reading the Graph (Layers 1 &amp; 2)</text>
+
+      <rect x="#{fmt(lx0)}" y="#{fmt(ly0)}" width="#{fmt(lx1 - lx0)}" height="#{fmt(ly1 - ly0)}" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="#{fmt(lx0)}" y1="#{fmt(sy.call(0))}" x2="#{fmt(lx1)}" y2="#{fmt(sy.call(0))}" stroke="#94a3b8" stroke-width="1.1"/>
+      <line x1="#{fmt(sx.call(0))}" y1="#{fmt(ly0)}" x2="#{fmt(sx.call(0))}" y2="#{fmt(ly1)}" stroke="#94a3b8" stroke-width="1.1"/>
+      <line x1="#{fmt(sx.call(-1))}" y1="#{fmt(ly0)}" x2="#{fmt(sx.call(-1))}" y2="#{fmt(ly1)}" stroke="#be123c" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <line x1="#{fmt(lx0)}" y1="#{fmt(sy.call(1))}" x2="#{fmt(lx1)}" y2="#{fmt(sy.call(1))}" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <path d="#{polyline_path(lp)}" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+      <path d="#{polyline_path(rp)}" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+      <path d="#{polyline_path([t_pts.first, t_pts.last])}" fill="none" stroke="#be123c" stroke-width="2.2"/>
+      <circle cx="#{fmt(sx.call(5.0))}" cy="#{fmt(sy.call(4.0/3.0))}" r="4.6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="#{fmt(sx.call(0.0))}" cy="#{fmt(sy.call(3.0))}" r="5.2" fill="#be123c" stroke="#ffffff" stroke-width="1.7"/>
+
+      <!-- Crisp Plot Callouts -->
+      <text x="#{fmt(sx.call(-1) - 6)}" y="#{fmt(ly0 + 18)}" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#be123c">Pole x = −1</text>
+      <text x="#{fmt(lx1 - 6)}" y="#{fmt(sy.call(1) + 13)}" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#047857">Asymptote y = 1</text>
+      <text x="#{fmt(sx.call(5.0))}" y="#{fmt(sy.call(4.0/3.0) - 10)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">Hole (5, 4/3)</text>
+      <text x="#{fmt(sx.call(0.0) + 9)}" y="#{fmt(sy.call(3.0) - 4)}" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#9f1239">(0, 3) · T₀: y = 3 − 2x</text>
+
+      <rect x="36" y="494" width="292" height="54" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+      <text x="182" y="511" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.4" font-weight="700" fill="#3730a3">10-Second Sketch Check</text>
+      <text x="182" y="526" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="8.9" fill="#334155">K &gt; 0 places branches upper-right &amp; lower-left of (p, A);</text>
+      <text x="182" y="539" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="8.9" fill="#334155">K &lt; 0 flips them. Tangent T₀ touches at (0, g(0)).</text>
+
+      <!-- PANEL B: ARGAND CLOCK CONSTRUCTION READOUT -->
+      <rect x="358" y="228" width="324" height="334" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="374" y="252" font-family="Avenir Next, sans-serif" font-size="11.8" font-weight="700" fill="#047857">2. Reading the Argand Clock (Layer 3)</text>
+
+      <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ro)}" fill="#fafcff" stroke="#0284c7" stroke-width="2.2"/>
+      <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="#{fmt(ri)}" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+      #{ticks_svg}
+      <line x1="#{fmt(cx)}" y1="#{fmt(cy)}" x2="#{fmt(ax)}" y2="#{fmt(ay)}" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <line x1="#{fmt(cx)}" y1="#{fmt(cy)}" x2="#{fmt(hx)}" y2="#{fmt(hy)}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <line x1="#{fmt(cx)}" y1="#{fmt(cy)}" x2="#{fmt(px)}" y2="#{fmt(py)}" stroke="#be123c" stroke-width="2.8"/>
+      <line x1="#{fmt(px)}" y1="#{fmt(py - 32)}" x2="#{fmt(px)}" y2="#{fmt(py + 32)}" stroke="#be123c" stroke-width="2" stroke-dasharray="4 2.5"/>
+      <circle cx="#{fmt(cx)}" cy="#{fmt(cy)}" r="3.8" fill="#0f172a"/>
+      <circle cx="#{fmt(hx)}" cy="#{fmt(hy)}" r="4.3" fill="#ffffff" stroke="#0f172a" stroke-width="1.9"/>
+      <circle cx="#{fmt(px)}" cy="#{fmt(py)}" r="5.3" fill="#be123c" stroke="#ffffff" stroke-width="1.7"/>
+
+      <!-- Clock Cardinal & Spoke Labels (Zero Overlap) -->
+      <text x="#{fmt(cx)}" y="#{fmt(cy - ro - 10)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.8" font-weight="700" fill="#334155">12 : 60 (0°)</text>
+      <text x="#{fmt(cx)}" y="#{fmt(cy + ro + 16)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">6 : 30 (180°)</text>
+      <text x="#{fmt(cx - ro - 10)}" y="#{fmt(cy + 3)}" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" fill="#475569">9 : 45</text>
+      <text x="#{fmt(px + 10)}" y="#{fmt(py - 5)}" font-family="SF Mono, monospace" font-size="8.8" font-weight="700" fill="#9f1239">3 : 15</text>
+      <text x="#{fmt(px + 10)}" y="#{fmt(py + 8)}" font-family="SF Mono, monospace" font-size="8.4" fill="#be123c">90° + rim tan</text>
+      <text x="#{fmt(ax + 6)}" y="#{fmt(ay - 9)}" font-family="SF Mono, monospace" font-size="8.2" font-weight="700" fill="#047857">A=1 (30°)</text>
+
+      <rect x="#{fmt(cx - 42)}" y="#{fmt(cy - 15)}" width="84" height="30" rx="6" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="#{fmt(cx)}" y="#{fmt(cy - 2)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.8" font-weight="700" fill="#0284c7">12 : 60</text>
+      <text x="#{fmt(cx)}" y="#{fmt(cy + 10)}" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.2" fill="#334155">72 ticks (5°)</text>
+
+      <rect x="374" y="494" width="292" height="54" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+      <text x="520" y="511" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.4" font-weight="700" fill="#065f46">Three Numbers Build Every Wheel</text>
+      <text x="520" y="526" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#047857">M : kM (inner = k·outer)  ·  Δθ = 360° / Ticks</text>
+      <text x="520" y="539" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" fill="#047857">Spoke h : k·h at θ = (360°/M)·g(0) mod 360°</text>
+
+      <!-- PANEL C: 11-CLASSIFICATION COMPASS -->
+      <rect x="696" y="228" width="324" height="334" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="712" y="252" font-family="Avenir Next, sans-serif" font-size="11.8" font-weight="700" fill="#5b21b6">3. Categorization Compass (C01 – C11)</text>
+
+      <rect x="712" y="264" width="292" height="64" rx="9" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+      <text x="724" y="281" font-family="Avenir Next, sans-serif" font-size="9.8" font-weight="700" fill="#0369a1">C01 – C04 · Positive Floors &amp; Ceilings (1,616)</text>
+      <text x="724" y="297" font-family="SF Mono, monospace" font-size="8.5" fill="#0c4a6e">C01 (A=1, K&gt;0) · C02 (Newsvendor A=1, K&lt;0)</text>
+      <text x="724" y="312" font-family="SF Mono, monospace" font-size="8.5" fill="#0c4a6e">C03 (Floors A=2..7) · C04 (Ceilings A=2..7)</text>
+
+      <rect x="712" y="336" width="292" height="64" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+      <text x="724" y="353" font-family="Avenir Next, sans-serif" font-size="9.8" font-weight="700" fill="#b45309">C05 – C07 · Mirror, Euler e &amp; Fractional (1,212)</text>
+      <text x="724" y="369" font-family="SF Mono, monospace" font-size="8.5" fill="#78350f">C05 (Pole &gt; 0) · C06 (Padé eˣ &amp; Cayley |w|=1)</text>
+      <text x="724" y="384" font-family="SF Mono, monospace" font-size="8.5" fill="#78350f">C07 (Non-monic c=2..6 fractional poles −d/c)</text>
+
+      <rect x="712" y="408" width="292" height="64" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="724" y="425" font-family="Avenir Next, sans-serif" font-size="9.8" font-weight="700" fill="#6d28d9">C08 – C09 · Zero &amp; Negative Asymptotes (808)</text>
+      <text x="724" y="441" font-family="SF Mono, monospace" font-size="8.5" fill="#4c1d95">C08 (Proper A=0: constant-area tangent Δ)</text>
+      <text x="724" y="456" font-family="SF Mono, monospace" font-size="8.5" fill="#4c1d95">C09 (Inverted A&lt;0: counterclockwise wrap)</text>
+
+      <rect x="712" y="480" width="292" height="68" rx="9" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+      <text x="724" y="497" font-family="Avenir Next, sans-serif" font-size="9.8" font-weight="700" fill="#be123c">C10 – C11 · Orbits &amp; Fractal Threshold (808)</text>
+      <text x="724" y="513" font-family="SF Mono, monospace" font-size="8.5" fill="#881337">C10 (Golden φ, Silver &amp; √N cobweb attractors)</text>
+      <text x="724" y="528" font-family="SF Mono, monospace" font-size="8.5" fill="#881337">C11 (Trace a+d=0: exact 2-cycles g(g(z))=z)</text>
+      <text x="724" y="541" font-family="Avenir Next, sans-serif" font-size="8.2" fill="#9f1239">Each of the 11 classes contains exactly 404 clocks.</text>
+
+      <!-- BAND 3: BOTTOM QUICK-FLOW RULE BAR -->
+      <rect x="20" y="574" width="1000" height="30" rx="9" fill="#0f172a"/>
+      <text x="520" y="593" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.4" font-weight="700" fill="#f8fafc">5-Second Flow:  [1] Read g(x) = A + K/(x − p) for shape &amp; class  →  [2] Read T₀(x) for height &amp; slope  →  [3] Plot M:kM, Ticks &amp; Spoke  →  [4] Read F*/z*, Re(w) &amp; Fixed Pts</text>
+    </svg>
+  SVG
+  File.write(File.join(FIG_DIR, "fig_00_how_to_read_argand_clock_tables.svg"), svg)
+end
+
+build_fig_00_reader_guide
+
 # ==============================================================================
 # ROTATING TEACHING COMMENTARIES (Interleaved between table blocks & sections!)
 # ==============================================================================
@@ -1014,9 +1236,36 @@ CLASSES.each_with_index do |cinfo, cidx|
   lines << ""
   lines << "*Entries `CLK-#{rows.first[:id]}` through `CLK-#{rows.last[:id]}` (404 Verified Rational Expressions & Calibrated Argand Clocks)*"
   lines << ""
+  lines << "> **Reader's Guide:** [How to Read These Argand Clock Tables & Categorizations](../GUIDE_Reading_Argand_Clock_Tables.md)  "
   lines << "> **Parent Chapter:** [Chapter 2 — 11 Rational Classifications & 4,444-Clock Atlas](../chapters/Ch02_Rational_Classifications_and_4444_Clock_Atlas.md)  "
   lines << "> **Master CSV:** [`data/SVH_4444_Rational_Argand_Clocks.csv`](../data/SVH_4444_Rational_Argand_Clocks.csv)  "
   lines << "> **Originality & IP Status:** 17 U.S.C. § 102(b) Cleared — 100% original SVH catalog and figures."
+  lines << ""
+  lines << "## How to Read Every Row in This Volume"
+  lines << ""
+  lines << "> **Four-Layer Reading Flow (Left to Right):** **1. Algebra** (`R(x)` cancels `(x − r)` to give reduced `g(x) = A + K/(x − p)`, hollow `Hole (r, y)`, and vertical `Pole`) → **2. Tangent** (`T₀(x) = g(0) + g′(0)x` gives origin height and slope at `x = 0`) → **3. Argand Clock** (`Clock M:kM` locks inner = `k × outer`, `Ticks` gives spacing `360°/T`, and `Spoke h : k·h (θ°)` locates the origin rotation vector clockwise from 12 o'clock) → **4. Extended Plane Φ** (`F* / z*` gives critical fractile and Normal quantile, `Line Re(w)` is the vertical line onto which `|z| = |pole|` unrolls, and `Fixed Points` solve `g(z) = z`)."
+  lines << ""
+  lines << "<details>"
+  lines << "<summary><strong>Quick 12-Column Symbol Decoder (Click to Expand or Open Full Visual Guide)</strong></summary>"
+  lines << ""
+  lines << "| Column | What It Means | Quick Example (`CLK-0002`) |"
+  lines << "| :--- | :--- | :--- |"
+  lines << "| **ID** | Unique catalog number (`CLK-0001`–`CLK-4444`) | `CLK-0002` |"
+  lines << "| **Rational Expression R(x)** | Unreduced single-variable rational fraction before canceling `(x − r)` | `(x² − 2x − 15) / (x² − 4x − 5)` |"
+  lines << "| **Reduced Form g(x)** | Mixed form `A + K/(x − p)` exposing asymptote `A`, residue `K`, and pole `p` | `1 + 2/(x + 1)` |"
+  lines << "| **Hole (r, y)** | Removable `0/0` puncture coordinate `(r, lim_{x→r} R(x))` | `(5, 4/3)` |"
+  lines << "| **Pole** | Vertical asymptote `x = p` where `g(p) = ∞` on Φ | `−1` |"
+  lines << "| **Origin Tangent T₀(x)** | Exact straight tangent line `y = g(0) + g′(0)x` kissing the curve at `x = 0` | `y = 3 − 2x` (height 3, slope −2) |"
+  lines << "| **Clock (M:kM)** | Outer ring `M` (12 or 24) paired with inner ring `kM` (`inner = k × outer`) | `12:60` (1 : 5 ratio) |"
+  lines << "| **Ticks** | Total fine outer divisions (`360° / Ticks` per mark) from landmark LCD | `72` (5° per tick) |"
+  lines << "| **Spoke** | Origin pair `g(0) : k·g(0)` and clockwise angle `θ = (360°/M)·g(0) mod 360°` | `` `3 : 15` (90°) `` |"
+  lines << "| **F* / z*** | Critical fractile `F* ∈ (0, 1)` and Normal quantile `z* = Φ_norm⁻¹(F*)` | `0.333 / −0.43` |"
+  lines << "| **Line Re(w)** | Vertical line `Re(w) = const` produced when circle `∣z∣ = ∣pole∣` unrolls on Φ | `2` |"
+  lines << "| **Fixed Points** | Solutions of `g(z) = z` (real attractors/repellers, `a ± bi` elliptic, or `dbl`) | `1.73, −1.73` (`±√3`) |"
+  lines << ""
+  lines << "See the complete illustrated manual and 11-class categorization compass in [`GUIDE_Reading_Argand_Clock_Tables.md`](../GUIDE_Reading_Argand_Clock_Tables.md)."
+  lines << ""
+  lines << "</details>"
   lines << ""
   lines << "![#{cinfo[:short]}](../figures/#{cinfo[:fig]})"
   lines << ""
@@ -1058,12 +1307,49 @@ ch2 << "# Chapter 2 — Eleven Rational-Function Classifications & The 4,444-Clo
 ch2 << ""
 ch2 << "> **Atlas Scope:** An illustrated teaching tour across 11 distinct single-variable rational classifications — interleaving function graphs, calibrated Argand clocks, tangent lines, derivatives, Euler's number $e$, and 4,444 machine-verified rational clocks (`CLK-0001` through `CLK-4444`)."
 ch2 << ""
+ch2 << "> **Start Here — Reader's Guide:** [Complete Visual Guide to Reading the Argand Clock Tables & 11 Categorizations](../GUIDE_Reading_Argand_Clock_Tables.md)  "
 ch2 << "> **Series:** SVH ✧ Silver Horses — ⚜ The Philosophers  "
 ch2 << "> **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  "
 ch2 << "> **Verified Atlas Size:** Exactly **4,444** distinct single-variable rational expressions (`11 Classifications × 404 Clocks = 4,444`, stopped cleanly at `CLK-4444`)  "
 ch2 << "> **Full Machine-Readable CSV:** [`data/SVH_4444_Rational_Argand_Clocks.csv`](../data/SVH_4444_Rational_Argand_Clocks.csv)  "
 ch2 << "> **Reproducible Generator:** [`scripts/generate_appendix_4444.rb`](../scripts/generate_appendix_4444.rb)  "
 ch2 << "> **Originality & IP Status:** 17 U.S.C. § 102(b) Cleared — 100% original SVH prose, classification atlas, teaching commentaries, and reproducible SVG diagrams; primary sources credited in Section 2.13."
+ch2 << ""
+ch2 << "---"
+ch2 << ""
+ch2 << "## 2.0 Reader's Guide — How to Read Every Argand Clock Table & Categorization"
+ch2 << ""
+ch2 << "Before diving into the 11 classifications and 4,444 clocks below, use this two-minute visual key to decode **every column of every table** and **how the 11 classifications divide the space of rational functions**. For the expanded standalone manual with CSV crosswalks and step-by-step paper-sketching instructions, open [`GUIDE_Reading_Argand_Clock_Tables.md`](../GUIDE_Reading_Argand_Clock_Tables.md)."
+ch2 << ""
+ch2 << "![Reader's Blueprint — How to decode every column of the 4,444 Argand clock tables and all 11 rational classifications](../figures/fig_00_how_to_read_argand_clock_tables.svg)"
+ch2 << ""
+ch2 << "> **Figure 2.0 (Reader's Blueprint):** Every row in Chapter 2 and Appendix Volumes 01–11 flows left to right across four linked layers — **Algebra & Singularities**, **Origin Tangent Calculus**, **Dual-Scale Argand Clock Construction**, and **Critical Fractiles & Extended Plane $\\Phi$**."
+ch2 << ""
+ch2 << "### How to Decode Any Table Row (Column-by-Column Key)"
+ch2 << ""
+ch2 << "| Table Column | Layer | Exact Meaning & Formula | Sample (`CLK-0002`) |"
+ch2 << "| :--- | :---: | :--- | :--- |"
+ch2 << "| **ID** | Algebra | Unique catalog key (`CLK-0001`–`CLK-4444`; 404 entries per class) | `CLK-0002` |"
+ch2 << "| **Rational Expression $R(x)$** | Algebra | Unreduced fraction $\\frac{P(x)}{Q(x)}$ carrying a hidden shared factor $(x - r)$ | $(x^2 - 2x - 15)/(x^2 - 4x - 5)$ |"
+ch2 << "| **Reduced Form $g(x)$** | Algebra | Mixed form $A + \\frac{K}{x - p}$ exposing asymptote $A$, residue $K$, and pole $p$ | $1 + \\frac{2}{x + 1}$ |"
+ch2 << "| **Hole $(r, y)$** | Algebra | Removable $0/0$ puncture at $x = r$ with exact limit $y = \\lim_{x \\to r} R(x)$ | (5, 4/3) |"
+ch2 << "| **Pole** | Algebra | Uncancelable vertical asymptote $x = p$ mapped to $\\infty \\in \\Phi$ | −1 |"
+ch2 << "| **Origin Tangent $T_0(x)$** | Calculus | Tangent line $y = g(0) + g'(0)x$ kissing the curve at $x = 0$ (height & slope) | $y = 3 - 2x$ |"
+ch2 << "| **Clock ($M:kM$)** | Argand | Outer ring $M$ (12 or 24) locked to inner ring $kM$ via $n_{\\text{inner}} = k \\cdot h_{\\text{outer}}$ | **12:60** (k = 5) |"
+ch2 << "| **Ticks** | Argand | Fine outer tick count $T$ from landmark LCD; spacing is $360^\\circ / T$ | 72 (5° per tick) |"
+ch2 << "| **Spoke** *(Volumes)* | Argand | Origin pair `g(0) : k·g(0)` and clockwise angle $(360^\\circ/M)\\cdot g(0) \\bmod 360^\\circ$ | `3 : 15` (90° East) |"
+ch2 << "| **$F^{\\ast} \\;/\\; z^{\\ast}$** | Fractile | Critical fractile $F^{\\ast} \\in (0, 1)$ and standard Normal quantile $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$ | 0.333 / −0.43 |"
+ch2 << "| **Line $\\mathrm{Re}(w)$** | Plane Φ | Vertical line produced when origin-centered circle $\\lvert z \\rvert = \\lvert p \\rvert$ unrolls on $\\Phi$ | 2 |"
+ch2 << "| **Fixed Points** *(Volumes)* | Plane Φ | Solutions of $g(z) = z$: real attractors/repellers, `a ± bi` elliptic, or `(dbl)` parabolic | 1.73, −1.73 (±√3) |"
+ch2 << ""
+ch2 << "### How the 11 Categorizations Sort All 4,444 Clocks"
+ch2 << ""
+ch2 << "| Bucket | Classes | Algebraic Signature | Geometric Behavior on Graph & Argand Circle |"
+ch2 << "| :--- | :---: | :--- | :--- |"
+ch2 << "| **Positive Floors & Ceilings** | **C01–C04** | $A \\in \\{1..7\\}$, $z_p \\lt 0$, $K \\gt 0$ or $K \\lt 0$ | Standard descending floors (C01, C03) vs. concave-down Newsvendor & saturation ceilings (C02, C04) |"
+ch2 << "| **Mirror, Euler $e$ & Non-Monic** | **C05–C07** | $z_p \\gt 0$, Padé $(b+ax)/(d-cx)$, or $c \\in \\{2..6\\}$ | Reversed origin concavity (C05), $[1/1]$ Padé $e^x$ / unit-circle Cayley maps (C06), and high-tick fractional poles (C07) |"
+ch2 << "| **Zero & Negative Asymptotes** | **C08–C09** | $A = 0$ (proper) or $A \\lt 0$ (inverted) | Pure reciprocal hyperbolas with constant-area tangent triangles (C08) and counterclockwise negative dial wraps (C09) |"
+ch2 << "| **Orbits & Fractal Threshold** | **C10–C11** | Metallic/root fixed points or trace $a + d = 0$ | Cobweb staircases into Golden $\\varphi$ & $\\sqrt{N}$ (C10) and exact period-2 involutions $g(g(z)) = z$ bordering Julia fractals (C11) |"
 ch2 << ""
 ch2 << "---"
 ch2 << ""
@@ -1199,6 +1485,117 @@ ch2 << ""
 
 ch2_path = File.join(CHAP_DIR, "Ch02_Rational_Classifications_and_4444_Clock_Atlas.md")
 File.write(ch2_path, ch2.join("\n"), encoding: "UTF-8")
+
+# ==============================================================================
+# WRITE STANDALONE TOP-LEVEL READER'S GUIDE (GUIDE_Reading_Argand_Clock_Tables.md)
+# ==============================================================================
+guide = <<~MD
+  # Reader's Guide — How to Read the Argand Clock Constructions, Tables & 11 Categorizations
+
+  > **Purpose:** A complete, plain-English field manual for decoding every column in Chapter 2, Appendix Volumes 01–11 (`CLK-0001` through `CLK-4444`), and the master CSV dataset — plus a visual compass explaining how all 11 rational classifications organize the entire 4,444-clock atlas.
+
+  > **Quick Navigation:** [Repository Home](README.md) &nbsp;|&nbsp; [Chapter 1 — Step-by-Step Constructions](chapters/Ch01_Fractions_Direct_Proportionality_and_Argand_Circle.md) &nbsp;|&nbsp; [Chapter 2 — 11 Classifications & 4,444-Clock Atlas](chapters/Ch02_Rational_Classifications_and_4444_Clock_Atlas.md) &nbsp;|&nbsp; [Master 4,444-Row CSV](data/SVH_4444_Rational_Argand_Clocks.csv)
+
+  ![Reader's Blueprint — How to decode every column of the 4,444 Argand clock tables and all 11 rational classifications](figures/fig_00_how_to_read_argand_clock_tables.svg)
+
+  > **Figure 0.0 (Reader's Blueprint):** Every single row across the 4,444-clock atlas reads from left to right through four connected layers — **Algebra & Singularities**, **Origin Tangent Calculus**, **Dual-Scale Argand Clock Construction**, and **Critical Fractiles & Extended Plane $\\Phi$**.
+
+  ---
+
+  ## 1. Sixty-Second Walkthrough on Two Live Rows (`CLK-0001` & `CLK-0002`)
+
+  Look at the first two rows of [Volume 01](appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md):
+
+  | ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\\ast} \\;/\\; z^{\\ast}$ | Line $\\mathrm{Re}(w)$ | Fixed Points |
+  | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+  | `CLK-0001` | (x² − 9) / (x² − x − 6) | 1 + 1/(x + 2) | (3, 6/5) | −2 | y = 3/2 − (1/4)x | **12:72** | 48 | `3/2 : 9` (45°) | 0.667 / +0.43 | 5/4 | 1.30, −2.30 |
+  | `CLK-0002` | (x² − 2x − 15) / (x² − 4x − 5) | 1 + 2/(x + 1) | (5, 4/3) | −1 | y = 3 − 2x | **12:60** | 72 | `3 : 15` (90°) | 0.333 / −0.43 | 2 | 1.73, −1.73 |
+
+  Read **`CLK-0002`** from left to right in four quick mental steps:
+
+  1. **Algebra & Singularities:** Factoring top and bottom cancels $(x - 5)$, leaving a pinpoint hollow **removable hole at `(5, 4/3)`**, a **vertical pole wall at `x = −1`**, a **horizontal asymptote floor at `A = 1`**, and a positive **residue `K = +2`** in `g(x) = 1 + 2/(x + 1)`.
+  2. **Origin Tangent Line:** Reading `T₀(x) = 3 − 2x` immediately tells you two calculus facts at `x = 0` without doing any algebra: the curve crosses the y-axis at height **`g(0) = 3`**, and its instantaneous tangent slope there is **`g′(0) = −2`**.
+  3. **Calibrated Argand Clock:** **`12:60`** means a 12-hour outer ring locked to a 60-unit inner ring (direct-proportionality multiplier **`k = 5`**, so `inner = 5 × outer`). **`72`** outer ticks divide the 360° circle into **5° steps** (`360° / 72 = 5°`, six ticks per outer hour). The flagship origin spoke **`3 : 15 (90°)`** plots outer `3` paired with inner `5 × 3 = 15` pointing straight East at **90°** clockwise from 12 o'clock, carrying an orthogonal tangent line along the rim.
+  4. **Fractiles & Extended Plane $\\Phi$:** The critical fractile **`F* = 0.333`** corresponds to standard Normal quantile **`z* = −0.43`**. Lifting $g(z)$ onto the extended complex plane $\\Phi = \\mathbb{C} \\cup \\{\\infty\\}$ (where every complex number is a rotation vector anchored at the origin), the circle $\\lvert z \\rvert = 1$ passes through the pole $z = -1$ and unrolls into the vertical straight line **`Re(w) = 2`**. Under iteration $z_{n+1} = g(z_n)$, orbits converge toward the real fixed point **`+1.73`** ($+\\sqrt{3}$) and repel from **`−1.73`** ($-\\sqrt{3}$).
+
+  ---
+
+  ## 2. Complete 12-Column Dictionary & Master CSV Crosswalk
+
+  Every column in the Chapter 2 showcase tables and the 11 Volume catalogs maps directly to columns in [`data/SVH_4444_Rational_Argand_Clocks.csv`](data/SVH_4444_Rational_Argand_Clocks.csv):
+
+  | Table Column | CSV Column(s) | Exact Definition & How to Read Notation |
+  | :--- | :--- | :--- |
+  | **ID** | `Clock_ID` | Unique catalog code from `CLK-0001` to `CLK-4444`. Every block of 404 IDs belongs to one classification (`C01`–`C11`). |
+  | **Rational Expression $R(x)$** | `Unreduced_Rational_R_x` | Single-variable rational fraction $\\frac{P(x)}{Q(x)}$ before canceling the shared factor $(x - r)$. In Volumes 01–11, `x²` and true minus `−` keep all 404 rows readable at a glance. |
+  | **Reduced Form $g(x)$** | `Reduced_Mixed_g_x`, `Asymptote_A`, `Residue_K` | Canonical mixed-fraction form $g(x) = A + \\frac{K}{x - p}$ (or flat non-nested $a/c + p_{\\text{num}} / (p_{\\text{den}}(cx + d))$ when $c \\gt 1$). Read $A$ as the horizontal asymptote and the sign of $K$ as the quadrant orientation of the hyperbola branches. |
+  | **Hole $(r, y)$** | `Hole_x`, `Hole_Limit_y` | Exact coordinate $\\left(r,\\; \\lim_{x \\to r} R(x)\\right)$ of the canceled $0/0$ puncture. Drawn as a hollow white circle on both the Cartesian graph and the Argand clock rim. |
+  | **Pole** | `Vertical_Pole` | Exact vertical asymptote $x = p = -d/c$ where $g(p) = \\infty$ on $\\Phi$. Drawn as a dashed crimson vertical line on Cartesian graphs. |
+  | **Origin Tangent $T_0(x)$** | `Origin_Tangent_T0`, `Origin_g0`, `Origin_Slope_gp0` | Exact straight line $y = g(0) + g'(0)x$ kissing the curve at $x = 0$. Fractional slopes appear in parentheses like `y = 3/2 − (1/4)x` so `(1/4)x` is never misread as `1/(4x)`. |
+  | **Clock ($M:kM$)** | `Clock_Scale_M_kM`, `Multiplier_k` | Direct-proportionality ring pair: outer ring has $M$ hours ($M = 12$, or $M = 24$ when $\\lvert g(0) \\rvert \\ge 12$), and inner ring has $N = kM$ units so every spoke satisfies $n_{\\text{inner}} = k \\cdot h_{\\text{outer}}$. |
+  | **Ticks** | `Outer_Ticks_T`, `Deg_Per_Tick` | Total fine ticks carved around the outer rim, chosen via least common denominator of landmark outputs. Angular spacing between adjacent ticks is $\\Delta\\theta = 360^\\circ / T$. |
+  | **Spoke** | `Origin_Spoke`, `Origin_Angle_Deg` | Flagship origin vector written `` `h : n` (θ°) `` where $h = g(0)$ (outer ring), $n = k \\cdot g(0)$ (guaranteed exact integer on the inner ring for all 4,444 clocks), and clockwise angle $\\theta = (360^\\circ / M) \\cdot g(0) \\bmod 360^\\circ$. |
+  | **$F^{\\ast} \\;/\\; z^{\\ast}$** | `Critical_Fractile_F_Star`, `Normal_z_Star` | Critical fractile ratio $F^{\\ast} \\in (0, 1)$ paired with its standard Normal quantile $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$. For Class 02 (Newsvendor), $F^{\\ast} = \\phi(1)$; for general clocks, $F^{\\ast} = \\frac{\\lvert p \\rvert}{\\lvert p \\rvert + \\lvert K \\rvert}$. |
+  | **Line $\\mathrm{Re}(w)$** | `Unrolling_Line_Re_w` | On $\\Phi$, the unique origin-centered circle $\\lvert z \\rvert = \\lvert p \\rvert$ touches the pole and unrolls into the exact vertical straight line $\\mathrm{Re}(w) = A - \\frac{K}{2p}$. |
+  | **Fixed Points** | `Fixed_Points` | Solutions of $g(z) = z$ ($cz^2 + (d - a)z - b = 0$): two real numbers (attractor + repeller), a complex conjugate pair `a ± bi` (elliptic rotation around circles), or `x (dbl)` (parabolic double fixed point). |
+
+  > **Extra Columns Available Only in the Master CSV:** [`SVH_4444_Rational_Argand_Clocks.csv`](data/SVH_4444_Rational_Argand_Clocks.csv) also includes exact origin concavity `Origin_Concavity_gpp0` — $g''(0)$ — Isometric Ring radius `Isometric_Radius` ($R_{\\text{iso}} = \\sqrt{\\lvert K \\rvert}$), exact `Deg_Per_Tick`, and `Notes` across all 26 columns.
+
+  ---
+
+  ## 3. How to Sketch Any Calibrated Argand Clock From a Table Row in 4 Steps
+
+  Given any row in Volumes 01–11, you can draw both its Cartesian tangent graph and its calibrated Argand clock by hand in under a minute:
+
+  1. **Draw the Two Rings From `Clock (M:kM)`:** Draw an outer circle marked `0` through `M` clockwise from 12 o'clock (30° per unit when `M = 12`, or 15° per unit when `M = 24`), and a concentric dashed inner circle scaled by $k = (kM)/M$ so every radial ray reads `h : k·h`.
+  2. **Mark the Fine Rim Ticks From `Ticks`:** Divide the 360° outer rim into `Ticks` equal marks spaced by $\\Delta\\theta = 360^\\circ / \\text{Ticks}$ (for instance, 48 ticks = 7.5° quarter-hours, 72 ticks = 5° sixth-hours, 144 ticks = 2.5° twelfth-hours).
+  3. **Plot the Three Landmark Spokes:**
+     - **Asymptote Spoke (Green Dashed):** Angle $\\theta_A = (360^\\circ / M) \\cdot A \\bmod 360^\\circ$.
+     - **Removable Hole Spoke (Hollow White Dot):** Angle $\\theta_{\\text{hole}} = (360^\\circ / M) \\cdot y_{\\text{hole}} \\bmod 360^\\circ$.
+     - **Flagship Origin Spoke (Solid Vector):** Angle given directly in the `Spoke` column, labeled `g(0) : k·g(0)`. Note that negative heights ($g(0) \\lt 0$, common in Class 09) wrap **counterclockwise** from 12 o'clock (for example, `−1` on a 12-hour dial lands at `330°`, 11 o'clock).
+  4. **Attach the Orthogonal Rim Tangent Line:** Draw a straight tangent line through the tip of the flagship origin spoke meeting the radial vector at an exact 90° angle. On the paired Cartesian plot, the tangent line $T_0(x)$ lies **strictly underneath** the curve whenever $g''(0) \\gt 0$ (concave up) and **strictly above** the curve whenever $g''(0) \\lt 0$ (concave down).
+
+  ---
+
+  ## 4. How the 11 Categorizations Organize All 4,444 Clocks
+
+  Every single rational expression in the catalog reduces to canonical form $g(x) = \\frac{ax + b}{cx + d} = A + \\frac{K}{x - z_{\\text{pole}}}$ with $c \\gt 0$, $ad - bc \\neq 0$, and removed factor $(x - r)$. Rather than dumping 4,444 unsorted formulas into one giant list, the atlas sorts them into **11 distinct mathematical classifications** (`404` verified clocks per class, $11 \\times 404 = 4{,}444$):
+
+  ### Master 11-Class Categorization Matrix
+
+  | Class & Volume | ID Range | Defining Parameters | Cartesian Shape & Concavity at $x = 0$ | Argand Clock & Plane $\\Phi$ Signature |
+  | :---: | :---: | :--- | :--- | :--- |
+  | [**C01 · Vol 01**](appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md) | `0001`–`0404` | $A = 1,\\; K \\gt 0,\\; z_p \\lt 0$ | Descending hyperbola above floor $y = 1$; concave up ($g''(0) \\gt 0$), tangent underneath | Includes Ch.1 flagships `12:72` (`CLK-0001`) and `12:60` (`CLK-0002`); asymptote spoke at 30° |
+  | [**C02 · Vol 02**](appendix_4444/Vol_02_Newsvendor_Critical_Fractiles.md) | `0405`–`0808` | $A = 1,\\; K \\lt 0,\\; z_p \\lt 0$ | Rising Newsvendor fractile $\\phi(x) \\in [0, 1)$; concave down ($g''(0) \\lt 0$), tangent above | Directly feeds Normal safety-stock $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$ via Gaussian $e^{-t^2/2}$ |
+  | [**C03 · Vol 03**](appendix_4444/Vol_03_Multi_Asymptote_Positive_Floor.md) | `0809`–`1212` | $A \\in \\{2..7\\},\\; K \\gt 0,\\; z_p \\lt 0$ | Vertically lifted positive floors; identical derivative slopes across floors | Asymptote spoke steps clockwise by 30° per integer lift in $A$ |
+  | [**C04 · Vol 04**](appendix_4444/Vol_04_Saturation_Ceiling_Kinetics.md) | `1213`–`1616` | $A \\in \\{2..7\\},\\; K \\lt 0,\\; z_p \\lt 0$ | Michaelis–Menten saturation ceilings rising toward finite capacity $y = A$ | Origin slope $g'(0)$ sets startup speed; $\\lvert z_p \\rvert$ sets half-saturation midpoint |
+  | [**C05 · Vol 05**](appendix_4444/Vol_05_Positive_Pole_Mirror_Concavity.md) | `1617`–`2020` | $z_p \\gt 0,\\; A \\in \\{1..3\\}$ | Pole sits right of the y-axis, placing $x = 0$ on the **left** branch and flipping $g''(0)$ | Flips which side of the curve the tangent line hugs and shifts unrolling line $\\mathrm{Re}(w)$ |
+  | [**C06 · Vol 06**](appendix_4444/Vol_06_Euler_e_Pade_Cayley_Clocks.md) | `2021`–`2424` | $(b + ax)/(d - cx)$, positive origin slope | `[1/1]` Padé rational approximants to $e^{\\lambda x}$ (for example $(2+x)/(2-x)$ matches $e^x$ through curvature $y''(0) = 1$) | Cayley maps sending the entire imaginary axis $z = it$ straight onto the unit Argand circle $\\lvert w \\rvert = 1$ |
+  | [**C07 · Vol 07**](appendix_4444/Vol_07_Fractional_Pole_Non_Monic.md) | `2425`–`2828` | Non-monic $c \\in \\{2..6\\}$, $\\gcd(c, d) = 1$ | Fractional poles $z_p = -d/c$ and fractional asymptotes $A = a/c$ with $c^2$ derivative gain | High-resolution rims (72, 96, 120, 144 ticks) auto-calibrated by landmark LCD |
+  | [**C08 · Vol 08**](appendix_4444/Vol_08_Proper_Zero_Asymptote_Hyperbolas.md) | `2829`–`3232` | Proper fraction $a = 0 \\implies A = 0$ | Pure inverse-proportionality $g(x) = K/(x - p)$ decaying to the x-axis | Every tangent line encloses a **constant-area triangle** ($\\text{Area} = 2\\lvert K \\rvert$) with the asymptotes |
+  | [**C09 · Vol 09**](appendix_4444/Vol_09_Negative_Asymptote_Reflections.md) | `3233`–`3636` | Negative asymptote $A \\lt 0,\\; d \\gt 0$ | Inverted hyperbolas settling below the x-axis | Negative origin heights wrap **counterclockwise** around the dial via modular angles |
+  | [**C10 · Vol 10**](appendix_4444/Vol_10_Metallic_Ratio_Cobweb_Orbits.md) | `3637`–`4040` | $a = d$ ($\\pm\\sqrt{b/c}$) or $z^2 - mz - b = 0$ | Cobweb staircases between $y = g(x)$ and diagonal $y = x$ contracting at $\\lvert g'(z_+) \\rvert \\lt 1$ | Generates exact rational convergents into Golden Ratio $\\varphi$, Silver Ratio $1 + \\sqrt{2}$, and $\\sqrt{N}$ |
+  | [**C11 · Vol 11**](appendix_4444/Vol_11_Period2_Involutions_and_Fractals.md) | `4041`–`4444` | Zero-trace $a + d = 0$ | Closed rectangular period-2 cobweb boxes satisfying $g(g(x)) = x$ identically | Every non-fixed spoke mirrors a partner spoke; perturbing $-br \\to -br + \\varepsilon$ awakens degree-2 Julia fractals |
+
+  ### Quick Decision Tree: "Which Volume Should I Open?"
+
+  - Want the **two Chapter 1 worked examples** (`12:72` and `12:60`) and standard unit-asymptote hyperbolas? Open [**Volume 01**](appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md).
+  - Working on **Newsvendor inventory critical fractiles** $F^{\\ast} = \\frac{c_u}{c_u + c_o}$ or diminishing-return saturation curves? Open [**Volume 02**](appendix_4444/Vol_02_Newsvendor_Critical_Fractiles.md) or [**Volume 04**](appendix_4444/Vol_04_Saturation_Ceiling_Kinetics.md).
+  - Exploring **Euler's number $e$**, exponential growth tangents, and Cayley circle maps? Open [**Volume 06**](appendix_4444/Vol_06_Euler_e_Pade_Cayley_Clocks.md).
+  - Studying **fractional poles & dense tick dials** (72–144 ticks) or **pure inverse laws** ($P = k/V$)? Open [**Volume 07**](appendix_4444/Vol_07_Fractional_Pole_Non_Monic.md) or [**Volume 08**](appendix_4444/Vol_08_Proper_Zero_Asymptote_Hyperbolas.md).
+  - Studying **Golden Ratio cobweb orbits**, **square-root convergents**, or **period-2 involutions bordering degree-2 fractals**? Open [**Volume 10**](appendix_4444/Vol_10_Metallic_Ratio_Cobweb_Orbits.md) or [**Volume 11**](appendix_4444/Vol_11_Period2_Involutions_and_Fractals.md).
+
+  ---
+
+  ## 5. Notation Conventions Used Throughout This Textbook
+
+  - **Extended Complex Plane ($\\Phi$):** Always denoted by capital Phi ($\\Phi = \\mathbb{C} \\cup \\{\\infty\\}$), framing complex numbers geometrically as fractal vectors or endpoints of rotation vectors anchored at the origin.
+  - **Standard Normal CDF ($\\Phi_{\\text{norm}}$):** Always carries the explicit subscript `norm` so it is never confused with the extended complex plane $\\Phi$.
+  - **Table Formatting in Volumes 01–11:** Teaching commentaries and headers use full LaTeX MathJax, while the 404 catalog rows per Volume use clean Unicode math (`x²`, true minus `−`, parenthesized fractional slopes like `(1/4)x`) so every Volume loads instantaneously on GitHub with zero `"Unable to render expression."` quota cutoffs.
+MD
+
+guide_path = File.join(ROOT, "GUIDE_Reading_Argand_Clock_Tables.md")
+File.write(guide_path, guide, encoding: "UTF-8")
 
 # Clean up superseded 444-only files so the repo stays laser-clean
 [

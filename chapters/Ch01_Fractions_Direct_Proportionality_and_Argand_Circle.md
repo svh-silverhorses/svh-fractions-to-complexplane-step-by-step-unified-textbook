@@ -6,6 +6,7 @@
 > **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 > **Edition:** GitHub Beginning Chapter — Direct Proportionality & Rational Circle Construction Manual (December 2026)  
 > **Exact Basis:** *From a High-School Fraction to Complex-Plane Fractals: The Dual-Scale Clock, the Limit Derivative, and the Bridge to Φ*  
+> **Atlas Reader's Guide:** [How to Read the 4,444 Argand Clock Tables & 11 Categorizations](../GUIDE_Reading_Argand_Clock_Tables.md)  
 > **Originality & IP Status:** 17 U.S.C. § 102(b) Cleared — 100% original SVH prose, derivations, worked examples, and reproducible SVG figures; primary historical sources credited in Section 1.8.
 
 ---

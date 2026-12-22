@@ -3,12 +3,30 @@
 **SVH ✧ Silver Horses — ⚜ The Philosophers**  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 
-This GitHub-native textbook repository opens with **Chapter 1** (built directly upon *From a High-School Fraction to Complex-Plane Fractals: The Dual-Scale Clock, the Limit Derivative, and the Bridge to Φ*) and expands in **Chapter 2 & Appendix Volumes 01–11** into an illustrated teaching tour and machine-verified catalog of **4,444 distinct single-variable rational expressions** (`CLK-0001` through `CLK-4444`, organized as $11 \times 404 = 4{,}444$), sprinkling **21 custom vector SVG diagrams** and **rotating teaching commentaries** on tangent lines, derivatives, Euler's number $e$, actual function graphs, concavity, calibrated Argand clocks, and degree-2 fractals throughout.
+This GitHub-native textbook repository opens with **Chapter 1** (built directly upon *From a High-School Fraction to Complex-Plane Fractals: The Dual-Scale Clock, the Limit Derivative, and the Bridge to Φ*) and expands in **Chapter 2 & Appendix Volumes 01–11** into an illustrated teaching tour and machine-verified catalog of **4,444 distinct single-variable rational expressions** (`CLK-0001` through `CLK-4444`, organized as $11 \times 404 = 4{,}444$), sprinkling **22 custom vector SVG diagrams** and **rotating teaching commentaries** on tangent lines, derivatives, Euler's number $e$, actual function graphs, concavity, calibrated Argand clocks, and degree-2 fractals throughout.
+
+---
+
+## Start Here — How to Read the Argand Clock Constructions, Tables & Categorizations
+
+New to the 4,444-clock tables or the 11 rational classifications? Read the visual blueprint below first, or open the complete step-by-step field manual in [**`GUIDE_Reading_Argand_Clock_Tables.md`**](GUIDE_Reading_Argand_Clock_Tables.md) (also placed at the top of Chapter 2 and every Appendix Volume).
+
+![Reader's Blueprint — How to decode every column of the 4,444 Argand clock tables and all 11 rational classifications](figures/fig_00_how_to_read_argand_clock_tables.svg)
+
+| Reading Layer | Table Columns | What to Read in 5 Seconds |
+| :--- | :--- | :--- |
+| **1. Algebra & Singularities** | `ID`, `R(x)`, `g(x)`, `Hole (r, y)`, `Pole` | Cancel $(x - r)$ to read mixed form $g(x) = A + \frac{K}{x - p}$: horizontal asymptote $A$, residue $K$, hollow hole $(r, y)$, and vertical pole wall $p$. |
+| **2. Origin Tangent Calculus** | `Origin Tangent T₀(x)` | Straight line $y = g(0) + g'(0)x$ kissing the curve at $x = 0$ — read the y-intercept $g(0)$ and slope $g'(0)$ directly. |
+| **3. Argand Clock Construction** | `Clock (M:kM)`, `Ticks`, `Spoke` | Outer ring $M$ (12 or 24) locked to inner ring $kM$ ($n_{\text{inner}} = k \cdot h_{\text{outer}}$); fine tick step $360^\circ / T$; origin spoke `h : k·h` at clockwise angle $(360^\circ/M)\cdot g(0) \bmod 360^\circ$. |
+| **4. Fractiles, Plane $\Phi$ & Categorizations** | `F*/z*`, `Line Re(w)`, `Fixed Points`, `C01–C11` | Critical fractile $F^{\ast}$ and Normal $z^{\ast}$, vertical line $\mathrm{Re}(w)$ where $\lvert z \rvert = \lvert p \rvert$ unrolls on $\Phi$, fixed points of $g(z) = z$, and 11 classifications (`C01–C04` floors/ceilings, `C05–C07` mirror/Euler $e$/fractional, `C08–C09` zero/negative, `C10–C11` cobwebs/involutions). |
+
+> **Full Reader's Manual & CSV Crosswalk:** [**`GUIDE_Reading_Argand_Clock_Tables.md`**](GUIDE_Reading_Argand_Clock_Tables.md)
 
 ---
 
 ## Chapters, 11 Modular Appendix Volumes & Master CSV
 
+- [**Reader's Guide — How to Read the Argand Clock Constructions, Tables & 11 Categorizations**](GUIDE_Reading_Argand_Clock_Tables.md) — Visual blueprint (`fig_00`), 60-second worked row walkthrough, 12-column dictionary + CSV crosswalk, 4-step hand-sketching instructions, and 11-class decision compass.
 - [**Chapter 1 — From Basic Fractions to Calibrated Argand Clocks on Φ**](chapters/Ch01_Fractions_Direct_Proportionality_and_Argand_Circle.md) — Basic arithmetic fractions, full worked derivation for $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ ($12 : 60$ clock, 72 outer sixth-ticks), universal 7-step rational-to-clock protocol, classic $12 : 72$ reference $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$, Newsvendor critical fractiles $\phi(x) = \frac{x}{x + 1} = \frac{3 - g(x)}{2}$, Apollonius ratio circles, and fractals on $\Phi$.
 - [**Chapter 2 — Eleven Rational-Function Classifications & The 4,444-Clock Critical-Fractile Atlas**](chapters/Ch02_Rational_Classifications_and_4444_Clock_Atlas.md) — Illustrated master tour across all 11 rational classifications with sprinkled function/clock graphics, rotating commentaries (tangent lines, derivatives, Euler's $e$, function graphs, concavity, cobweb orbits, fractals), showcase tables, and direct links into all **11 modular 404-clock Volumes** (`appendix_4444/Vol_01..Vol_11.md`).
 - [**Master 4,444-Clock CSV Dataset (`4,444` rows × `26` columns)**](data/SVH_4444_Rational_Argand_Clocks.csv) — Clean RFC 4180 table of every verified single-variable rational expression (`CLK-0001` – `CLK-4444`).
