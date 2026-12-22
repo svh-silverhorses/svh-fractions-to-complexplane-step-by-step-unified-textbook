@@ -22,7 +22,7 @@
 
   <!-- 4,444 reference dashed line -->
   <line x1="72.00" y1="317.01" x2="468.00" y2="317.01" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3"/>
-  <text x="462.00" y="312.01" text-anchor="end" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#047857">SVH Atlas = 4,444 clocks (≈ B=3 box: 4,268)</text>
+  <text x="462.00" y="330.01" text-anchor="end" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#047857">SVH Atlas = 4,444 clocks (≈ B=3 box: 4,268)</text>
 
   <!-- Asymptote curve & exact dots -->
   <path d="M 72.00 377.83 L 76.95 374.76 L 81.90 371.70 L 86.85 368.63 L 91.80 365.56 L 96.75 362.49 L 101.70 359.42 L 106.65 356.36 L 111.60 353.29 L 116.55 350.22 L 121.50 347.15 L 126.45 344.08 L 131.40 341.01 L 136.35 337.95 L 141.30 334.88 L 146.25 331.81 L 151.20 328.74 L 156.15 325.67 L 161.10 322.61 L 166.05 319.54 L 171.00 316.47 L 175.95 313.40 L 180.90 310.33 L 185.85 307.26 L 190.80 304.20 L 195.75 301.13 L 200.70 298.06 L 205.65 294.99 L 210.60 291.92 L 215.55 288.86 L 220.50 285.79 L 225.45 282.72 L 230.40 279.65 L 235.35 276.58 L 240.30 273.51 L 245.25 270.45 L 250.20 267.38 L 255.15 264.31 L 260.10 261.24 L 265.05 258.17 L 270.00 255.11 L 274.95 252.04 L 279.90 248.97 L 284.85 245.90 L 289.80 242.83 L 294.75 239.76 L 299.70 236.70 L 304.65 233.63 L 309.60 230.56 L 314.55 227.49 L 319.50 224.42 L 324.45 221.36 L 329.40 218.29 L 334.35 215.22 L 339.30 212.15 L 344.25 209.08 L 349.20 206.01 L 354.15 202.95 L 359.10 199.88 L 364.05 196.81 L 369.00 193.74 L 373.95 190.67 L 378.90 187.61 L 383.85 184.54 L 388.80 181.47 L 393.75 178.40 L 398.70 175.33 L 403.65 172.26 L 408.60 169.20 L 413.55 166.13 L 418.50 163.06 L 423.45 159.99 L 428.40 156.92 L 433.35 153.86 L 438.30 150.79 L 443.25 147.72 L 448.20 144.65 L 453.15 141.58 L 458.10 138.51 L 463.05 135.45 L 468.00 132.38" fill="none" stroke="#0284c7" stroke-width="2.5"/>
@@ -35,8 +35,8 @@
   <circle cx="270.00" cy="255.11" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.6"/>
   <circle cx="468.00" cy="132.38" r="5" fill="#6d28d9" stroke="#ffffff" stroke-width="1.6"/>
 
-  <text x="262.00" y="245.11" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#0369a1">B=10 → ~1.48M</text>
-  <text x="460.00" y="146.38" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#5b21b6">B=100 → ~148B</text>
+  <text x="260.00" y="247.11" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#0369a1">B=10 → ~1.48M</text>
+  <text x="454.00" y="135.38" text-anchor="end" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#5b21b6">B=100 → ~148B</text>
   <text x="160.79" y="358.05" font-family="SF Mono, monospace" font-size="8.4" font-weight="700" fill="#be123c">Red dots: exact B=1..6</text>
 
   <text x="270.00" y="413.00" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.4" font-weight="700" fill="#334155">Integer Coefficient &amp; Hole Bound B  (|a|, |b|, |d|, |r| ≤ B, 1 ≤ c ≤ B)</text>

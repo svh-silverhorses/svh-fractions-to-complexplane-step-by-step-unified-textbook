@@ -64,7 +64,7 @@ $$
 
 **3. Linearly Expanding Inner Rings (`12:24 → 12:144`):** Because the unreduced denominator constant is $\lvert d_0 \rvert = \lvert -dr \rvert = r$, once $r \ge 2$ the direct-proportionality multiplier locks to $k = r$, expanding the inner ring cleanly by 12 units per step (`12:24, 12:36, 12:48, 12:60, 12:72, ..., 12:144`) while the origin spoke climbs `2:4, 2:6, 2:8, 2:10, ..., 2:24` at the exact same 60° angle.
 
-**4. Total Calculus & Plane-$\Phi$ Invariance:** Across all 12 clocks, the origin tangent $T_0(x) = 2 - x$, the pole $x = -1$, the unrolling line $\mathrm{Re}(w) = 3/2$, and the fixed points $\pm\sqrt{2} \approx \pm 1.41$ never budge by a single digit — because cancelling $(x - r)$ restores the exact same Möbius geometry on $\Phi$.
+**4. Total Calculus & Plane $\Phi$ Invariance:** Across all 12 clocks, the origin tangent $T_0(x) = 2 - x$, the pole $x = -1$, the unrolling line $\mathrm{Re}(w) = 3/2$, and the fixed points $\pm\sqrt{2} \approx \pm 1.41$ never budge by a single digit — because cancelling $(x - r)$ restores the exact same Möbius geometry on $\Phi$.
 
 ---
 
@@ -200,13 +200,13 @@ Notice two remarkable takeaways from that table:
 
 Drop the box ceiling $B \to \infty$ while keeping integer or rational coefficients. Because every non-degenerate degree-1 rational map lives in the projective general linear group $\mathrm{PGL}_2(\mathbb{Q}) \subset \mathbb{Q}^4 / \mathbb{Q}^{\times}$ and every hole lives in $\mathbb{Q}$, the set of all rational-coefficient degree-1 Argand clocks is **strictly infinite with cardinality $\aleph_0$ (countably infinite)**.
 
-What if we remove the degree-1 cap too and allow **every single-variable rational expression of every finite degree** $n = 1, 2, 3, \dots$ across the entire rational function field $\mathbb{Q}(x)$? Each degree-$n$ family is a subset of $\mathbb{Q}^{2n+2}$ (countable), and a countable union of countable sets remains **countably infinite ($\aleph_0$)**. Practically, that means **no finite maximum exists**, yet every single rational-coefficient clock in mathematics could still be assigned a unique finite ID `CLK-1, CLK-2, CLK-3, ...` by sorting in order of increasing degree plus maximum coefficient height $H(R) = \deg(R) + \max(\lvert a_i \rvert, \lvert b_j \rvert)$.
+What if we remove the degree-1 cap too and allow **every single-variable rational expression of every finite degree** $n = 1, 2, 3, \dots$ across the entire rational function field $\mathbb{Q}(x)$? Each degree $n$ family is a subset of $\mathbb{Q}^{2n+2}$ (countable), and a countable union of countable sets remains **countably infinite ($\aleph_0$)**. Practically, that means **no finite maximum exists**, yet every single rational-coefficient clock in mathematics could still be assigned a unique finite ID `CLK-1, CLK-2, CLK-3, ...` by sorting in order of increasing degree plus maximum coefficient height $H(R) = \deg(R) + \max(\lvert a_i \rvert, \lvert b_j \rvert)$.
 
 ### Rung 4 — Real & Complex Coefficients and Higher-Degree Fractal Moduli Spaces: Uncountable Continuum ($\mathfrak{c} = 2^{\aleph_0}$)
 
 Finally, allow arbitrary **real** or **complex** coefficients — for instance irrational constants like Euler's $e$, $\pi$, $\varphi$, or complex Julia perturbations $\varepsilon \in \mathbb{C}$ from Chapter 1 Section 1.7:
 - **Degree 1 over $\mathbb{C}$:** The space of Möbius clocks is the smooth **3-complex-dimensional (6-real-dimensional) Lie group manifold $\mathrm{PGL}_2(\mathbb{C})$** (four complex parameters minus one overall nonzero scaling factor), plus 1 complex dimension per removable hole $r \in \mathbb{C}$.
-- **Degree $d \ge 2$ over $\mathbb{C}$ — The Fractal Moduli Space $\mathrm{Rat}_d(\mathbb{C})$:** An unreduced degree-$d$ rational function $P(z)/Q(z)$ carries $d + 1$ numerator coefficients and $d + 1$ denominator coefficients modulo scaling, forming a **$(2d + 1)$-complex-dimensional** space. Each such map owns $d$ poles and $2d - 2$ critical points on $\Phi$, shattering smooth Möbius circles into self-similar degree-$d$ **rational Julia fractals**.
+- **Degree $d \ge 2$ over $\mathbb{C}$ — The Fractal Moduli Space $\mathrm{Rat}_d(\mathbb{C})$:** An unreduced rational function $P(z)/Q(z)$ of degree $d$ carries $d + 1$ numerator coefficients and $d + 1$ denominator coefficients modulo scaling, forming a **$(2d + 1)$-complex-dimensional** space. Each such map owns $d$ poles and $2d - 2$ critical points on $\Phi$, shattering smooth Möbius circles into self-similar **rational Julia fractals** of degree $d$.
 
 By Cantor's theorem (1874, 1891), both $\mathrm{PGL}_2(\mathbb{C})$ and $\mathrm{Rat}_d(\mathbb{C})$ have cardinality **$\mathfrak{c} = 2^{\aleph_0}$ (uncountably infinite)**. No numbering system `CLK-1, CLK-2, ...` — even an infinitely long one — can ever list them all.
 

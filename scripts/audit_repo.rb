@@ -129,6 +129,10 @@ def audit_markdown(path)
           dash_bug += 1
           details << "L#{ln}: $-$ dash collision"
         end
+        if no_code =~ /[A-Za-z0-9]-[\$][^\$]+\$/
+          dash_bug += 1
+          details << "L#{ln}: word-$...$ hyphen-before-dollar collision"
+        end
         if no_code =~ /\[[^\]\|]*\$[^\]\|]*\]\([^)]+\)/
           link_math += 1
           details << "L#{ln}: $ inside Markdown link text"
