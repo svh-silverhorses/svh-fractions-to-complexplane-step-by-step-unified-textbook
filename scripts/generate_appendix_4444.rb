@@ -112,36 +112,36 @@ def fmt_poly(a, b, c)
   terms.empty? ? "0" : terms.join
 end
 
-def fmt_mixed_latex(asym, k_res, pole)
-  k_abs = k_res.abs
-  den_str =
-    if pole == 0
-      "x"
-    elsif pole < 0
-      "x + #{fmt_rat_latex(-pole)}"
-    else
-      "x - #{fmt_rat_latex(pole)}"
-    end
-  frac =
-    if k_abs.denominator == 1
-      "\\frac{#{k_abs.numerator}}{#{den_str}}"
-    else
-      "\\frac{#{k_abs.numerator}}{#{k_abs.denominator}(#{den_str})}"
-    end
+def fmt_mixed_latex(a, b, c, d)
+  # Flat, non-nested mixed form: a/c + (bc - ad) / (c*(cx + d))
+  asym = Rational(a, c)
+  r_num = b * c - a * d
+  g = r_num.abs.gcd(c)
+  p_num = r_num / g
+  p_den = c / g
+  lin = (c == 1 ? "x" : "#{c}x") + (d > 0 ? " + #{d}" : " - #{d.abs}")
+  den_str = p_den == 1 ? lin : "#{p_den}(#{lin})"
+  frac = "\\frac{#{p_num.abs}}{#{den_str}}"
   if asym == 0
-    k_res > 0 ? frac : "-#{frac}"
+    p_num > 0 ? frac : "-#{frac}"
   else
-    "#{fmt_rat_latex(asym)} #{k_res > 0 ? '+' : '-'} #{frac}"
+    "#{fmt_rat_latex(asym)} #{p_num > 0 ? '+' : '-'} #{frac}"
   end
 end
 
-def fmt_mixed_plain(asym, k_res, pole)
-  den_str = pole < 0 ? "(x + #{fmt_rat(-pole)})" : "(x - #{fmt_rat(pole)})"
-  frac = "#{fmt_rat(k_res.abs)}/#{den_str}"
+def fmt_mixed_plain(a, b, c, d)
+  asym = Rational(a, c)
+  r_num = b * c - a * d
+  g = r_num.abs.gcd(c)
+  p_num = r_num / g
+  p_den = c / g
+  lin = (c == 1 ? "x" : "#{c}x") + (d > 0 ? " + #{d}" : " - #{d.abs}")
+  den_str = p_den == 1 ? "(#{lin})" : "[#{p_den}(#{lin})]"
+  frac = "#{p_num.abs}/#{den_str}"
   if asym == 0
-    k_res > 0 ? frac : "-#{frac}"
+    p_num > 0 ? frac : "-#{frac}"
   else
-    "#{fmt_rat(asym)} #{k_res > 0 ? '+' : '-'} #{frac}"
+    "#{fmt_rat(asym)} #{p_num > 0 ? '+' : '-'} #{frac}"
   end
 end
 
@@ -221,8 +221,9 @@ def build_entry(cls_id, cls_name, a, b, c, d, r, note = "")
   inner_g0 = g0 * k_mult
   raise "Non-integer inner spoke" unless inner_g0.denominator == 1
 
-  dens = [g0.denominator, y_hole.denominator, asym.denominator]
-  dens << gp0.denominator if gp0.denominator <= 6
+  dens = [g0.denominator, asym.denominator]
+  dens << y_hole.denominator if y_hole.denominator <= 4
+  dens << gp0.denominator if gp0.denominator <= 4
   d_tick = dens.reduce(1) { |acc, v| acc.lcm(v) }
   d_tick = 4 if d_tick == 1
   d_tick = 6 if d_tick == 3
@@ -250,8 +251,8 @@ def build_entry(cls_id, cls_name, a, b, c, d, r, note = "")
     n2: n2, n1: n1, n0: n0, d2: d2, d1: d1, d0: d0,
     unred_str: "(#{fmt_poly(n2, n1, n0)}) / (#{fmt_poly(d2, d1, d0)})",
     unred_latex: "\\frac{#{fmt_poly(n2, n1, n0)}}{#{fmt_poly(d2, d1, d0)}}",
-    mixed_latex: fmt_mixed_latex(asym, k_res, pole),
-    mixed_plain: fmt_mixed_plain(asym, k_res, pole),
+    mixed_latex: fmt_mixed_latex(a, b, c, d),
+    mixed_plain: fmt_mixed_plain(a, b, c, d),
     asym: asym, pole: pole, k_res: k_res,
     y_hole: y_hole, g0: g0, gp0: gp0, gpp0: gpp0,
     tangent_latex: fmt_tangent_latex(g0, gp0),
@@ -262,7 +263,7 @@ def build_entry(cls_id, cls_name, a, b, c, d, r, note = "")
     clock_scale: "#{outer_m}:#{inner_n}",
     d_tick: d_tick, total_ticks: total_ticks, deg_per_tick: deg_per_tick,
     origin_deg: origin_deg,
-    origin_spoke: "#{fmt_rat(g0)}/#{inner_g0.numerator}",
+    origin_spoke: "#{fmt_rat(g0)} : #{inner_g0.numerator}",
     f_star: f_star, z_star: z_star,
     note: note, expr_key: expr_key
   }
@@ -949,7 +950,7 @@ INTERLUDES = [
   },
   {
     topic: "Fixed Points, Unrolling Circles & Degree-2 Fractals",
-    body: "Whenever an origin-centered circle $\\lvert z \\rvert = \\lvert z_{\\text{pole}} \\rvert$ touches the pole, the map sends that single point to $\\infty \\in \\Phi$ and **unrolls the entire circle into the exact vertical straight line** $\\operatorname{Re}(w) = A - \\frac{K}{2 z_{\\text{pole}}}$. Under iteration $z_{n+1} = g(z_n)$, orbits flow smoothly from the repelling fixed point into the attracting fixed point — and replacing the unreduced numerator constant $-br$ by $-br + \\varepsilon$ ($\\varepsilon \\neq 0$) prevents factor cancellation, awakening both poles into a genuine degree-2 rational Julia fractal."
+    body: "Whenever an origin-centered circle $\\lvert z \\rvert = \\lvert z_{\\text{pole}} \\rvert$ touches the pole, the map sends that single point to $\\infty \\in \\Phi$ and **unrolls the entire circle into the exact vertical straight line** $\\mathrm{Re}(w) = A - \\frac{K}{2 z_{\\text{pole}}}$. Under iteration $z_{n+1} = g(z_n)$, orbits flow smoothly from the repelling fixed point into the attracting fixed point — and replacing the unreduced numerator constant $-br$ by $-br + \\varepsilon$ ($\\varepsilon \\neq 0$) prevents factor cancellation, awakening both poles into a genuine degree-2 rational Julia fractal."
   }
 ]
 
@@ -983,7 +984,7 @@ CLASSES.each_with_index do |cinfo, cidx|
     lines << "> **Teaching Commentary — #{interlude[:topic]}:**  "
     lines << "> #{interlude[:body]}"
     lines << ""
-    lines << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^* \\;/\\; z^*$ | Line $\\operatorname{Re}(w)$ | Fixed Points |"
+    lines << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^* \\;/\\; z^*$ | Line $\\mathrm{Re}(w)$ | Fixed Points |"
     lines << "| :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
     chunk.each do |e|
       lines << "| `CLK-#{e[:id]}` | $#{e[:unred_latex]}$ | $#{e[:mixed_latex]}$ | $(#{e[:r]},\\; #{fmt_rat_latex(e[:y_hole])})$ | $#{fmt_rat_latex(e[:pole])}$ | $#{e[:tangent_latex]}$ | **#{e[:clock_scale]}** | #{e[:total_ticks]} | `#{e[:origin_spoke]}` (#{format('%.0f', e[:origin_deg])}°) | #{format('%.3f', e[:f_star].to_f)} / #{format('%+.2f', e[:z_star])} | $#{fmt_rat_latex(e[:unroll_re])}$ | #{e[:fixed_str]} |"
@@ -1030,16 +1031,16 @@ ch2 << ""
 ch2 << "| Volume | Entries | Rational Classification | Signature Property | Complete 404-Clock File |"
 ch2 << "| :---: | :---: | :--- | :--- | :--- |"
 sig_notes = [
-  "Concave-up right branch ($A=1, K>0$); includes Ch.1 flagships `12:72` & `12:60`",
+  "Concave-up right branch ($A = 1, K \\gt 0$); includes Ch.1 flagships `12:72` & `12:60`",
   "Concave-down probability $\\phi(x) \\in [0, 1)$ feeding Normal $z^*$",
   "Vertical staircase ($A = 2..7$); identical slope profile, rotated asymptote spoke",
-  "Rising Michaelis–Menten saturation ceilings ($A = 2..7, K < 0$)",
-  "Pole on positive axis ($z_p > 0$); reversed origin concavity $g''(0)$",
-  "Matches $e^x$, tangent $y = 1+x$, and curvature $1$ via Padé/Cayley circles",
+  "Rising Michaelis–Menten saturation ceilings ($A = 2..7, K \\lt 0$)",
+  "Pole on positive axis ($z_p \\gt 0$); reversed origin concavity $g''(0)$",
+  "Matches $e^x$, tangent $y = 1 + x$, and curvature $1$ via Padé/Cayley circles",
   "Non-monic fractional poles $-d/c$ & fractional asymptotes $a/c$",
-  "Proper fractions ($\\deg P < \\deg Q$, $A = 0$); constant-area tangent triangles",
-  "Negative asymptotes ($A < 0$); inverted reflections below $x$-axis",
-  "Cobweb orbits settling into Golden $\\varphi$, Silver $1+\\sqrt{2}$, and $\\sqrt{N}$",
+  "Proper fractions ($\\deg P \\lt \\deg Q$, $A = 0$); constant-area tangent triangles",
+  "Negative asymptotes ($A \\lt 0$); inverted reflections below $x$-axis",
+  "Cobweb orbits settling into Golden $\\varphi$, Silver $1 + \\sqrt{2}$, and $\\sqrt{N}$",
   "Exact Period-2 mirrors ($g(g(z)) = z$) on the threshold of degree-2 fractals"
 ]
 CLASSES.each_with_index do |cinfo, idx|
@@ -1087,7 +1088,7 @@ class_commentaries = [
   ],
   [
     "Fractional Poles & Why Clock Tick Counts Jump to 72, 96, or 144",
-    "In Class 07, the leading denominator coefficient $c \\in \\{2, 3, 4, 5, 6\\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\\text{pole}} = -\\frac{1}{2}, -\\frac{2}{3}, -\\frac{3}{4}, \\dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \\frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\\operatorname{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand rim into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks."
+    "In Class 07, the leading denominator coefficient $c \\in \\{2, 3, 4, 5, 6\\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\\text{pole}} = -\\frac{1}{2}, -\\frac{2}{3}, -\\frac{3}{4}, \\dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \\frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand rim into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks."
   ],
   [
     "Proper Fractions ($A = 0$) & The Constant-Area Tangent Triangle",
@@ -1099,7 +1100,7 @@ class_commentaries = [
   ],
   [
     "Cobweb Diagrams, Contraction $\\lvert g'(z_+) \\rvert \\lt 1$, and the Golden Ratio $\\varphi$",
-    "Look closely at the crimson staircase bouncing between the curve $y = g(x)$ and the diagonal mirror $y = x$ in Figure 2.13 (`CLK-3637`, $g(x) = \\frac{2x + 1}{x + 1}$). Every vertical step evaluates $g(z_n)$ and every horizontal bounce feeds that output right back in as $z_{n+1}$. Because the slope at the Golden Ratio fixed point $\\varphi = \\frac{1 + \\sqrt{5}}{2} \\approx 1.61803$ satisfies $\\lvert g'(\\varphi) \\rvert = \\frac{1}{(1 + \\varphi)^2} \\approx 0.1459 \\lt 1$, the cobweb spirals inward nearly $7\\times$ tighter on every single bounce, generating ratios of consecutive Fibonacci numbers ($\frac{1}{1}, \frac{3}{2}, \frac{8}{5}, \frac{21}{13}, \dots$)."
+    "Look closely at the crimson staircase bouncing between the curve $y = g(x)$ and the diagonal mirror $y = x$ in Figure 2.13 (`CLK-3637`, $g(x) = \\frac{2x + 1}{x + 1}$). Every vertical step evaluates $g(z_n)$ and every horizontal bounce feeds that output right back in as $z_{n+1}$. Because the slope at the Golden Ratio fixed point $\\varphi = \\frac{1 + \\sqrt{5}}{2} \\approx 1.61803$ satisfies $\\lvert g'(\\varphi) \\rvert = \\frac{1}{(1 + \\varphi)^2} \\approx 0.1459 \\lt 1$, the cobweb spirals inward nearly $7\\times$ tighter on every single bounce, generating ratios of consecutive Fibonacci numbers ($\\frac{1}{1}, \\frac{3}{2}, \\frac{8}{5}, \\frac{21}{13}, \\dots$)."
   ],
   [
     "Period-2 Involutions ($g(g(z)) = z$) & Crossing Into Degree-2 Fractals",
@@ -1121,7 +1122,7 @@ CLASSES.each_with_index do |cinfo, idx|
   ch2 << ""
   ch2 << "**Showcase Sample (6 of 404 Verified Clocks in This Classification):**"
   ch2 << ""
-  ch2 << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \\;/\\; z^*$ | Line $\\operatorname{Re}(w)$ |"
+  ch2 << "| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \\;/\\; z^*$ | Line $\\mathrm{Re}(w)$ |"
   ch2 << "| :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |"
   # Pick 6 evenly spread representative rows (first 3 + 3 across the 404 range)
   sample_indices = [0, 1, 2, 134, 268, 403]

@@ -93,7 +93,7 @@ That single arithmetic-style split exposes the entire geometry in one glance: **
 
 ### Rule 4 — Least Common Denominators (How Clock Ticks Are Chosen)
 
-In arithmetic, to place $\frac{1}{2}$, $\frac{4}{3}$, and $\frac{5}{3}$ accurately on the same ruler, you take the **least common multiple** of their denominators: $\operatorname{lcm}(2, 3) = 6$, rewriting them as $\frac{3}{6}$, $\frac{8}{6}$, and $\frac{10}{6}$. On a circular Argand clock, **that exact least common denominator tells you how many ticks to carve into every outer hour** so every fraction lands squarely on a tick mark.
+In arithmetic, to place $\frac{1}{2}$, $\frac{4}{3}$, and $\frac{5}{3}$ accurately on the same ruler, you take the **least common multiple** of their denominators: $\mathrm{lcm}(2, 3) = 6$, rewriting them as $\frac{3}{6}$, $\frac{8}{6}$, and $\frac{10}{6}$. On a circular Argand clock, **that exact least common denominator tells you how many ticks to carve into every outer hour** so every fraction lands squarely on a tick mark.
 
 ---
 
@@ -253,14 +253,14 @@ Why does $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ NOT reuse the old $12 : 72$
    Keeping a standard 12-hour outer face ($30^\circ$ per outer unit, $\theta(x) = 30^\circ \cdot g(x)$) sets the inner proportional circumference to **$60$ units** ($6^\circ$ per inner unit) — a literal 12-hour : 60-minute watch dial displaying $\frac{1}{5}, \frac{2}{10}, \frac{3}{15}, \frac{4}{20}, \frac{5}{25}, \frac{6}{30}, \dots, \frac{12}{60}$.
 
 3. **Adjusting the Fine Ticks ($48 \longrightarrow 72$ Outer Sixth-Hour Ticks):**  
-   In the classic $12 : 72$ wheel, key fractions carried denominators $2$ and $4$ ($\frac{5}{4}, \frac{3}{2}, \lvert f'(0) \rvert = \frac{1}{4}$), so $\operatorname{lcm}(2, 4) = 4$ ticks per hour gave $12 \times 4 = 48$ ticks ($7.5^\circ$ each).  
+   In the classic $12 : 72$ wheel, key fractions carried denominators $2$ and $4$ ($\frac{5}{4}, \frac{3}{2}, \lvert f'(0) \rvert = \frac{1}{4}$), so $\mathrm{lcm}(2, 4) = 4$ ticks per hour gave $12 \times 4 = 48$ ticks ($7.5^\circ$ each).  
    In our **new** function $g(x) = 1 + \frac{2}{x + 1}$, the landmark outputs carry denominators **$2$ and $3$**:
    - Removable hole: $g(5) = \mathbf{\frac{4}{3}}$
    - Integer landmark $x = 2$: $g(2) = \mathbf{\frac{5}{3}}$
    - Integer landmark $x = 3$: $g(3) = \mathbf{\frac{3}{2}}$
    - Derivative at $x = 1$: $g'(1) = -\mathbf{\frac{1}{2}}$
    
-   Taking the least common denominator gives **$d = \operatorname{lcm}(2, 3) = 6$ ticks per outer hour** ($\Delta h = \frac{1}{6}$, **$5^\circ$ per tick**, $12 \times 6 = \mathbf{72\text{ outer ticks}}$). Check how cleanly **every** landmark snaps dead onto an exact tick mark:
+   Taking the least common denominator gives **$d = \mathrm{lcm}(2, 3) = 6$ ticks per outer hour** ($\Delta h = \frac{1}{6}$, **$5^\circ$ per tick**, $12 \times 6 = \mathbf{72\text{ outer ticks}}$). Check how cleanly **every** landmark snaps dead onto an exact tick mark:
 
 | Input $x$ | Output $g(x)$ | Inner $5\cdot g(x)$ | Exact Angle $\theta = 30^\circ g(x)$ | Outer Tick (# of 72) | Derivative $g'(x) = -\frac{2}{(x+1)^2}$ | Zone & Rim Landmark on Figure 1.2 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -292,7 +292,7 @@ Promote $x \to z = a + bi \in \Phi = \mathbb{C} \cup \{\infty\}$ (each finite $z
 
 | Input Circle $\lvert z \rvert = R$ | Exact $w$-Plane Image Under $g(z) = 1 + \frac{2}{z + 1}$ | Center & Radius (or Line) | Real-Axis Diameter |
 | :---: | :--- | :---: | :---: |
-| **$\lvert z \rvert = 1$** *(hits pole $z = -1$)* | **Exact vertical straight line** through $g(1) = 2$ and $g(i) = 2 - i$ | $\operatorname{Re}(w) = 2$ | Passes through $2$ and $\infty$ |
+| **$\lvert z \rvert = 1$** *(hits pole $z = -1$)* | **Exact vertical straight line** through $g(1) = 2$ and $g(i) = 2 - i$ | $\mathrm{Re}(w) = 2$ | Passes through $2$ and $\infty$ |
 | **$\lvert z \rvert = 2$** | Large circle enclosing $w = 1$ | Center $\frac{1}{3} \approx 0.333$, radius $\frac{4}{3} \approx 1.333$ | $[-1,\; \frac{5}{3}]$ |
 | **$\lvert z \rvert = 3$** *(hits zero $z = -3$)* | Circle tangent to imaginary axis at $w = 0$ | Center $0.750$, radius $0.750$ | $[0,\; 1.5]$ |
 | **$\lvert z \rvert = 5$** *(hits hole $z = 5$)* | Tighter circle passing through hole height $\frac{4}{3}$ | Center $\frac{11}{12} \approx 0.917$, radius $\frac{5}{12} \approx 0.417$ | $[0.5,\; \frac{4}{3}]$ |
@@ -315,11 +315,11 @@ $$
 C(k) = \frac{-3 + k^2}{1 - k^2}, \qquad \rho(k) = \frac{2k}{\lvert 1 - k^2 \rvert},
 $$
 
-with $k = 1$ tracing the vertical bisector $\operatorname{Re}(z) = -2$, $k = 0.5$ giving center $-\frac{11}{3}$ and radius $\frac{4}{3}$, and $k = 2.0$ giving center $-\frac{1}{3}$ and radius $\frac{4}{3}$. Every tangent line drawn on any circle $\lvert z - C \rvert = \rho$ meets its radial spoke at an exact $90^\circ$ right angle — and because $g$ is conformal on $\Phi$, those $90^\circ$ tangent angles survive intact in the $w$-plane (Figure 1.3).
+with $k = 1$ tracing the vertical bisector $\mathrm{Re}(z) = -2$, $k = 0.5$ giving center $-\frac{11}{3}$ and radius $\frac{4}{3}$, and $k = 2.0$ giving center $-\frac{1}{3}$ and radius $\frac{4}{3}$. Every tangent line drawn on any circle $\lvert z - C \rvert = \rho$ meets its radial spoke at an exact $90^\circ$ right angle — and because $g$ is conformal on $\Phi$, those $90^\circ$ tangent angles survive intact in the $w$-plane (Figure 1.3).
 
 ![Figure 1.3: Concentric Mobius circle images and Apollonius ratio circles with explicit orthogonal circle tangent lines for g(z) = 1 + 2/(z + 1)](../figures/fig_03_qx_mobius_circles_and_tangents_on_phi.svg)
 
-*Figure 1.3 shows both circular geometries for $g(z) = \frac{z+3}{z+1}$ with explicit circle tangent lines: Left — exact $w$-plane images of $\lvert z \rvert = 1$ (vertical line $\operatorname{Re}(w) = 2$), $2, 3, 5, 12$ carrying orthogonal rim tangents and the orbit into $z_+ = \sqrt{3}$; Right — Apollonius ratio circles around $z_1 = -3$ and $z_2 = -1$ with tangent lines drawn at $k = 0.5$ and $k = 2.0$.*
+*Figure 1.3 shows both circular geometries for $g(z) = \frac{z+3}{z+1}$ with explicit circle tangent lines: Left — exact $w$-plane images of $\lvert z \rvert = 1$ (vertical line $\mathrm{Re}(w) = 2$), $2, 3, 5, 12$ carrying orthogonal rim tangents and the orbit into $z_+ = \sqrt{3}$; Right — Apollonius ratio circles around $z_1 = -3$ and $z_2 = -1$ with tangent lines drawn at $k = 0.5$ and $k = 2.0$.*
 
 ---
 
@@ -334,7 +334,7 @@ Use the exact checklist below whenever you are handed **any** new single-variabl
 | **3** | **Compute Limit Derivative & Concavity** | Clear the second $0/0$ hole via $\lim_{h \to 0} \frac{g(x+h)-g(x)}{h}$ to get $g'(x) = -\frac{K}{(x - z_{\text{pole}})^2}$ and $g''(x) = \frac{2K}{(x - z_{\text{pole}})^3}$. Locate the **Isometric Ring** at radius $R_{\text{iso}} = \sqrt{\lvert K \rvert}$. |
 | **4** | **Graph Curve & Explicit Tangent Lines** | Plot asymptotes, hole, fixed points ($g(z) = z$), and tangent lines $T_{x_0}(x) = g(x_0) + g'(x_0)(x - x_0)$ at the origin, isometric ring, and integer landmarks; verify the midpoint hit law $x_{\text{hit}} = 2x_0 - z_{\text{pole}}$. |
 | **5** | **Calibrate Multiplier $k$ & Wheel $M : kM$** | Set $k = \lvert c_{\text{den}} \rvert$ (unreduced denominator constant, or natural scale ratio) so $n_{\text{inner}} = k \cdot h_{\text{outer}}$ and $k \cdot g(0)$ reproduces the unreduced numerator constant. Choose outer ring $M$ (typically $12$, giving $\theta(x) = \frac{360^\circ}{M} g(x)$). |
-| **6** | **Adjust Tick Resolution ($T = M \cdot d$)** | Take $d = \operatorname{lcm}$ of denominators of key landmark outputs $g(x)$ (hole, integers, $g'(0)$). Carve $d$ ticks per outer hour ($\Delta h = \frac{1}{d}$, angle $\frac{360^\circ}{Md}$) alongside $kM$ inner units ($\frac{360^\circ}{kM}$). |
+| **6** | **Adjust Tick Resolution ($T = M \cdot d$)** | Take $d = \mathrm{lcm}$ of denominators of key landmark outputs $g(x)$ (hole, integers, $g'(0)$). Carve $d$ ticks per outer hour ($\Delta h = \frac{1}{d}$, angle $\frac{360^\circ}{Md}$) alongside $kM$ inner units ($\frac{360^\circ}{kM}$). |
 | **7** | **Lay Out $(x, g, kg, g')$ & Lift to $\Phi$** | Plot every spoke with $(x,\; g(x),\; kg(x),\; g'(x))$ plus orthogonal rim tangent lines; map concentric circles $\lvert z \rvert = R$ (noting $\lvert z \rvert = \lvert z_{\text{pole}} \rvert$ unrolls into a straight line) and Apollonius circles $\lvert g(z) \rvert = k$. |
 
 ### Master Calibration Matrix: Three Rational Functions Side by Side
@@ -349,7 +349,7 @@ Use the exact checklist below whenever you are handed **any** new single-variabl
 | **Calibrated Wheel ($M : kM$)** | **$12 : 60$** ($k = 5$) | **$12 : 72$** ($k = 6$) | **$12 : 72$** ($\theta = 360^\circ \phi(x)$) |
 | **Adjusted Outer Ticks** | **$72$ sixth-ticks** ($5^\circ$, $\Delta h = \frac{1}{6}$) | **$48$ quarter-ticks** ($7.5^\circ$, $\Delta h = \frac{1}{4}$) | **$48$ quarter-ticks** ($\Delta \phi = \frac{1}{48}$) |
 | **Flagship Crimson Spoke & Slope** | **$90^\circ$ ($3 / 15$)**, $g'(0) = -2.00$ | **$45^\circ$ ($1.5 / 9$)**, $f'(0) = -0.25$ | **$180^\circ$ ($6 / 36$)**, $\phi'(1) = +0.25$ |
-| **Circle That Unrolls Into a Line** | $\lvert z \rvert = 1 \mapsto \operatorname{Re}(w) = 2$ | $\lvert z \rvert = 2 \mapsto \operatorname{Re}(w) = 1.25$ | $\lvert z \rvert = 1 \mapsto \operatorname{Re}(w) = 0.5$ |
+| **Circle That Unrolls Into a Line** | $\lvert z \rvert = 1 \mapsto \mathrm{Re}(w) = 2$ | $\lvert z \rvert = 2 \mapsto \mathrm{Re}(w) = 1.25$ | $\lvert z \rvert = 1 \mapsto \mathrm{Re}(w) = 0.5$ |
 | **Fixed Points ($h(z) = z$)** | $z_{\pm} = \pm\sqrt{3} \approx \pm 1.732$ | $z_{\pm} = \frac{-1 \pm \sqrt{13}}{2} \approx 1.303, -2.303$ | $z = 0$ (parabolic double fixed point) |
 
 ---
@@ -371,7 +371,7 @@ $$
   - At $x = -1$ (Isometric Ring, $\lvert x + 2 \rvert = 1$): **$T_{-1}(x) = 1 - x$** ($f'(-1) = -1.00$).
   - At $x = 0$ (Flagship Origin): **$T_0(x) = 1.5 - 0.25x$** ($f'(0) = -0.25$, hitting $y = 1$ at $x = 2$ and $x$-axis at $x = 6$).
   - At $x = 2$ (Quarter-Tick): **$T_2(x) = 1.375 - 0.0625x$** ($f'(2) = -0.0625$).
-- **Why Its Clock Locks to $12 : 72$ With $48$ Ticks:** Denominator constant $\lvert -6 \rvert = 6$ locks **$k = 6$** ($n_{\text{inner}} = 6 \cdot h_{\text{outer}}$, so $f(0) = 1.5$ pairs with $6 \times 1.5 = 9$ at $45^\circ$ echoing $9$ in $x^2 - 9$), and $\operatorname{lcm}(2, 4) = 4$ gives **$48$ quarter-hour ticks** ($7.5^\circ$, $\Delta h = 0.25 = \lvert f'(0) \rvert$).
+- **Why Its Clock Locks to $12 : 72$ With $48$ Ticks:** Denominator constant $\lvert -6 \rvert = 6$ locks **$k = 6$** ($n_{\text{inner}} = 6 \cdot h_{\text{outer}}$, so $f(0) = 1.5$ pairs with $6 \times 1.5 = 9$ at $45^\circ$ echoing $9$ in $x^2 - 9$), and $\mathrm{lcm}(2, 4) = 4$ gives **$48$ quarter-hour ticks** ($7.5^\circ$, $\Delta h = 0.25 = \lvert f'(0) \rvert$).
 
 ![Figure 1.4: Classic 12:72 reference fraction f(x) = 1 + 1/(x + 2) with three Cartesian tangent lines paired alongside its 48-tick wheel and rim tangents](../figures/fig_04_rx_classic_12_72_tangents_and_clock.svg)
 
@@ -472,7 +472,7 @@ A single reduced degree-1 Möbius map produces smooth orbits converging from its
 
 ![Figure 1.7: Classic concentric Mobius circle images alongside the 400-circle 6-fold fractal seated inside the 12:72 Argand clock](../figures/fig_07_mobius_circles_and_fractal_bridge.svg)
 
-*Figure 1.7 unites the classic concentric circle images of $f(z) = 1 + \frac{1}{z+2}$ (where $\lvert z \rvert = 2$ unrolls into $\operatorname{Re}(w) = 1.25$, directly mirroring $\lvert z \rvert = 1$ unrolling into $\operatorname{Re}(w) = 2$ in Figure 1.3) with the complete 400-circle 6-fold fractal ($D \approx 1.7712$) seated inside the $12 : 72$ Argand clock.*
+*Figure 1.7 unites the classic concentric circle images of $f(z) = 1 + \frac{1}{z+2}$ (where $\lvert z \rvert = 2$ unrolls into $\mathrm{Re}(w) = 1.25$, directly mirroring $\lvert z \rvert = 1$ unrolling into $\mathrm{Re}(w) = 2$ in Figure 1.3) with the complete 400-circle 6-fold fractal ($D \approx 1.7712$) seated inside the $12 : 72$ Argand clock.*
 
 ### Bridge to SVH Stages 0, 1, and 2
 
@@ -502,14 +502,14 @@ A single reduced degree-1 Möbius map produces smooth orbits converging from its
 <details>
 <summary><strong>Q2.</strong> Why does Q(x) calibrate to a 12 : 60 clock with 72 outer sixth-hour ticks (5° each), whereas R(x) = (x² − 9)/(x² − x − 6) calibrated to 12 : 72 with 48 quarter-hour ticks (7.5° each)?</summary>
 
-- **Answer:** In $Q(x)$, the denominator constant is $\lvert -5 \rvert = 5$, locking multiplier **$k = 5$** ($12 \times 5 = 60$ inner units, pairing $g(0) = 3$ with inner $15$ to match $-15/-5$). Its landmark outputs ($\frac{4}{3}$ hole, $\frac{3}{2}$, $\frac{5}{3}$) have denominators $2$ and $3$, whose least common multiple is **$d = \operatorname{lcm}(2, 3) = 6$ ticks per outer hour** ($12 \times 6 = 72$ outer ticks at $5^\circ$, hitting $40^\circ, 45^\circ, 50^\circ, 60^\circ, 90^\circ$ dead on). By contrast, $R(x)$ has denominator constant $6$ ($12 : 72$) and quarter-tick landmarks ($\frac{5}{4}, \frac{3}{2}, \lvert f'(0) \rvert = \frac{1}{4} \implies d = 4 \implies 48$ ticks at $7.5^\circ$).
+- **Answer:** In $Q(x)$, the denominator constant is $\lvert -5 \rvert = 5$, locking multiplier **$k = 5$** ($12 \times 5 = 60$ inner units, pairing $g(0) = 3$ with inner $15$ to match $-15/-5$). Its landmark outputs ($\frac{4}{3}$ hole, $\frac{3}{2}$, $\frac{5}{3}$) have denominators $2$ and $3$, whose least common multiple is **$d = \mathrm{lcm}(2, 3) = 6$ ticks per outer hour** ($12 \times 6 = 72$ outer ticks at $5^\circ$, hitting $40^\circ, 45^\circ, 50^\circ, 60^\circ, 90^\circ$ dead on). By contrast, $R(x)$ has denominator constant $6$ ($12 : 72$) and quarter-tick landmarks ($\frac{5}{4}, \frac{3}{2}, \lvert f'(0) \rvert = \frac{1}{4} \implies d = 4 \implies 48$ ticks at $7.5^\circ$).
 
 </details>
 
 <details>
 <summary><strong>Q3.</strong> For g(z) = 1 + 2/(z + 1), which origin-centered circle |z| = R unrolls into an exact vertical straight line on Φ, and what is the equation of that line?</summary>
 
-- **Answer:** The **unit circle $\lvert z \rvert = 1$** passes directly through the pole $z = -1$, sending $-1 \mapsto \infty$. Testing $g(1) = 2$ and $g(i) = 1 + \frac{2}{1 + i} = 2 - i$ shows it unrolls into the exact vertical straight line **$\operatorname{Re}(w) = 2$**.
+- **Answer:** The **unit circle $\lvert z \rvert = 1$** passes directly through the pole $z = -1$, sending $-1 \mapsto \infty$. Testing $g(1) = 2$ and $g(i) = 1 + \frac{2}{1 + i} = 2 - i$ shows it unrolls into the exact vertical straight line **$\mathrm{Re}(w) = 2$**.
 
 </details>
 

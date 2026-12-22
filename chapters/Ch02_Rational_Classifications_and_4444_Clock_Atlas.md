@@ -21,16 +21,16 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 | Volume | Entries | Rational Classification | Signature Property | Complete 404-Clock File |
 | :---: | :---: | :--- | :--- | :--- |
-| **Vol 01** | `CLK-0001`–`0404` | Unit-Asymptote Positive-Residue Clocks (A = 1, K > 0) | Concave-up right branch ($A=1, K>0$); includes Ch.1 flagships `12:72` & `12:60` | [`Vol_01_Unit_Asymptote_Positive_Residue.md`](../appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md) |
+| **Vol 01** | `CLK-0001`–`0404` | Unit-Asymptote Positive-Residue Clocks (A = 1, K > 0) | Concave-up right branch ($A = 1, K \gt 0$); includes Ch.1 flagships `12:72` & `12:60` | [`Vol_01_Unit_Asymptote_Positive_Residue.md`](../appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md) |
 | **Vol 02** | `CLK-0405`–`0808` | Newsvendor Critical-Fractile Clocks (A = 1, K < 0) | Concave-down probability $\phi(x) \in [0, 1)$ feeding Normal $z^*$ | [`Vol_02_Newsvendor_Critical_Fractiles.md`](../appendix_4444/Vol_02_Newsvendor_Critical_Fractiles.md) |
 | **Vol 03** | `CLK-0809`–`1212` | Multi-Asymptote Floor Clocks (A = 2..7, K > 0) | Vertical staircase ($A = 2..7$); identical slope profile, rotated asymptote spoke | [`Vol_03_Multi_Asymptote_Positive_Floor.md`](../appendix_4444/Vol_03_Multi_Asymptote_Positive_Floor.md) |
-| **Vol 04** | `CLK-1213`–`1616` | Saturation Ceiling & Kinetics Clocks (A = 2..7, K < 0) | Rising Michaelis–Menten saturation ceilings ($A = 2..7, K < 0$) | [`Vol_04_Saturation_Ceiling_Kinetics.md`](../appendix_4444/Vol_04_Saturation_Ceiling_Kinetics.md) |
-| **Vol 05** | `CLK-1617`–`2020` | Positive-Pole Mirror Clocks (z_pole > 0) | Pole on positive axis ($z_p > 0$); reversed origin concavity $g''(0)$ | [`Vol_05_Positive_Pole_Mirror_Concavity.md`](../appendix_4444/Vol_05_Positive_Pole_Mirror_Concavity.md) |
-| **Vol 06** | `CLK-2021`–`2424` | Euler's Number e & Padé/Cayley Rational Clocks | Matches $e^x$, tangent $y = 1+x$, and curvature $1$ via Padé/Cayley circles | [`Vol_06_Euler_e_Pade_Cayley_Clocks.md`](../appendix_4444/Vol_06_Euler_e_Pade_Cayley_Clocks.md) |
+| **Vol 04** | `CLK-1213`–`1616` | Saturation Ceiling & Kinetics Clocks (A = 2..7, K < 0) | Rising Michaelis–Menten saturation ceilings ($A = 2..7, K \lt 0$) | [`Vol_04_Saturation_Ceiling_Kinetics.md`](../appendix_4444/Vol_04_Saturation_Ceiling_Kinetics.md) |
+| **Vol 05** | `CLK-1617`–`2020` | Positive-Pole Mirror Clocks (z_pole > 0) | Pole on positive axis ($z_p \gt 0$); reversed origin concavity $g''(0)$ | [`Vol_05_Positive_Pole_Mirror_Concavity.md`](../appendix_4444/Vol_05_Positive_Pole_Mirror_Concavity.md) |
+| **Vol 06** | `CLK-2021`–`2424` | Euler's Number e & Padé/Cayley Rational Clocks | Matches $e^x$, tangent $y = 1 + x$, and curvature $1$ via Padé/Cayley circles | [`Vol_06_Euler_e_Pade_Cayley_Clocks.md`](../appendix_4444/Vol_06_Euler_e_Pade_Cayley_Clocks.md) |
 | **Vol 07** | `CLK-2425`–`2828` | Fractional-Pole Non-Monic Clocks (c = 2..6) | Non-monic fractional poles $-d/c$ & fractional asymptotes $a/c$ | [`Vol_07_Fractional_Pole_Non_Monic.md`](../appendix_4444/Vol_07_Fractional_Pole_Non_Monic.md) |
-| **Vol 08** | `CLK-2829`–`3232` | Proper Zero-Asymptote Reciprocal Clocks (A = 0) | Proper fractions ($\deg P < \deg Q$, $A = 0$); constant-area tangent triangles | [`Vol_08_Proper_Zero_Asymptote_Hyperbolas.md`](../appendix_4444/Vol_08_Proper_Zero_Asymptote_Hyperbolas.md) |
-| **Vol 09** | `CLK-3233`–`3636` | Negative-Asymptote Inverted Clocks (A < 0) | Negative asymptotes ($A < 0$); inverted reflections below $x$-axis | [`Vol_09_Negative_Asymptote_Reflections.md`](../appendix_4444/Vol_09_Negative_Asymptote_Reflections.md) |
-| **Vol 10** | `CLK-3637`–`4040` | Metallic-Ratio & Square-Root Fixed-Point Clocks | Cobweb orbits settling into Golden $\varphi$, Silver $1+\sqrt{2}$, and $\sqrt{N}$ | [`Vol_10_Metallic_Ratio_Cobweb_Orbits.md`](../appendix_4444/Vol_10_Metallic_Ratio_Cobweb_Orbits.md) |
+| **Vol 08** | `CLK-2829`–`3232` | Proper Zero-Asymptote Reciprocal Clocks (A = 0) | Proper fractions ($\deg P \lt \deg Q$, $A = 0$); constant-area tangent triangles | [`Vol_08_Proper_Zero_Asymptote_Hyperbolas.md`](../appendix_4444/Vol_08_Proper_Zero_Asymptote_Hyperbolas.md) |
+| **Vol 09** | `CLK-3233`–`3636` | Negative-Asymptote Inverted Clocks (A < 0) | Negative asymptotes ($A \lt 0$); inverted reflections below $x$-axis | [`Vol_09_Negative_Asymptote_Reflections.md`](../appendix_4444/Vol_09_Negative_Asymptote_Reflections.md) |
+| **Vol 10** | `CLK-3637`–`4040` | Metallic-Ratio & Square-Root Fixed-Point Clocks | Cobweb orbits settling into Golden $\varphi$, Silver $1 + \sqrt{2}$, and $\sqrt{N}$ | [`Vol_10_Metallic_Ratio_Cobweb_Orbits.md`](../appendix_4444/Vol_10_Metallic_Ratio_Cobweb_Orbits.md) |
 | **Vol 11** | `CLK-4041`–`4444` | Exact Period-2 Involutions & Fractal Threshold Clocks | Exact Period-2 mirrors ($g(g(z)) = z$) on the threshold of degree-2 fractals | [`Vol_11_Period2_Involutions_and_Fractals.md`](../appendix_4444/Vol_11_Period2_Involutions_and_Fractals.md) |
 
 ![Figure 2.1: Six-family showcase of calibrated fractional Argand clocks](../figures/fig_08_six_family_argand_clock_gallery.svg)
@@ -52,13 +52,13 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
-| `CLK-0001` | $\frac{x^2 - 9}{x^2 - x - 6}$ | $1 + \frac{1}{x + 2}$ | $(3,\; \frac{6}{5})$ | $-2$ | $y = \frac{3}{2} - \frac{1}{4}x$ | **12:72** | 120 | 0.667 / +0.43 | $\frac{5}{4}$ |
+| `CLK-0001` | $\frac{x^2 - 9}{x^2 - x - 6}$ | $1 + \frac{1}{x + 2}$ | $(3,\; \frac{6}{5})$ | $-2$ | $y = \frac{3}{2} - \frac{1}{4}x$ | **12:72** | 48 | 0.667 / +0.43 | $\frac{5}{4}$ |
 | `CLK-0002` | $\frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ | $1 + \frac{2}{x + 1}$ | $(5,\; \frac{4}{3})$ | $-1$ | $y = 3 - 2x$ | **12:60** | 72 | 0.333 / -0.43 | $2$ |
 | `CLK-0003` | $\frac{x^2 + x - 2}{x^2 - 1}$ | $1 + \frac{1}{x + 1}$ | $(1,\; \frac{3}{2})$ | $-1$ | $y = 2 - x$ | **12:48** | 24 | 0.500 / +0.00 | $\frac{3}{2}$ |
-| `CLK-0135` | $\frac{x^2 + x - 12}{x^2 - x - 6}$ | $1 + \frac{2}{x + 2}$ | $(3,\; \frac{7}{5})$ | $-2$ | $y = 2 - \frac{1}{2}x$ | **12:72** | 120 | 0.500 / +0.00 | $\frac{3}{2}$ |
-| `CLK-0269` | $\frac{x^2 + x - 30}{x^2 - 2x - 15}$ | $1 + \frac{3}{x + 3}$ | $(5,\; \frac{11}{8})$ | $-3$ | $y = 2 - \frac{1}{3}x$ | **12:36** | 144 | 0.500 / +0.00 | $\frac{3}{2}$ |
+| `CLK-0135` | $\frac{x^2 + x - 12}{x^2 - x - 6}$ | $1 + \frac{2}{x + 2}$ | $(3,\; \frac{7}{5})$ | $-2$ | $y = 2 - \frac{1}{2}x$ | **12:72** | 24 | 0.500 / +0.00 | $\frac{3}{2}$ |
+| `CLK-0269` | $\frac{x^2 + x - 30}{x^2 - 2x - 15}$ | $1 + \frac{3}{x + 3}$ | $(5,\; \frac{11}{8})$ | $-3$ | $y = 2 - \frac{1}{3}x$ | **12:36** | 72 | 0.500 / +0.00 | $\frac{3}{2}$ |
 | `CLK-0404` | $\frac{x^2 - 64}{x^2 - 4x - 32}$ | $1 + \frac{4}{x + 4}$ | $(8,\; \frac{4}{3})$ | $-4$ | $y = 2 - \frac{1}{4}x$ | **12:48** | 144 | 0.500 / +0.00 | $\frac{3}{2}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md`](../appendix_4444/Vol_01_Unit_Asymptote_Positive_Residue.md) (`CLK-0001` – `CLK-0404`)
@@ -74,14 +74,14 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-0405` | $\frac{x^2 - x}{x^2 - 1}$ | $1 - \frac{1}{x + 1}$ | $(1,\; \frac{1}{2})$ | $-1$ | $y = 0 + x$ | **12:48** | 24 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-0406` | $\frac{x^2 - 3x}{x^2 - 2x - 3}$ | $1 - \frac{1}{x + 1}$ | $(3,\; \frac{3}{4})$ | $-1$ | $y = 0 + x$ | **12:36** | 48 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-0407` | $\frac{x^2 - 2x}{x^2 - x - 2}$ | $1 - \frac{1}{x + 1}$ | $(2,\; \frac{2}{3})$ | $-1$ | $y = 0 + x$ | **12:24** | 72 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-0539` | $\frac{x^2 - 9}{x^2 + 2x - 15}$ | $1 - \frac{2}{x + 5}$ | $(3,\; \frac{3}{4})$ | $-5$ | $y = \frac{3}{5} + \frac{2}{25}x$ | **12:60** | 120 | 0.667 / +0.43 | $\frac{4}{5}$ |
-| `CLK-0673` | $\frac{x^2 - 25}{x^2 + 2x - 35}$ | $1 - \frac{2}{x + 7}$ | $(5,\; \frac{5}{6})$ | $-7$ | $y = \frac{5}{7} + \frac{2}{49}x$ | **12:84** | 144 | 0.750 / +0.67 | $\frac{6}{7}$ |
-| `CLK-0808` | $\frac{x^2 - 6x - 16}{x^2 - 64}$ | $1 - \frac{6}{x + 8}$ | $(8,\; \frac{5}{8})$ | $-8$ | $y = \frac{1}{4} + \frac{3}{32}x$ | **12:96** | 96 | 0.333 / -0.43 | $\frac{5}{8}$ |
+| `CLK-0673` | $\frac{x^2 - 25}{x^2 + 2x - 35}$ | $1 - \frac{2}{x + 7}$ | $(5,\; \frac{5}{6})$ | $-7$ | $y = \frac{5}{7} + \frac{2}{49}x$ | **12:84** | 84 | 0.750 / +0.67 | $\frac{6}{7}$ |
+| `CLK-0808` | $\frac{x^2 - 6x - 16}{x^2 - 64}$ | $1 - \frac{6}{x + 8}$ | $(8,\; \frac{5}{8})$ | $-8$ | $y = \frac{1}{4} + \frac{3}{32}x$ | **12:96** | 48 | 0.333 / -0.43 | $\frac{5}{8}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_02_Newsvendor_Critical_Fractiles.md`](../appendix_4444/Vol_02_Newsvendor_Critical_Fractiles.md) (`CLK-0405` – `CLK-0808`)
 
@@ -96,14 +96,14 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-0809` | $\frac{2x^2 + x - 3}{x^2 - 1}$ | $2 + \frac{1}{x + 1}$ | $(1,\; \frac{5}{2})$ | $-1$ | $y = 3 - x$ | **12:48** | 24 | 0.500 / +0.00 | $\frac{5}{2}$ |
 | `CLK-0810` | $\frac{2x^2 - x - 6}{x^2 - x - 2}$ | $2 + \frac{1}{x + 1}$ | $(2,\; \frac{7}{3})$ | $-1$ | $y = 3 - x$ | **12:24** | 72 | 0.500 / +0.00 | $\frac{5}{2}$ |
 | `CLK-0811` | $\frac{2x^2 - 3x - 9}{x^2 - 2x - 3}$ | $2 + \frac{1}{x + 1}$ | $(3,\; \frac{9}{4})$ | $-1$ | $y = 3 - x$ | **12:36** | 48 | 0.500 / +0.00 | $\frac{5}{2}$ |
 | `CLK-0943` | $\frac{2x^2 - 2x - 40}{x^2 - 2x - 15}$ | $2 + \frac{2}{x + 3}$ | $(5,\; \frac{9}{4})$ | $-3$ | $y = \frac{8}{3} - \frac{2}{9}x$ | **12:36** | 144 | 0.600 / +0.25 | $\frac{7}{3}$ |
-| `CLK-1077` | $\frac{2x^2 - 5x - 117}{x^2 - 4x - 45}$ | $2 + \frac{3}{x + 5}$ | $(9,\; \frac{31}{14})$ | $-5$ | $y = \frac{13}{5} - \frac{3}{25}x$ | **12:60** | 120 | 0.625 / +0.32 | $\frac{23}{10}$ |
-| `CLK-1212` | $\frac{2x^2 + 11x - 76}{x^2 + 3x - 28}$ | $2 + \frac{5}{x + 7}$ | $(4,\; \frac{27}{11})$ | $-7$ | $y = \frac{19}{7} - \frac{5}{49}x$ | **12:84** | 96 | 0.583 / +0.21 | $\frac{33}{14}$ |
+| `CLK-1077` | $\frac{2x^2 - 5x - 117}{x^2 - 4x - 45}$ | $2 + \frac{3}{x + 5}$ | $(9,\; \frac{31}{14})$ | $-5$ | $y = \frac{13}{5} - \frac{3}{25}x$ | **12:60** | 60 | 0.625 / +0.32 | $\frac{23}{10}$ |
+| `CLK-1212` | $\frac{2x^2 + 11x - 76}{x^2 + 3x - 28}$ | $2 + \frac{5}{x + 7}$ | $(4,\; \frac{27}{11})$ | $-7$ | $y = \frac{19}{7} - \frac{5}{49}x$ | **12:84** | 84 | 0.583 / +0.21 | $\frac{33}{14}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_03_Multi_Asymptote_Positive_Floor.md`](../appendix_4444/Vol_03_Multi_Asymptote_Positive_Floor.md) (`CLK-0809` – `CLK-1212`)
 
@@ -118,14 +118,14 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-1213` | $\frac{2x^2 - x - 1}{x^2 - 1}$ | $2 - \frac{1}{x + 1}$ | $(1,\; \frac{3}{2})$ | $-1$ | $y = 1 + x$ | **12:48** | 24 | 0.500 / +0.00 | $\frac{3}{2}$ |
 | `CLK-1214` | $\frac{2x^2 - 3x - 2}{x^2 - x - 2}$ | $2 - \frac{1}{x + 1}$ | $(2,\; \frac{5}{3})$ | $-1$ | $y = 1 + x$ | **12:24** | 72 | 0.500 / +0.00 | $\frac{3}{2}$ |
 | `CLK-1215` | $\frac{2x^2 - 5x - 3}{x^2 - 2x - 3}$ | $2 - \frac{1}{x + 1}$ | $(3,\; \frac{7}{4})$ | $-1$ | $y = 1 + x$ | **12:36** | 48 | 0.500 / +0.00 | $\frac{3}{2}$ |
 | `CLK-1347` | $\frac{2x^2 - 6x - 20}{x^2 - 2x - 15}$ | $2 - \frac{2}{x + 3}$ | $(5,\; \frac{7}{4})$ | $-3$ | $y = \frac{4}{3} + \frac{2}{9}x$ | **12:36** | 144 | 0.600 / +0.25 | $\frac{5}{3}$ |
-| `CLK-1481` | $\frac{2x^2 - 11x - 63}{x^2 - 4x - 45}$ | $2 - \frac{3}{x + 5}$ | $(9,\; \frac{25}{14})$ | $-5$ | $y = \frac{7}{5} + \frac{3}{25}x$ | **12:60** | 120 | 0.625 / +0.32 | $\frac{17}{10}$ |
-| `CLK-1616` | $\frac{2x^2 + x - 36}{x^2 + 3x - 28}$ | $2 - \frac{5}{x + 7}$ | $(4,\; \frac{17}{11})$ | $-7$ | $y = \frac{9}{7} + \frac{5}{49}x$ | **12:84** | 96 | 0.583 / +0.21 | $\frac{23}{14}$ |
+| `CLK-1481` | $\frac{2x^2 - 11x - 63}{x^2 - 4x - 45}$ | $2 - \frac{3}{x + 5}$ | $(9,\; \frac{25}{14})$ | $-5$ | $y = \frac{7}{5} + \frac{3}{25}x$ | **12:60** | 60 | 0.625 / +0.32 | $\frac{17}{10}$ |
+| `CLK-1616` | $\frac{2x^2 + x - 36}{x^2 + 3x - 28}$ | $2 - \frac{5}{x + 7}$ | $(4,\; \frac{17}{11})$ | $-7$ | $y = \frac{9}{7} + \frac{5}{49}x$ | **12:84** | 84 | 0.583 / +0.21 | $\frac{23}{14}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_04_Saturation_Ceiling_Kinetics.md`](../appendix_4444/Vol_04_Saturation_Ceiling_Kinetics.md) (`CLK-1213` – `CLK-1616`)
 
@@ -140,13 +140,13 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-1617` | $\frac{x^2 + x}{x^2 - 1}$ | $1 + \frac{1}{x - 1}$ | $(-1,\; \frac{1}{2})$ | $1$ | $y = 0 - x$ | **12:48** | 24 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-1618` | $\frac{x^2 + 2x}{x^2 + x - 2}$ | $1 + \frac{1}{x - 1}$ | $(-2,\; \frac{2}{3})$ | $1$ | $y = 0 - x$ | **12:24** | 72 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-1619` | $\frac{x^2 + 3x}{x^2 + 2x - 3}$ | $1 + \frac{1}{x - 1}$ | $(-3,\; \frac{3}{4})$ | $1$ | $y = 0 - x$ | **12:36** | 48 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-1751` | $\frac{x^2 - 7x + 12}{x^2 - 6x + 8}$ | $1 - \frac{1}{x - 2}$ | $(4,\; \frac{1}{2})$ | $2$ | $y = \frac{3}{2} + \frac{1}{4}x$ | **12:96** | 48 | 0.667 / +0.43 | $\frac{5}{4}$ |
-| `CLK-1885` | $\frac{x^2 - 1}{x^2 - 3x - 4}$ | $1 + \frac{3}{x - 4}$ | $(-1,\; \frac{2}{5})$ | $4$ | $y = \frac{1}{4} - \frac{3}{16}x$ | **12:48** | 120 | 0.571 / +0.18 | $\frac{5}{8}$ |
+| `CLK-1885` | $\frac{x^2 - 1}{x^2 - 3x - 4}$ | $1 + \frac{3}{x - 4}$ | $(-1,\; \frac{2}{5})$ | $4$ | $y = \frac{1}{4} - \frac{3}{16}x$ | **12:48** | 48 | 0.571 / +0.18 | $\frac{5}{8}$ |
 | `CLK-2020` | $\frac{x^2 - 11x + 18}{x^2 - 7x + 10}$ | $1 - \frac{4}{x - 5}$ | $(2,\; \frac{7}{3})$ | $5$ | $y = \frac{9}{5} + \frac{4}{25}x$ | **12:120** | 144 | 0.556 / +0.14 | $\frac{7}{5}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_05_Positive_Pole_Mirror_Concavity.md`](../appendix_4444/Vol_05_Positive_Pole_Mirror_Concavity.md) (`CLK-1617` – `CLK-2020`)
@@ -162,12 +162,12 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-2021` | $\frac{-x^2 - x + 2}{x^2 - 3x + 2}$ | $-1 - \frac{4}{x - 2}$ | $(1,\; 3)$ | $2$ | $y = 1 + x$ | **12:24** | 48 | 0.333 / -0.43 | $0$ |
 | `CLK-2022` | $\frac{-x^2 + x + 2}{x^2 - 3x + 2}$ | $-1 - \frac{2}{x - 1}$ | $(2,\; -3)$ | $1$ | $y = 1 + 2x$ | **12:24** | 48 | 0.333 / -0.43 | $0$ |
 | `CLK-2023` | $\frac{-x^2 - 3x + 4}{x^2 - 5x + 4}$ | $-1 - \frac{8}{x - 4}$ | $(1,\; \frac{5}{3})$ | $4$ | $y = 1 + \frac{1}{2}x$ | **12:48** | 72 | 0.333 / -0.43 | $0$ |
-| `CLK-2155` | $\frac{-5x^2 + x + 42}{5x^2 - 29x + 42}$ | $-1 - \frac{28}{5(x - \frac{14}{5})}$ | $(3,\; -29)$ | $\frac{14}{5}$ | $y = 1 + \frac{5}{7}x$ | **12:48** | 48 | 0.333 / -0.43 | $0$ |
+| `CLK-2155` | $\frac{-5x^2 + x + 42}{5x^2 - 29x + 42}$ | $-1 - \frac{28}{5x - 14}$ | $(3,\; -29)$ | $\frac{14}{5}$ | $y = 1 + \frac{5}{7}x$ | **12:48** | 48 | 0.333 / -0.43 | $0$ |
 | `CLK-2289` | $\frac{-3x^2 - 6x - 3}{x^2 - 1}$ | $-3 - \frac{6}{x - 1}$ | $(-1,\; 0)$ | $1$ | $y = 3 + 6x$ | **12:48** | 48 | 0.143 / -1.07 | $0$ |
 | `CLK-2424` | $\frac{-x^2 - 3x + 18}{x^2 - 5x + 6}$ | $-1 - \frac{8}{x - 2}$ | $(3,\; -9)$ | $2$ | $y = 3 + 2x$ | **12:72** | 48 | 0.200 / -0.84 | $1$ |
 
@@ -178,20 +178,20 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 ## 2.8 Class 07 — Fractional-Pole Non-Monic Clocks (c = 2..6)
 
 > **Teaching Commentary — Fractional Poles & Why Clock Tick Counts Jump to 72, 96, or 144:**  
-> In Class 07, the leading denominator coefficient $c \in \{2, 3, 4, 5, 6\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\text{pole}} = -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}, \dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\operatorname{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand rim into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks.
+> In Class 07, the leading denominator coefficient $c \in \{2, 3, 4, 5, 6\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\text{pole}} = -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}, \dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand rim into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks.
 
 ![Class 07 — Fractional-Pole Non-Monic Clocks (c = 2..6)](../figures/fig_17_class07_fractional_pole_high_ticks.svg)
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
-| `CLK-2425` | $\frac{x^2 - 1}{2x^2 - x - 1}$ | $\frac{1}{2} + \frac{1}{4(x + \frac{1}{2})}$ | $(1,\; \frac{2}{3})$ | $-\frac{1}{2}$ | $y = 1 - x$ | **12:48** | 72 | 0.667 / +0.43 | $\frac{3}{4}$ |
-| `CLK-2426` | $\frac{x^2 - x - 2}{2x^2 - 3x - 2}$ | $\frac{1}{2} + \frac{1}{4(x + \frac{1}{2})}$ | $(2,\; \frac{3}{5})$ | $-\frac{1}{2}$ | $y = 1 - x$ | **12:24** | 120 | 0.667 / +0.43 | $\frac{3}{4}$ |
-| `CLK-2427` | $\frac{x^2 - 2x - 3}{2x^2 - 5x - 3}$ | $\frac{1}{2} + \frac{1}{4(x + \frac{1}{2})}$ | $(3,\; \frac{4}{7})$ | $-\frac{1}{2}$ | $y = 1 - x$ | **12:36** | 96 | 0.667 / +0.43 | $\frac{3}{4}$ |
-| `CLK-2559` | $\frac{3x^2 - x - 24}{2x^2 - 5x - 3}$ | $\frac{3}{2} + \frac{13}{4(x + \frac{1}{2})}$ | $(3,\; \frac{17}{7})$ | $-\frac{1}{2}$ | $y = 8 - 13x$ | **12:36** | 96 | 0.133 / -1.11 | $\frac{19}{4}$ |
-| `CLK-2693` | $\frac{6x^2 + 20x + 16}{2x^2 + 5x + 2}$ | $3 + \frac{5}{2(x + \frac{1}{2})}$ | $(-2,\; \frac{4}{3})$ | $-\frac{1}{2}$ | $y = 8 - 10x$ | **12:24** | 72 | 0.167 / -0.97 | $\frac{11}{2}$ |
-| `CLK-2828` | $\frac{3x^2 + 2x - 16}{2x^2 - x - 6}$ | $\frac{3}{2} + \frac{7}{4(x + \frac{3}{2})}$ | $(2,\; 2)$ | $-\frac{3}{2}$ | $y = \frac{8}{3} - \frac{7}{9}x$ | **12:72** | 72 | 0.462 / -0.10 | $\frac{25}{12}$ |
+| `CLK-2425` | $\frac{x^2 - 1}{2x^2 - x - 1}$ | $\frac{1}{2} + \frac{1}{2(2x + 1)}$ | $(1,\; \frac{2}{3})$ | $-\frac{1}{2}$ | $y = 1 - x$ | **12:48** | 72 | 0.667 / +0.43 | $\frac{3}{4}$ |
+| `CLK-2426` | $\frac{x^2 - x - 2}{2x^2 - 3x - 2}$ | $\frac{1}{2} + \frac{1}{2(2x + 1)}$ | $(2,\; \frac{3}{5})$ | $-\frac{1}{2}$ | $y = 1 - x$ | **12:24** | 24 | 0.667 / +0.43 | $\frac{3}{4}$ |
+| `CLK-2427` | $\frac{x^2 - 2x - 3}{2x^2 - 5x - 3}$ | $\frac{1}{2} + \frac{1}{2(2x + 1)}$ | $(3,\; \frac{4}{7})$ | $-\frac{1}{2}$ | $y = 1 - x$ | **12:36** | 24 | 0.667 / +0.43 | $\frac{3}{4}$ |
+| `CLK-2559` | $\frac{3x^2 - x - 24}{2x^2 - 5x - 3}$ | $\frac{3}{2} + \frac{13}{2(2x + 1)}$ | $(3,\; \frac{17}{7})$ | $-\frac{1}{2}$ | $y = 8 - 13x$ | **12:36** | 24 | 0.133 / -1.11 | $\frac{19}{4}$ |
+| `CLK-2693` | $\frac{6x^2 + 20x + 16}{2x^2 + 5x + 2}$ | $3 + \frac{5}{2x + 1}$ | $(-2,\; \frac{4}{3})$ | $-\frac{1}{2}$ | $y = 8 - 10x$ | **12:24** | 72 | 0.167 / -0.97 | $\frac{11}{2}$ |
+| `CLK-2828` | $\frac{3x^2 + 2x - 16}{2x^2 - x - 6}$ | $\frac{3}{2} + \frac{7}{2(2x + 3)}$ | $(2,\; 2)$ | $-\frac{3}{2}$ | $y = \frac{8}{3} - \frac{7}{9}x$ | **12:72** | 72 | 0.462 / -0.10 | $\frac{25}{12}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_07_Fractional_Pole_Non_Monic.md`](../appendix_4444/Vol_07_Fractional_Pole_Non_Monic.md) (`CLK-2425` – `CLK-2828`)
 
@@ -206,14 +206,14 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-2829` | $\frac{x - 1}{x^2 - 1}$ | $\frac{1}{x + 1}$ | $(1,\; \frac{1}{2})$ | $-1$ | $y = 1 - x$ | **12:48** | 24 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-2830` | $\frac{x - 2}{x^2 - x - 2}$ | $\frac{1}{x + 1}$ | $(2,\; \frac{1}{3})$ | $-1$ | $y = 1 - x$ | **12:24** | 72 | 0.500 / +0.00 | $\frac{1}{2}$ |
 | `CLK-2831` | $\frac{x - 3}{x^2 - 2x - 3}$ | $\frac{1}{x + 1}$ | $(3,\; \frac{1}{4})$ | $-1$ | $y = 1 - x$ | **12:36** | 48 | 0.500 / +0.00 | $\frac{1}{2}$ |
-| `CLK-2963` | $\frac{x - 1}{3x^2 - 2x - 1}$ | $\frac{1}{3(x + \frac{1}{3})}$ | $(1,\; \frac{1}{4})$ | $-\frac{1}{3}$ | $y = 1 - 3x$ | **12:48** | 48 | 0.500 / +0.00 | $\frac{1}{2}$ |
-| `CLK-3097` | $\frac{x - 3}{4x^2 - 15x + 9}$ | $\frac{1}{4(x - \frac{3}{4})}$ | $(3,\; \frac{1}{9})$ | $\frac{3}{4}$ | $y = -\frac{1}{3} - \frac{4}{9}x$ | **12:108** | 108 | 0.750 / +0.67 | $-\frac{1}{6}$ |
-| `CLK-3232` | $\frac{x - 4}{6x^2 - 26x + 8}$ | $\frac{1}{6(x - \frac{1}{3})}$ | $(4,\; \frac{1}{22})$ | $\frac{1}{3}$ | $y = -\frac{1}{2} - \frac{3}{2}x$ | **12:96** | 96 | 0.667 / +0.43 | $-\frac{1}{4}$ |
+| `CLK-2963` | $\frac{x - 1}{3x^2 - 2x - 1}$ | $\frac{1}{3x + 1}$ | $(1,\; \frac{1}{4})$ | $-\frac{1}{3}$ | $y = 1 - 3x$ | **12:48** | 48 | 0.500 / +0.00 | $\frac{1}{2}$ |
+| `CLK-3097` | $\frac{x - 3}{4x^2 - 15x + 9}$ | $\frac{1}{4x - 3}$ | $(3,\; \frac{1}{9})$ | $\frac{3}{4}$ | $y = -\frac{1}{3} - \frac{4}{9}x$ | **12:108** | 72 | 0.750 / +0.67 | $-\frac{1}{6}$ |
+| `CLK-3232` | $\frac{x - 4}{6x^2 - 26x + 8}$ | $\frac{1}{6x - 2}$ | $(4,\; \frac{1}{22})$ | $\frac{1}{3}$ | $y = -\frac{1}{2} - \frac{3}{2}x$ | **12:96** | 24 | 0.667 / +0.43 | $-\frac{1}{4}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_08_Proper_Zero_Asymptote_Hyperbolas.md`](../appendix_4444/Vol_08_Proper_Zero_Asymptote_Hyperbolas.md) (`CLK-2829` – `CLK-3232`)
 
@@ -228,14 +228,14 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-3233` | $\frac{-x^2 - 4x + 5}{x^2 - 1}$ | $-1 - \frac{4}{x + 1}$ | $(1,\; -3)$ | $-1$ | $y = -5 + 4x$ | **12:48** | 48 | 0.200 / -0.84 | $-3$ |
 | `CLK-3234` | $\frac{-x^2 - 3x + 10}{x^2 - x - 2}$ | $-1 - \frac{4}{x + 1}$ | $(2,\; -\frac{7}{3})$ | $-1$ | $y = -5 + 4x$ | **12:24** | 72 | 0.200 / -0.84 | $-3$ |
 | `CLK-3235` | $\frac{-x^2 - 2x + 15}{x^2 - 2x - 3}$ | $-1 - \frac{4}{x + 1}$ | $(3,\; -2)$ | $-1$ | $y = -5 + 4x$ | **12:36** | 48 | 0.200 / -0.84 | $-3$ |
 | `CLK-3367` | $\frac{-x^2 + 8x - 15}{x^2 - 9}$ | $-1 + \frac{8}{x + 3}$ | $(3,\; \frac{1}{3})$ | $-3$ | $y = \frac{5}{3} - \frac{8}{9}x$ | **12:108** | 72 | 0.273 / -0.60 | $\frac{1}{3}$ |
-| `CLK-3501` | $\frac{-x^2 - 4x - 3}{x^2 + 7x + 6}$ | $-1 + \frac{3}{x + 6}$ | $(-1,\; -\frac{2}{5})$ | $-6$ | $y = -\frac{1}{2} - \frac{1}{12}x$ | **12:72** | 120 | 0.667 / +0.43 | $-\frac{3}{4}$ |
-| `CLK-3636` | $\frac{-x^2 + 3x - 2}{2x^2 - 3x - 2}$ | $-\frac{1}{2} + \frac{3}{4(x + \frac{1}{2})}$ | $(2,\; -\frac{1}{5})$ | $-\frac{1}{2}$ | $y = 1 - 3x$ | **12:24** | 120 | 0.400 / -0.25 | $\frac{1}{4}$ |
+| `CLK-3501` | $\frac{-x^2 - 4x - 3}{x^2 + 7x + 6}$ | $-1 + \frac{3}{x + 6}$ | $(-1,\; -\frac{2}{5})$ | $-6$ | $y = -\frac{1}{2} - \frac{1}{12}x$ | **12:72** | 24 | 0.667 / +0.43 | $-\frac{3}{4}$ |
+| `CLK-3636` | $\frac{-x^2 + 3x - 2}{2x^2 - 3x - 2}$ | $-\frac{1}{2} + \frac{3}{2(2x + 1)}$ | $(2,\; -\frac{1}{5})$ | $-\frac{1}{2}$ | $y = 1 - 3x$ | **12:24** | 24 | 0.400 / -0.25 | $\frac{1}{4}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_09_Negative_Asymptote_Reflections.md`](../appendix_4444/Vol_09_Negative_Asymptote_Reflections.md) (`CLK-3233` – `CLK-3636`)
 
@@ -244,19 +244,19 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 ## 2.11 Class 10 — Metallic-Ratio & Square-Root Fixed-Point Clocks
 
 > **Teaching Commentary — Cobweb Diagrams, Contraction $\lvert g'(z_+) \rvert \lt 1$, and the Golden Ratio $\varphi$:**  
-> Look closely at the crimson staircase bouncing between the curve $y = g(x)$ and the diagonal mirror $y = x$ in Figure 2.13 (`CLK-3637`, $g(x) = \frac{2x + 1}{x + 1}$). Every vertical step evaluates $g(z_n)$ and every horizontal bounce feeds that output right back in as $z_{n+1}$. Because the slope at the Golden Ratio fixed point $\varphi = \frac{1 + \sqrt{5}}{2} \approx 1.61803$ satisfies $\lvert g'(\varphi) \rvert = \frac{1}{(1 + \varphi)^2} \approx 0.1459 \lt 1$, the cobweb spirals inward nearly $7\times$ tighter on every single bounce, generating ratios of consecutive Fibonacci numbers ($rac{1}{1}, rac{3}{2}, rac{8}{5}, rac{21}{13}, dots$).
+> Look closely at the crimson staircase bouncing between the curve $y = g(x)$ and the diagonal mirror $y = x$ in Figure 2.13 (`CLK-3637`, $g(x) = \frac{2x + 1}{x + 1}$). Every vertical step evaluates $g(z_n)$ and every horizontal bounce feeds that output right back in as $z_{n+1}$. Because the slope at the Golden Ratio fixed point $\varphi = \frac{1 + \sqrt{5}}{2} \approx 1.61803$ satisfies $\lvert g'(\varphi) \rvert = \frac{1}{(1 + \varphi)^2} \approx 0.1459 \lt 1$, the cobweb spirals inward nearly $7\times$ tighter on every single bounce, generating ratios of consecutive Fibonacci numbers ($\frac{1}{1}, \frac{3}{2}, \frac{8}{5}, \frac{21}{13}, \dots$).
 
 ![Class 10 — Metallic-Ratio & Square-Root Fixed-Point Clocks](../figures/fig_20_class10_metallic_ratio_cobweb_orbits.svg)
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
 | `CLK-3637` | $\frac{3x^2 - 5x - 2}{x^2 - x - 2}$ | $3 - \frac{2}{x + 1}$ | $(2,\; \frac{7}{3})$ | $-1$ | $y = 1 + 2x$ | **12:24** | 72 | 0.333 / -0.43 | $2$ |
 | `CLK-3638` | $\frac{4x^2 - 7x - 2}{x^2 - x - 2}$ | $4 - \frac{3}{x + 1}$ | $(2,\; 3)$ | $-1$ | $y = 1 + 3x$ | **12:24** | 48 | 0.250 / -0.67 | $\frac{5}{2}$ |
 | `CLK-3639` | $\frac{x^2 + 4x + 4}{x^2 + 3x + 2}$ | $1 + \frac{1}{x + 1}$ | $(-2,\; 0)$ | $-1$ | $y = 2 - x$ | **12:24** | 48 | 0.500 / +0.00 | $\frac{3}{2}$ |
-| `CLK-3771` | $\frac{x^2 + 4x + 3}{3x^2 + 4x + 1}$ | $\frac{1}{3} + \frac{8}{9(x + \frac{1}{3})}$ | $(-1,\; -1)$ | $-\frac{1}{3}$ | $y = 3 - 8x$ | **12:48** | 72 | 0.273 / -0.60 | $\frac{5}{3}$ |
-| `CLK-3905` | $\frac{2x^2 - 5x - 25}{2x^2 - 8x - 10}$ | $1 + \frac{3}{2(x + 1)}$ | $(5,\; \frac{5}{4})$ | $-1$ | $y = \frac{5}{2} - \frac{3}{2}x$ | **12:120** | 48 | 0.400 / -0.25 | $\frac{7}{4}$ |
+| `CLK-3771` | $\frac{x^2 + 4x + 3}{3x^2 + 4x + 1}$ | $\frac{1}{3} + \frac{8}{3(3x + 1)}$ | $(-1,\; -1)$ | $-\frac{1}{3}$ | $y = 3 - 8x$ | **12:48** | 72 | 0.273 / -0.60 | $\frac{5}{3}$ |
+| `CLK-3905` | $\frac{2x^2 - 5x - 25}{2x^2 - 8x - 10}$ | $1 + \frac{3}{2x + 2}$ | $(5,\; \frac{5}{4})$ | $-1$ | $y = \frac{5}{2} - \frac{3}{2}x$ | **12:120** | 48 | 0.400 / -0.25 | $\frac{7}{4}$ |
 | `CLK-4040` | $\frac{3x^2 + 5x + 2}{x^2 + 4x + 3}$ | $3 - \frac{7}{x + 3}$ | $(-1,\; -\frac{1}{2})$ | $-3$ | $y = \frac{2}{3} + \frac{7}{9}x$ | **12:36** | 72 | 0.300 / -0.52 | $\frac{11}{6}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_10_Metallic_Ratio_Cobweb_Orbits.md`](../appendix_4444/Vol_10_Metallic_Ratio_Cobweb_Orbits.md) (`CLK-3637` – `CLK-4040`)
@@ -272,14 +272,14 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 
 **Showcase Sample (6 of 404 Verified Clocks in This Classification):**
 
-| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\operatorname{Re}(w)$ |
+| ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock | Ticks | $F^* \;/\; z^*$ | Line $\mathrm{Re}(w)$ |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
-| `CLK-4041` | $\frac{x^2 + 2x + 1}{2x^2 + x - 1}$ | $\frac{1}{2} + \frac{3}{4(x - \frac{1}{2})}$ | $(-1,\; 0)$ | $\frac{1}{2}$ | $y = -1 - 3x$ | **12:48** | 24 | 0.400 / -0.25 | $-\frac{1}{4}$ |
-| `CLK-4042` | $\frac{x^2 + 3x + 2}{2x^2 + 3x - 2}$ | $\frac{1}{2} + \frac{3}{4(x - \frac{1}{2})}$ | $(-2,\; \frac{1}{5})$ | $\frac{1}{2}$ | $y = -1 - 3x$ | **12:24** | 120 | 0.400 / -0.25 | $-\frac{1}{4}$ |
-| `CLK-4043` | $\frac{x^2 + 4x + 3}{2x^2 + 5x - 3}$ | $\frac{1}{2} + \frac{3}{4(x - \frac{1}{2})}$ | $(-3,\; \frac{2}{7})$ | $\frac{1}{2}$ | $y = -1 - 3x$ | **12:36** | 96 | 0.400 / -0.25 | $-\frac{1}{4}$ |
-| `CLK-4175` | $\frac{x^2 + x - 6}{5x^2 - 11x + 2}$ | $\frac{1}{5} + \frac{16}{25(x - \frac{1}{5})}$ | $(2,\; \frac{5}{9})$ | $\frac{1}{5}$ | $y = -3 - 16x$ | **12:24** | 144 | 0.238 / -0.71 | $-\frac{7}{5}$ |
-| `CLK-4309` | $\frac{x^2 - x - 30}{6x^2 - 37x + 6}$ | $\frac{1}{6} + \frac{31}{36(x - \frac{1}{6})}$ | $(6,\; \frac{11}{35})$ | $\frac{1}{6}$ | $y = -5 - 31x$ | **12:72** | 144 | 0.162 / -0.99 | $-\frac{29}{12}$ |
-| `CLK-4444` | $\frac{x^2 + 12x + 32}{2x^2 + 7x - 4}$ | $\frac{1}{2} + \frac{17}{4(x - \frac{1}{2})}$ | $(-4,\; -\frac{4}{9})$ | $\frac{1}{2}$ | $y = -8 - 17x$ | **12:48** | 144 | 0.105 / -1.25 | $-\frac{15}{4}$ |
+| `CLK-4041` | $\frac{x^2 + 2x + 1}{2x^2 + x - 1}$ | $\frac{1}{2} + \frac{3}{2(2x - 1)}$ | $(-1,\; 0)$ | $\frac{1}{2}$ | $y = -1 - 3x$ | **12:48** | 24 | 0.400 / -0.25 | $-\frac{1}{4}$ |
+| `CLK-4042` | $\frac{x^2 + 3x + 2}{2x^2 + 3x - 2}$ | $\frac{1}{2} + \frac{3}{2(2x - 1)}$ | $(-2,\; \frac{1}{5})$ | $\frac{1}{2}$ | $y = -1 - 3x$ | **12:24** | 24 | 0.400 / -0.25 | $-\frac{1}{4}$ |
+| `CLK-4043` | $\frac{x^2 + 4x + 3}{2x^2 + 5x - 3}$ | $\frac{1}{2} + \frac{3}{2(2x - 1)}$ | $(-3,\; \frac{2}{7})$ | $\frac{1}{2}$ | $y = -1 - 3x$ | **12:36** | 24 | 0.400 / -0.25 | $-\frac{1}{4}$ |
+| `CLK-4175` | $\frac{x^2 + x - 6}{5x^2 - 11x + 2}$ | $\frac{1}{5} + \frac{16}{5(5x - 1)}$ | $(2,\; \frac{5}{9})$ | $\frac{1}{5}$ | $y = -3 - 16x$ | **12:24** | 60 | 0.238 / -0.71 | $-\frac{7}{5}$ |
+| `CLK-4309` | $\frac{x^2 - x - 30}{6x^2 - 37x + 6}$ | $\frac{1}{6} + \frac{31}{6(6x - 1)}$ | $(6,\; \frac{11}{35})$ | $\frac{1}{6}$ | $y = -5 - 31x$ | **12:72** | 72 | 0.162 / -0.99 | $-\frac{29}{12}$ |
+| `CLK-4444` | $\frac{x^2 + 12x + 32}{2x^2 + 7x - 4}$ | $\frac{1}{2} + \frac{17}{2(2x - 1)}$ | $(-4,\; -\frac{4}{9})$ | $\frac{1}{2}$ | $y = -8 - 17x$ | **12:48** | 24 | 0.105 / -1.25 | $-\frac{15}{4}$ |
 
 **Open All 404 Verified Clocks in This Classification:** [`appendix_4444/Vol_11_Period2_Involutions_and_Fractals.md`](../appendix_4444/Vol_11_Period2_Involutions_and_Fractals.md) (`CLK-4041` – `CLK-4444`)
 

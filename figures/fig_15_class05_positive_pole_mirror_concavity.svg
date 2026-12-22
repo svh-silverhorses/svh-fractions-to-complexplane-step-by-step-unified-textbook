@@ -73,7 +73,7 @@
 
   <rect x="734" y="210" width="186" height="82" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
   <text x="746" y="229" font-family="Avenir Next, sans-serif" font-size="10.2" font-weight="700" fill="#047857">Argand &amp; Fractile</text>
-  <text x="746" y="246" font-family="SF Mono, monospace" font-size="8.8" fill="#065f46">Spoke: 0/0 (0°)</text>
+  <text x="746" y="246" font-family="SF Mono, monospace" font-size="8.8" fill="#065f46">Spoke: 0 : 0 (0°)</text>
   <text x="746" y="261" font-family="SF Mono, monospace" font-size="8.8" fill="#065f46">F* = 0.500 · z* = +0.00</text>
   <text x="746" y="276" font-family="SF Mono, monospace" font-size="8.8" fill="#065f46">R_iso = 1.00</text>
 

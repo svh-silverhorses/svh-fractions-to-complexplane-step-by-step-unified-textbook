@@ -3,7 +3,7 @@
   <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 2.2 — Paired Cartesian Graphs &amp; Exact Origin Tangent Lines Across All Six Families</text>
   <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Exact hyperbolas, red vertical poles, green horizontal asymptotes, hollow removable holes, and crimson tangent lines T₀(x) at (0, g(0)).</text>
   <rect x="24.00" y="74.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="38.00" y="98.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#0284c7">CLK-001 · 1 + 1/(x + 2)</text>
+<text x="38.00" y="98.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#0284c7">CLK-0001 · 1 + 1/(x + 2)</text>
 <text x="310.00" y="98.00" text-anchor="end" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">12:72</text>
 
 <rect x="60.00" y="118.00" width="250.00" height="144.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
@@ -22,7 +22,7 @@
 <text x="174.00" y="284.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#9f1239">Origin (0, 3/2) · y = 3/2 - 1/4x</text>
 
 <rect x="340.00" y="74.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="354.00" y="98.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#059669">CLK-075 · 1 - 1/(x + 1)</text>
+<text x="354.00" y="98.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#059669">CLK-0405 · 1 - 1/(x + 1)</text>
 <text x="626.00" y="98.00" text-anchor="end" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">12:48</text>
 
 <rect x="376.00" y="118.00" width="250.00" height="144.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
@@ -41,7 +41,7 @@
 <text x="490.00" y="284.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#9f1239">Origin (0, 0) · y = 0 + 1x</text>
 
 <rect x="656.00" y="74.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="670.00" y="98.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#7c3aed">CLK-149 · 2 + 1/(x + 1)</text>
+<text x="670.00" y="98.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#7c3aed">CLK-0809 · 2 + 1/(x + 1)</text>
 <text x="942.00" y="98.00" text-anchor="end" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">12:48</text>
 
 <rect x="692.00" y="118.00" width="250.00" height="144.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
@@ -60,7 +60,7 @@
 <text x="806.00" y="284.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#9f1239">Origin (0, 3) · y = 3 - 1x</text>
 
 <rect x="24.00" y="318.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="38.00" y="342.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#d97706">CLK-223 · 1 + 1/(x - 1)</text>
+<text x="38.00" y="342.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#d97706">CLK-1617 · 1 + 1/(x - 1)</text>
 <text x="310.00" y="342.00" text-anchor="end" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">12:48</text>
 
 <rect x="60.00" y="362.00" width="250.00" height="144.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
@@ -79,7 +79,7 @@
 <text x="174.00" y="528.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#9f1239">Origin (0, 0) · y = 0 - 1x</text>
 
 <rect x="340.00" y="318.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="354.00" y="342.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#0d9488">CLK-297 · 1/2 + 1/4/(x + 1/2)</text>
+<text x="354.00" y="342.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#0d9488">CLK-2425 · 1/2 + 1/[2(2x + 1)]</text>
 <text x="626.00" y="342.00" text-anchor="end" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">12:48</text>
 
 <rect x="376.00" y="362.00" width="250.00" height="144.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
@@ -98,7 +98,7 @@
 <text x="490.00" y="528.50" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.6" font-weight="700" fill="#9f1239">Origin (0, 1) · y = 1 - 1x</text>
 
 <rect x="656.00" y="318.00" width="300" height="228" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="670.00" y="342.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#be123c">CLK-371 · 3 - 2/(x + 1)</text>
+<text x="670.00" y="342.00" font-family="Avenir Next, sans-serif" font-size="10.4" font-weight="700" fill="#be123c">CLK-3637 · 3 - 2/(x + 1)</text>
 <text x="942.00" y="342.00" text-anchor="end" font-family="SF Mono, monospace" font-size="8.8" fill="#475569">12:24</text>
 
 <rect x="692.00" y="362.00" width="250.00" height="144.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>

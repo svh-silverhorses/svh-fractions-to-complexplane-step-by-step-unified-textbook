@@ -352,40 +352,40 @@
   <text x="528" y="96" font-family="Avenir Next, sans-serif" font-size="12.6" font-weight="700" fill="#047857">B. Top 9 Calibrated Outer Tick Counts Across 4,444 Clocks</text>
 
   <text x="588" y="128.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">24 ticks</text>
-<rect x="596" y="115.00" width="44.30" height="18.00" rx="5" fill="#0284c7" fill-opacity="0.86"/>
-<text x="648.30" y="128.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">286 clocks (6.4%)</text>
+<rect x="596" y="115.00" width="91.57" height="18.00" rx="5" fill="#0284c7" fill-opacity="0.86"/>
+<text x="695.57" y="128.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">650 clocks (14.6%)</text>
 
 <text x="588" y="158.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">48 ticks</text>
-<rect x="596" y="145.00" width="86.90" height="18.00" rx="5" fill="#059669" fill-opacity="0.86"/>
-<text x="690.90" y="158.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">561 clocks (12.6%)</text>
+<rect x="596" y="145.00" width="204.00" height="18.00" rx="5" fill="#059669" fill-opacity="0.86"/>
+<text x="808.00" y="158.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">1448 clocks (32.6%)</text>
 
 <text x="588" y="188.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">60 ticks</text>
-<rect x="596" y="175.00" width="28.04" height="18.00" rx="5" fill="#7c3aed" fill-opacity="0.86"/>
-<text x="632.04" y="188.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">181 clocks (4.1%)</text>
+<rect x="596" y="175.00" width="47.48" height="18.00" rx="5" fill="#7c3aed" fill-opacity="0.86"/>
+<text x="651.48" y="188.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">337 clocks (7.6%)</text>
 
 <text x="588" y="218.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">72 ticks</text>
-<rect x="596" y="205.00" width="101.61" height="18.00" rx="5" fill="#0d9488" fill-opacity="0.86"/>
-<text x="705.61" y="218.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">656 clocks (14.8%)</text>
+<rect x="596" y="205.00" width="184.84" height="18.00" rx="5" fill="#0d9488" fill-opacity="0.86"/>
+<text x="788.84" y="218.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">1312 clocks (29.5%)</text>
 
 <text x="588" y="248.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">84 ticks</text>
-<rect x="596" y="235.00" width="11.46" height="18.00" rx="5" fill="#d97706" fill-opacity="0.86"/>
-<text x="615.46" y="248.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">74 clocks (1.7%)</text>
+<rect x="596" y="235.00" width="30.15" height="18.00" rx="5" fill="#d97706" fill-opacity="0.86"/>
+<text x="634.15" y="248.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">214 clocks (4.8%)</text>
 
 <text x="588" y="278.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">96 ticks</text>
-<rect x="596" y="265.00" width="100.53" height="18.00" rx="5" fill="#be123c" fill-opacity="0.86"/>
-<text x="704.53" y="278.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">649 clocks (14.6%)</text>
+<rect x="596" y="265.00" width="14.09" height="18.00" rx="5" fill="#be123c" fill-opacity="0.86"/>
+<text x="618.09" y="278.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">100 clocks (2.3%)</text>
 
 <text x="588" y="308.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">108 ticks</text>
-<rect x="596" y="295.00" width="13.48" height="18.00" rx="5" fill="#2563eb" fill-opacity="0.86"/>
-<text x="617.48" y="308.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">87 clocks (2.0%)</text>
+<rect x="596" y="295.00" width="4.00" height="18.00" rx="5" fill="#2563eb" fill-opacity="0.86"/>
+<text x="608.00" y="308.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">24 clocks (0.5%)</text>
 
 <text x="588" y="338.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">120 ticks</text>
-<rect x="596" y="325.00" width="87.52" height="18.00" rx="5" fill="#0891b2" fill-opacity="0.86"/>
-<text x="691.52" y="338.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">565 clocks (12.7%)</text>
+<rect x="596" y="325.00" width="10.99" height="18.00" rx="5" fill="#0891b2" fill-opacity="0.86"/>
+<text x="614.99" y="338.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">78 clocks (1.8%)</text>
 
 <text x="588" y="368.00" text-anchor="end" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">144 ticks</text>
-<rect x="596" y="355.00" width="204.00" height="18.00" rx="5" fill="#9333ea" fill-opacity="0.86"/>
-<text x="808.00" y="368.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">1317 clocks (29.6%)</text>
+<rect x="596" y="355.00" width="39.17" height="18.00" rx="5" fill="#9333ea" fill-opacity="0.86"/>
+<text x="643.17" y="368.00" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#334155">278 clocks (6.3%)</text>
 
 
   <rect x="528" y="418" width="410" height="56" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
