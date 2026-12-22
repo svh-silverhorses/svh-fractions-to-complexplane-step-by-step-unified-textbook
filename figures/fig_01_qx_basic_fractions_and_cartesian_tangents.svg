@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="Factoring Q(x) = (x^2 - 2x - 15)/(x^2 - 4x - 5) with Euclidean locks and plotting g(x) = 1 + 2/(x + 1) with three exact tangent lines">
+  <rect width="980" height="520" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.1 — Worked Guide: Factoring Q(x) = (x² − 2x − 15)/(x² − 4x − 5) &amp; Multi-Tangent Graph</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Euclidean subtractions lock hole x = 5 and pole x = −1. Right: Reduced g(x) = 1 + 2/(x + 1) with three exact tangent lines T₀, T₁, T₃.</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="24" y="72" width="444" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0369a1">A. Quadratic Factoring &amp; Dual Euclidean GCD Locks</text>
+
+  <rect x="66.00" y="114.00" width="382.00" height="312.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1='102.38' y1='114.00' x2='102.38' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='175.14' y1='114.00' x2='175.14' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='247.90' y1='114.00' x2='247.90' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='320.67' y1='114.00' x2='320.67' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='393.43' y1='114.00' x2='393.43' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+  <line x1='66.00' y1='398.47' x2='448.00' y2='398.47' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='66.00' y1='352.59' x2='448.00' y2='352.59' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='66.00' y1='306.71' x2='448.00' y2='306.71' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='66.00' y1='260.82' x2='448.00' y2='260.82' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='66.00' y1='214.94' x2='448.00' y2='214.94' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='66.00' y1='169.06' x2='448.00' y2='169.06' stroke='#eef2f6' stroke-width='1'/>
+  <line x1="66.00" y1="260.82" x2="448.00" y2="260.82" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="211.52" y1="114.00" x2="211.52" y2="426.00" stroke="#64748b" stroke-width="1.4"/>
+
+  <text x='102.38' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>-3</text>
+      <text x='175.14' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>-1</text>
+      <text x='211.52' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>0</text>
+      <text x='320.67' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>3</text>
+      <text x='393.43' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>5</text>
+  <text x='60.00' y='401.97' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>-15</text>
+      <text x='60.00' y='310.21' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>-5</text>
+      <text x='60.00' y='264.32' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>0</text>
+      <text x='60.00' y='172.56' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>10</text>
+
+  <!-- Curves -->
+  <path d="M 66.00 123.18 L 68.91 128.99 L 71.82 134.69 L 74.73 140.27 L 77.64 145.73 L 80.55 151.07 L 83.46 156.30 L 86.37 161.41 L 89.28 166.40 L 92.19 171.28 L 95.10 176.03 L 98.02 180.67 L 100.93 185.19 L 103.84 189.60 L 106.75 193.89 L 109.66 198.06 L 112.57 202.11 L 115.48 206.04 L 118.39 209.86 L 121.30 213.56 L 124.21 217.14 L 127.12 220.61 L 130.03 223.96 L 132.94 227.19 L 135.85 230.30 L 138.76 233.29 L 141.67 236.17 L 144.58 238.93 L 147.49 241.57 L 150.40 244.10 L 153.31 246.51 L 156.22 248.80 L 159.14 250.97 L 162.05 253.03 L 164.96 254.97 L 167.87 256.79 L 170.78 258.49 L 173.69 260.07 L 176.60 261.54 L 179.51 262.89 L 182.42 264.13 L 185.33 265.24 L 188.24 266.24 L 191.15 267.12 L 194.06 267.89 L 196.97 268.53 L 199.88 269.06 L 202.79 269.47 L 205.70 269.77 L 208.61 269.94 L 211.52 270.00 L 214.43 269.94 L 217.34 269.77 L 220.26 269.47 L 223.17 269.06 L 226.08 268.53 L 228.99 267.89 L 231.90 267.12 L 234.81 266.24 L 237.72 265.24 L 240.63 264.13 L 243.54 262.89 L 246.45 261.54 L 249.36 260.07 L 252.27 258.49 L 255.18 256.79 L 258.09 254.97 L 261.00 253.03 L 263.91 250.97 L 266.82 248.80 L 269.73 246.51 L 272.64 244.10 L 275.55 241.57 L 278.46 238.93 L 281.38 236.17 L 284.29 233.29 L 287.20 230.30 L 290.11 227.19 L 293.02 223.96 L 295.93 220.61 L 298.84 217.14 L 301.75 213.56 L 304.66 209.86 L 307.57 206.04 L 310.48 202.11 L 313.39 198.06 L 316.30 193.89 L 319.21 189.60 L 322.12 185.19 L 325.03 180.67 L 327.94 176.03 L 330.85 171.28 L 333.76 166.40 L 336.67 161.41 L 339.58 156.30 L 342.50 151.07 L 345.41 145.73 L 348.32 140.27 L 351.23 134.69 L 354.14 128.99 L 357.05 123.18 L 359.96 117.24" fill="none" stroke="#8b5cf6" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <path d="M 73.28 196.22 L 76.19 203.21 L 79.10 210.08 L 82.01 216.84 L 84.92 223.47 L 87.83 229.99 L 90.74 236.39 L 93.65 242.68 L 96.56 248.84 L 99.47 254.89 L 102.38 260.82 L 105.29 266.64 L 108.20 272.33 L 111.11 277.91 L 114.02 283.38 L 116.93 288.72 L 119.84 293.95 L 122.75 299.06 L 125.66 304.05 L 128.58 308.92 L 131.49 313.68 L 134.40 318.32 L 137.31 322.84 L 140.22 327.25 L 143.13 331.53 L 146.04 335.70 L 148.95 339.76 L 151.86 343.69 L 154.77 347.51 L 157.68 351.21 L 160.59 354.79 L 163.50 358.26 L 166.41 361.60 L 169.32 364.83 L 172.23 367.95 L 175.14 370.94 L 178.05 373.82 L 180.96 376.58 L 183.87 379.22 L 186.78 381.75 L 189.70 384.16 L 192.61 386.45 L 195.52 388.62 L 198.43 390.67 L 201.34 392.61 L 204.25 394.43 L 207.16 396.14 L 210.07 397.72 L 212.98 399.19 L 215.89 400.54 L 218.80 401.77 L 221.71 402.89 L 224.62 403.89 L 227.53 404.77 L 230.44 405.53 L 233.35 406.18 L 236.26 406.71 L 239.17 407.12 L 242.08 407.41 L 244.99 407.59 L 247.90 407.65 L 250.82 407.59 L 253.73 407.41 L 256.64 407.12 L 259.55 406.71 L 262.46 406.18 L 265.37 405.53 L 268.28 404.77 L 271.19 403.89 L 274.10 402.89 L 277.01 401.77 L 279.92 400.54 L 282.83 399.19 L 285.74 397.72 L 288.65 396.14 L 291.56 394.43 L 294.47 392.61 L 297.38 390.67 L 300.29 388.62 L 303.20 386.45 L 306.11 384.16 L 309.02 381.75 L 311.94 379.22 L 314.85 376.58 L 317.76 373.82 L 320.67 370.94 L 323.58 367.95 L 326.49 364.83 L 329.40 361.60 L 332.31 358.26 L 335.22 354.79 L 338.13 351.21 L 341.04 347.51 L 343.95 343.69 L 346.86 339.76 L 349.77 335.70 L 352.68 331.53 L 355.59 327.25 L 358.50 322.84 L 361.41 318.32 L 364.32 313.68 L 367.23 308.92 L 370.14 304.05 L 373.06 299.06 L 375.97 293.95 L 378.88 288.72 L 381.79 283.38 L 384.70 277.91 L 387.61 272.33 L 390.52 266.64 L 393.43 260.82 L 396.34 254.89 L 399.25 248.84 L 402.16 242.68 L 405.07 236.39 L 407.98 229.99 L 410.89 223.47 L 413.80 216.84 L 416.71 210.08 L 419.62 203.21 L 422.53 196.22 L 425.44 189.11 L 428.35 181.89 L 431.26 174.55 L 434.18 167.09 L 437.09 159.52 L 440.00 151.82" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+  <path d="M 109.66 131.99 L 112.57 138.97 L 115.48 145.85 L 118.39 152.60 L 121.30 159.24 L 124.21 165.76 L 127.12 172.16 L 130.03 178.44 L 132.94 184.61 L 135.85 190.66 L 138.76 196.59 L 141.67 202.40 L 144.58 208.10 L 147.49 213.68 L 150.40 219.14 L 153.31 224.48 L 156.22 229.71 L 159.14 234.82 L 162.05 239.81 L 164.96 244.69 L 167.87 249.44 L 170.78 254.08 L 173.69 258.61 L 176.60 263.01 L 179.51 267.30 L 182.42 271.47 L 185.33 275.52 L 188.24 279.46 L 191.15 283.27 L 194.06 286.97 L 196.97 290.56 L 199.88 294.02 L 202.79 297.37 L 205.70 300.60 L 208.61 303.71 L 211.52 306.71 L 214.43 309.58 L 217.34 312.34 L 220.26 314.99 L 223.17 317.51 L 226.08 319.92 L 228.99 322.21 L 231.90 324.38 L 234.81 326.44 L 237.72 328.38 L 240.63 330.20 L 243.54 331.90 L 246.45 333.49 L 249.36 334.95 L 252.27 336.31 L 255.18 337.54 L 258.09 338.65 L 261.00 339.65 L 263.91 340.53 L 266.82 341.30 L 269.73 341.94 L 272.64 342.47 L 275.55 342.88 L 278.46 343.18 L 281.38 343.35 L 284.29 343.41 L 287.20 343.35 L 290.11 343.18 L 293.02 342.88 L 295.93 342.47 L 298.84 341.94 L 301.75 341.30 L 304.66 340.53 L 307.57 339.65 L 310.48 338.65 L 313.39 337.54 L 316.30 336.31 L 319.21 334.95 L 322.12 333.49 L 325.03 331.90 L 327.94 330.20 L 330.85 328.38 L 333.76 326.44 L 336.67 324.38 L 339.58 322.21 L 342.50 319.92 L 345.41 317.51 L 348.32 314.99 L 351.23 312.34 L 354.14 309.58 L 357.05 306.71 L 359.96 303.71 L 362.87 300.60 L 365.78 297.37 L 368.69 294.02 L 371.60 290.56 L 374.51 286.97 L 377.42 283.27 L 380.33 279.46 L 383.24 275.52 L 386.15 271.47 L 389.06 267.30 L 391.97 263.01 L 394.88 258.61 L 397.79 254.08 L 400.70 249.44 L 403.62 244.69 L 406.53 239.81 L 409.44 234.82 L 412.35 229.71 L 415.26 224.48 L 418.17 219.14 L 421.08 213.68 L 423.99 208.10 L 426.90 202.40 L 429.81 196.59 L 432.72 190.66 L 435.63 184.61 L 438.54 178.44" fill="none" stroke="#059669" stroke-width="2.4"/>
+  <path d="M 66.00 370.94 L 320.67 114.00" fill="none" stroke="#be123c" stroke-width="2.1" stroke-dasharray="6 4"/>
+  <path d="M 66.00 426.00 L 448.00 233.29" fill="none" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5 3"/>
+
+  <!-- Root dots: Zero -3, Pole -1, Hole +5 -->
+  <circle cx="102.38" cy="260.82" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="175.14" cy="260.82" r="6.2" fill="#be123c" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="393.43" cy="260.82" r="6" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+
+  <!-- Clean Left Callouts strictly in whitespace -->
+  <rect x="74" y="120" width="150" height="22" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+  <text x="149" y="135" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#be123c">Pole Lock: 4(x + 1)</text>
+
+  <rect x="292" y="120" width="148" height="22" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="366" y="135" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#b45309">Hole Lock: 2(x − 5)</text>
+
+  <line x1="175.14" y1="267.82" x2="146" y2="338" stroke="#be123c" stroke-width="1.2"/>
+  <rect x="74" y="338" width="128" height="32" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="1.1"/>
+  <text x="138" y="352" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="10" font-weight="700" fill="#be123c">Pole Root x = −1</text>
+  <text x="138" y="365" text-anchor="middle" font-family="SF Mono, monospace" font-size="9" fill="#881337">Den &amp; (x²−1) cross</text>
+
+  <line x1="393.43" y1="253.82" x2="352" y2="212" stroke="#d97706" stroke-width="1.2"/>
+  <rect x="290" y="186" width="134" height="26" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+  <text x="357" y="203" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="10" font-weight="700" fill="#b45309">Canceled Hole x = 5</text>
+
+  <rect x="296" y="388" width="144" height="32" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="368" y="401" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#0369a1">Num: (x−5)(x+3)</text>
+  <text x="368" y="414" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#047857">Den: (x−5)(x+1)</text>
+
+  <!-- Bottom Left Arithmetic-to-Algebra Bridge Bar -->
+  <rect x="40" y="450" width="412" height="36" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="246" y="465" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#0f172a">Basic Fraction: 15/25 = 3/5, 5/3 = 1 + 2/3</text>
+  <text x="246" y="479" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#0369a1">Algebraic Twin: Q(x) → g(x) = (x+3)/(x+1) = 1 + 2/(x+1)</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="492" y="72" width="464" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="510" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Curve g(x) = 1 + 2/(x + 1) &amp; Three Exact Tangent Lines</text>
+
+  <rect x="538.00" y="114.00" width="400.00" height="312.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1='555.70' y1='114.00' x2='555.70' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='626.50' y1='114.00' x2='626.50' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='661.89' y1='114.00' x2='661.89' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='697.29' y1='114.00' x2='697.29' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='732.69' y1='114.00' x2='732.69' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='803.49' y1='114.00' x2='803.49' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='874.28' y1='114.00' x2='874.28' y2='426.00' stroke='#eef2f6' stroke-width='1'/>
+  <line x1='538.00' y1='416.55' x2='938.00' y2='416.55' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='538.00' y1='369.27' x2='938.00' y2='369.27' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='538.00' y1='322.00' x2='938.00' y2='322.00' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='538.00' y1='274.73' x2='938.00' y2='274.73' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='538.00' y1='227.45' x2='938.00' y2='227.45' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='538.00' y1='180.18' x2='938.00' y2='180.18' stroke='#eef2f6' stroke-width='1'/>
+      <line x1='538.00' y1='132.91' x2='938.00' y2='132.91' stroke='#eef2f6' stroke-width='1'/>
+  <line x1="538.00" y1="322.00" x2="938.00" y2="322.00" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="697.29" y1="114.00" x2="697.29" y2="426.00" stroke="#64748b" stroke-width="1.4"/>
+
+  <text x='555.70' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>-4</text>
+      <text x='661.89' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>-1</text>
+      <text x='697.29' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>0</text>
+      <text x='732.69' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>1</text>
+      <text x='803.49' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>3</text>
+      <text x='874.28' y='440.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>5</text>
+  <text x='532.00' y='420.05' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>-2</text>
+      <text x='532.00' y='325.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>0</text>
+      <text x='532.00' y='278.23' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>1</text>
+      <text x='532.00' y='230.95' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>2</text>
+      <text x='532.00' y='183.68' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>3</text>
+      <text x='532.00' y='136.41' text-anchor='end' font-family='SF Mono, monospace' font-size='9.8' fill='#475569'>4</text>
+
+  <!-- Asymptotes and y = x fixed-point diagonal -->
+  <line x1="661.89" y1="114.00" x2="661.89" y2="426.00" stroke="#be123c" stroke-width="1.7" stroke-dasharray="6 4"/>
+  <line x1="538.00" y1="274.73" x2="938.00" y2="274.73" stroke="#059669" stroke-width="1.7" stroke-dasharray="6 4"/>
+  <path d="M 619.42 426.00 L 849.50 118.73" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Hyperbola -->
+  <path d="M 538.00 301.74 L 539.42 302.05 L 540.83 302.37 L 542.25 302.70 L 543.66 303.03 L 545.08 303.38 L 546.50 303.73 L 547.91 304.09 L 549.33 304.46 L 550.74 304.84 L 552.16 305.23 L 553.58 305.62 L 554.99 306.03 L 556.41 306.45 L 557.82 306.89 L 559.24 307.33 L 560.65 307.79 L 562.07 308.25 L 563.49 308.74 L 564.90 309.23 L 566.32 309.74 L 567.73 310.27 L 569.15 310.81 L 570.57 311.37 L 571.98 311.95 L 573.40 312.55 L 574.81 313.16 L 576.23 313.80 L 577.65 314.45 L 579.06 315.13 L 580.48 315.83 L 581.89 316.56 L 583.31 317.32 L 584.73 318.10 L 586.14 318.91 L 587.56 319.75 L 588.97 320.62 L 590.39 321.53 L 591.81 322.48 L 593.22 323.46 L 594.64 324.49 L 596.05 325.56 L 597.47 326.68 L 598.88 327.84 L 600.30 329.06 L 601.72 330.34 L 603.13 331.68 L 604.55 333.09 L 605.96 334.57 L 607.38 336.12 L 608.80 337.76 L 610.21 339.48 L 611.63 341.31 L 613.04 343.24 L 614.46 345.28 L 615.88 347.45 L 617.29 349.76 L 618.71 352.22 L 620.12 354.85 L 621.54 357.66 L 622.96 360.68 L 624.37 363.92 L 625.79 367.42 L 627.20 371.20 L 628.62 375.31 L 630.04 379.78 L 631.45 384.66 L 632.87 390.03 L 634.28 395.94 L 635.70 402.49 L 637.12 409.79 L 638.53 417.98" fill="none" stroke="#0284c7" stroke-width="2.7"/>
+  <path d="M 682.78 114.48 L 684.19 124.66 L 685.61 133.61 L 687.03 141.56 L 688.44 148.67 L 689.86 155.05 L 691.27 160.82 L 692.69 166.05 L 694.11 170.83 L 695.52 175.21 L 696.94 179.23 L 698.35 182.94 L 699.77 186.37 L 701.19 189.55 L 702.60 192.51 L 704.02 195.28 L 705.43 197.86 L 706.85 200.28 L 708.27 202.56 L 709.68 204.69 L 711.10 206.71 L 712.51 208.61 L 713.93 210.41 L 715.35 212.11 L 716.76 213.73 L 718.18 215.26 L 719.59 216.72 L 721.01 218.11 L 722.42 219.44 L 723.84 220.70 L 725.26 221.91 L 726.67 223.06 L 728.09 224.17 L 729.50 225.23 L 730.92 226.24 L 732.34 227.22 L 733.75 228.15 L 735.17 229.05 L 736.58 229.92 L 738.00 230.75 L 739.42 231.56 L 740.83 232.33 L 742.25 233.08 L 743.66 233.80 L 745.08 234.50 L 746.50 235.17 L 747.91 235.82 L 749.33 236.45 L 750.74 237.06 L 752.16 237.65 L 753.58 238.22 L 754.99 238.78 L 756.41 239.32 L 757.82 239.84 L 759.24 240.35 L 760.65 240.84 L 762.07 241.32 L 763.49 241.78 L 764.90 242.24 L 766.32 242.68 L 767.73 243.11 L 769.15 243.52 L 770.57 243.93 L 771.98 244.33 L 773.40 244.71 L 774.81 245.09 L 776.23 245.46 L 777.65 245.81 L 779.06 246.16 L 780.48 246.50 L 781.89 246.84 L 783.31 247.16 L 784.73 247.48 L 786.14 247.79 L 787.56 248.09 L 788.97 248.39 L 790.39 248.68 L 791.81 248.97 L 793.22 249.24 L 794.64 249.52 L 796.05 249.78 L 797.47 250.04 L 798.88 250.30 L 800.30 250.55 L 801.72 250.79 L 803.13 251.03 L 804.55 251.27 L 805.96 251.50 L 807.38 251.72 L 808.80 251.95 L 810.21 252.16 L 811.63 252.38 L 813.04 252.59 L 814.46 252.79 L 815.88 252.99 L 817.29 253.19 L 818.71 253.39 L 820.12 253.58 L 821.54 253.76 L 822.96 253.95 L 824.37 254.13 L 825.79 254.31 L 827.20 254.48 L 828.62 254.65 L 830.04 254.82 L 831.45 254.99 L 832.87 255.15 L 834.28 255.31 L 835.70 255.47 L 837.12 255.63 L 838.53 255.78 L 839.95 255.93 L 841.36 256.08 L 842.78 256.23 L 844.19 256.37 L 845.61 256.51 L 847.03 256.65 L 848.44 256.79 L 849.86 256.92 L 851.27 257.06 L 852.69 257.19 L 854.11 257.32 L 855.52 257.44 L 856.94 257.57 L 858.35 257.69 L 859.77 257.81 L 861.19 257.93 L 862.60 258.05 L 864.02 258.17 L 865.43 258.28 L 866.85 258.40 L 868.27 258.51 L 869.68 258.62 L 871.10 258.73 L 872.51 258.84 L 873.93 258.94 L 875.35 259.05 L 876.76 259.15 L 878.18 259.25 L 879.59 259.35 L 881.01 259.45 L 882.42 259.55 L 883.84 259.65 L 885.26 259.74 L 886.67 259.84 L 888.09 259.93 L 889.50 260.02 L 890.92 260.11 L 892.34 260.20 L 893.75 260.29 L 895.17 260.38 L 896.58 260.47 L 898.00 260.55 L 899.42 260.64 L 900.83 260.72 L 902.25 260.80 L 903.66 260.88 L 905.08 260.97 L 906.50 261.04 L 907.91 261.12 L 909.33 261.20 L 910.74 261.28 L 912.16 261.35 L 913.58 261.43 L 914.99 261.50 L 916.41 261.58 L 917.82 261.65 L 919.24 261.72 L 920.65 261.79 L 922.07 261.86 L 923.49 261.93 L 924.90 262.00 L 926.32 262.07 L 927.73 262.14 L 929.15 262.20 L 930.57 262.27 L 931.98 262.34 L 933.40 262.40" fill="none" stroke="#0284c7" stroke-width="2.7"/>
+
+  <!-- Secant + 3 Exact Tangent Lines -->
+  <path d="M 676.05 151.82 L 810.57 331.45" fill="none" stroke="#d97706" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <path d="M 674.28 118.73 L 782.25 407.09" fill="none" stroke="#be123c" stroke-width="2.5"/>
+  <path d="M 676.05 189.64 L 923.84 355.09" fill="none" stroke="#0369a1" stroke-width="2.1" stroke-dasharray="6 3"/>
+  <path d="M 704.37 234.55 L 930.92 272.36" fill="none" stroke="#059669" stroke-width="2.0" stroke-dasharray="5 3"/>
+
+  <!-- Key Points -->
+  <circle cx="635.98" cy="403.88" r="4.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="758.60" cy="240.12" r="4.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="697.29" cy="180.18" r="6" fill="#be123c" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="732.69" cy="227.45" r="5.2" fill="#0369a1" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="803.49" cy="251.09" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="874.28" cy="258.97" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.3"/>
+
+  <!-- Clean Right Callouts -->
+  <rect x="544" y="120" width="84" height="22" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+  <text x="586" y="135" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#be123c">Pole x = −1</text>
+
+  <rect x="720" y="120" width="212" height="50" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="1.2"/>
+  <text x="826" y="135" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#be123c">T₀ at (0,3): y = 3 − 2x (g′=−2)</text>
+  <text x="826" y="149" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#0369a1">T₁ at (1,2): y = 2.5−.5x (g′=−.5)</text>
+  <text x="826" y="163" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.1" font-weight="700" fill="#047857">T₃ at (3,1.5): g′(3) = −0.125</text>
+  <line x1="703.29" y1="177.18" x2="720" y2="142" stroke="#be123c" stroke-width="1.2"/>
+
+  <!-- Hole callout -->
+  <line x1="874.28" y1="251.97" x2="862" y2="214" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="782" y="188" width="148" height="26" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+  <text x="856" y="205" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#0f172a">Hole (5, 4/3) · 0/0</text>
+
+  <!-- Asymptote tag -->
+  <rect x="544" y="216" width="84" height="22" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="586" y="231" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">Asym. y = 1</text>
+
+  <!-- Fixed points & T1 x-intercept note -->
+  <rect x="544" y="392" width="124" height="24" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="606" y="408" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.1" font-weight="700" fill="#6d28d9">z₋ = −√3 ≈ −1.73</text>
+
+  <rect x="752" y="384" width="180" height="34" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="842" y="399" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#92400e">Fixed z₊ = +√3 ≈ +1.73</text>
+  <text x="842" y="412" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.9" fill="#78350f">T₁ hits x-axis at hole x = 5</text>
+
+  <!-- Bottom Right Derivative Bar -->
+  <rect x="510" y="450" width="428" height="36" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="724" y="465" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#065f46">g′(x) = lim(h→0) [g(x+h)−g(x)]/h = −2/(x + 1)²</text>
+  <text x="724" y="479" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" fill="#047857">g″(x) = +4/(x + 1)³ &gt; 0 for x &gt; −1 (curve concave up above tangents)</text>
+</svg>

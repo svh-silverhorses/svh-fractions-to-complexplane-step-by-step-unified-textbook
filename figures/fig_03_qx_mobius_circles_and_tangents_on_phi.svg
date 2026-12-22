@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" role="img" aria-label="Mobius concentric circle images and Apollonius ratio circles with explicit circle tangent lines for g(z) = 1 + 2/(z + 1)">
+  <rect width="980" height="510" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.3 — Argand Circles &amp; Circle Tangent Lines on Φ for g(z) = (z + 3)/(z + 1)</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Unit circle |z| = 1 unrolls into Re(w) = 2; concentric images carry orthogonal tangents. Right: Apollonius circles with rim tangents.</text>
+
+  <!-- LEFT PANEL: w-PLANE MOBIUS IMAGES + CIRCLE TANGENTS -->
+  <rect x="24" y="72" width="474" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0369a1">A. Concentric Circle Images |z| = R &amp; Circle Tangent Lines</text>
+
+  <rect x="44" y="112" width="434" height="304" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="44" y1="262.00" x2="478" y2="262.00" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="188.00" y1="112" x2="188.00" y2="416" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x='94.00' y='429' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>-1</text>
+      <text x='188.00' y='429' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0</text>
+      <text x='282.00' y='429' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>1</text>
+      <text x='376.00' y='429' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>2</text>
+      <text x='470.00' y='429' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>3</text>
+
+  <!-- |z|=2 circle: center 1/3, r = 4/3 -->
+  <circle cx="219.33" cy="262.00" r="125.33" fill="rgba(2,132,199,0.06)" stroke="#0284c7" stroke-width="2.1"/>
+  <!-- |z|=3 circle: center 0.75, r = 0.75 -->
+  <circle cx="258.50" cy="262.00" r="70.50" fill="rgba(5,150,105,0.07)" stroke="#059669" stroke-width="2.1"/>
+  <!-- |z|=5 circle: center 11/12, r = 5/12 -->
+  <circle cx="274.17" cy="262.00" r="39.17" fill="rgba(13,148,136,0.09)" stroke="#0d9488" stroke-width="1.7"/>
+  <!-- |z|=12 circle: center 0.986, r = 0.168 -->
+  <circle cx="280.68" cy="262.00" r="15.79" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.7"/>
+
+  <!-- |z|=1 EXACT VERTICAL STRAIGHT LINE Re(w) = 2.0 -->
+  <line x1="376.00" y1="112" x2="376.00" y2="416" stroke="#be123c" stroke-width="2.6" stroke-dasharray="6 4"/>
+
+  <!-- EXPLICIT CIRCLE TANGENT LINES + radial segments showing 90° orthogonality! -->
+  <line x1="219.33" y1="262.00" x2="147.45" y2="159.33" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1='183.49' y1='134.10' x2='111.40' y2='184.57' stroke='#0369a1' stroke-width='2.3' stroke-dasharray='4 2.5'/>
+  <circle cx="147.45" cy="159.33" r="4.5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+
+  <line x1="258.50" y1="262.00" x2="298.94" y2="319.75" stroke="#047857" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1='267.81' y1='341.55' x2='330.06' y2='297.95' stroke='#047857' stroke-width='2.2' stroke-dasharray='4 2.5'/>
+  <circle cx="298.94" cy="319.75" r="4.5" fill="#047857" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Orbit arcs: 0 -> 3 -> 1.5 -> sqrt(3) -->
+  <path d="M 188.00 262.00 Q 329.00 190.00 470.00 262.00" fill="none" stroke="#d97706" stroke-width="1.9"/>
+  <path d="M 470.00 262.00 Q 399.50 300.00 329.00 262.00" fill="none" stroke="#d97706" stroke-width="1.9"/>
+
+  <!-- Key w-plane dots -->
+  <circle cx="282.00" cy="262.00" r="4.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="376.00" cy="262.00" r="5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="376.00" cy="356.00" r="4.8" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="350.81" cy="262.00" r="5.3" fill="#d97706" stroke="#ffffff" stroke-width="1.7"/>
+  <circle cx="470.00" cy="262.00" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Left Panel Callouts -->
+  <rect x="52" y="120" width="150" height="24" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="127" y="136" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.3" font-weight="700" fill="#0369a1">|z| = 2 + Circle Tangent</text>
+
+  <rect x="310" y="120" width="160" height="34" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+  <text x="390" y="134" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.3" font-weight="700" fill="#be123c">|z| = 1 (hits pole −1)</text>
+  <text x="390" y="148" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.1" fill="#881337">Unrolls to Re(w) = 2</text>
+
+  <!-- g(i) = 2 - i badge -->
+  <line x1="381.00" y1="356.00" x2="394" y2="356" stroke="#be123c" stroke-width="1.1"/>
+  <rect x="388" y="344" width="84" height="22" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+  <text x="430" y="358.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#be123c">g(i) = 2 − i</text>
+
+  <rect x="52" y="374" width="184" height="34" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="144" y="389" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.1" font-weight="700" fill="#047857">|z|=3 [0, 1.5] + Tangent</text>
+  <text x="144" y="402" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.9" fill="#065f46">|z|=5, 12 shrink onto w = 1</text>
+
+  <rect x="294" y="374" width="178" height="34" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="383" y="389" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.1" font-weight="700" fill="#b45309">Orbit: 0 → 3 → 1.5 → √3</text>
+  <text x="383" y="402" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.9" fill="#78350f">Attractor z₊ = √3 ≈ 1.732</text>
+
+  <rect x="42" y="444" width="438" height="30" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="261" y="463" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#0f172a">g(z) = 1 + 2/(z + 1) maps circles to circles/lines preserving tangent angles</text>
+
+  <!-- RIGHT PANEL: APOLLONIUS CIRCLES FOR g(z) + EXPLICIT TANGENTS -->
+  <rect x="514" y="72" width="442" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Apollonius Circles |(z + 3)/(z + 1)| = k &amp; Rim Tangents</text>
+
+  <!-- Real axis & k=1 vertical bisector Re(z) = -2 -->
+  <line x1="532" y1="262.00" x2="938" y2="262.00" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="735.00" y1="114" x2="735.00" y2="386" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Apollonius circles k = 0.5 & 0.3 (around z1 = -3) and k = 2.0 & 3.0 (around z2 = -1) -->
+  <circle cx="638.33" cy="262.00" r="77.33" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="2.2"/>
+  <circle cx="665.53" cy="262.00" r="38.24" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="831.67" cy="262.00" r="77.33" fill="rgba(190,18,60,0.08)" stroke="#be123c" stroke-width="2.2"/>
+  <circle cx="807.50" cy="262.00" r="43.50" fill="rgba(190,18,60,0.12)" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Explicit Circle Tangent Lines at P1 (k=0.5) and P2 (k=2.0) + radial vectors -->
+  <line x1="638.33" y1="262.00" x2="593.98" y2="198.65" stroke="#047857" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1='628.38' y1='174.56' x2='559.57' y2='222.74' stroke='#047857' stroke-width='2.3' stroke-dasharray='4 2.5'/>
+  <circle cx="593.98" cy="198.65" r="4.8" fill="#047857" stroke="#ffffff" stroke-width="1.5"/>
+
+  <line x1="831.67" y1="262.00" x2="876.02" y2="198.65" stroke="#be123c" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1='910.43' y1='222.74' x2='841.62' y2='174.56' stroke='#be123c' stroke-width='2.3' stroke-dasharray='4 2.5'/>
+  <circle cx="876.02" cy="198.65" r="4.8" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Zero z1 = -3 & Pole z2 = -1 -->
+  <circle cx="677.00" cy="262.00" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.9"/>
+  <circle cx="793.00" cy="262.00" r="5.5" fill="#be123c" stroke="#ffffff" stroke-width="1.9"/>
+  <rect x="641.00" y="274.00" width="72" height="19" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#6ee7b7" stroke-width="0.9"/>
+  <text x="677.00" y="287.00" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.8" font-weight="700" fill="#047857">Zero z₁=−3</text>
+  <rect x="757.00" y="274.00" width="72" height="19" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#fda4af" stroke-width="0.9"/>
+  <text x="793.00" y="287.00" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.8" font-weight="700" fill="#be123c">Pole z₂=−1</text>
+
+  <!-- Labels -->
+  <rect x="530" y="116" width="136" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="598" y="130" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#047857">k = 0.5 Circle</text>
+  <text x="598" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.7" fill="#065f46">+ Rim Tangent Line</text>
+
+  <rect x="802" y="116" width="138" height="32" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
+  <text x="871" y="130" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#be123c">k = 2.0 Circle</text>
+  <text x="871" y="143" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.7" fill="#881337">+ Rim Tangent Line</text>
+
+  <rect x="681" y="388" width="108" height="22" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="735" y="403" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.3" font-weight="700" fill="#0f172a">k = 1: Re = −2</text>
+
+  <!-- Bottom Right Formula Bar -->
+  <rect x="530" y="424" width="410" height="50" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="735" y="443" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">C(k) = (−3 + k²) / (1 − k²),   ρ(k) = 2k / |1 − k²|</text>
+  <text x="735" y="461" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.5" fill="#0369a1">Every tangent on an Apollonius circle meets the radial spoke at 90°</text>
+</svg>

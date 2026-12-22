@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" role="img" aria-label="Exact Mobius concentric circle images on Phi alongside the 400-circle 6-fold fractal seated inside the 12 to 72 Argand clock">
   <rect width="980" height="510" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Figure 1.5 — Concentric Möbius Circles on Φ and the 6-Fold Fractal Inside the 12 : 72 Clock</text>
-  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Exact w-plane images of |z| = 1, 2 (vertical line Re(w) = 1.25), 3, 6, 12 with orbit to z₊. Right: 400-circle 6-fold fractal (D ≈ 1.7712).</text>
+  <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.7 — Classic Concentric Möbius Circles &amp; 400-Circle 6-Fold Fractal on Φ</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Exact w-plane images of |z| = 1, 2 (Re(w) = 1.25), 3, 6, 12 with orbit to z₊. Right: 400-circle 6-fold fractal (D ≈ 1.7712).</text>
 
-  <!-- LEFT PANEL: EXACT w-PLANE MOBIUS IMAGES -->
+  <!-- LEFT PANEL -->
   <rect x="24" y="72" width="474" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0369a1">A. Exact w-Plane Images of Concentric Circles |z| = R</text>
+  <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#0369a1">A. Classic f(z) = 1 + 1/(z + 2) Concentric Circle Images</text>
 
-  <!-- Plot Frame -->
   <rect x="44" y="112" width="434" height="304" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
   <line x1="44" y1="264.00" x2="478" y2="264.00" stroke="#64748b" stroke-width="1.4"/>
   <line x1="114.00" y1="112" x2="114.00" y2="416" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
@@ -17,20 +16,15 @@
       <text x='342.00' y='429' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.5' fill='#475569'>1.5</text>
       <text x='418.00' y='429' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.5' fill='#475569'>2.0</text>
 
-  <!-- Image Circles -->
   <circle cx="205.20" cy="264.00" r="91.20" fill="rgba(5,150,105,0.06)" stroke="#059669" stroke-width="2.2"/>
   <circle cx="367.33" cy="264.00" r="50.67" fill="rgba(2,132,199,0.08)" stroke="#0284c7" stroke-width="2.2"/>
   <circle cx="256.50" cy="264.00" r="28.50" fill="rgba(13,148,136,0.09)" stroke="#0d9488" stroke-width="1.8"/>
   <circle cx="263.83" cy="264.00" r="13.03" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.8"/>
-
-  <!-- |z| = 2 EXACT VERTICAL STRAIGHT LINE Re(w) = 1.25 -->
   <line x1="304.00" y1="112" x2="304.00" y2="416" stroke="#be123c" stroke-width="2.5" stroke-dasharray="6 4"/>
 
-  <!-- Attracting orbit arcs -->
   <path d="M 114.00 264.00 Q 228.00 210.00 342.00 264.00" fill="none" stroke="#d97706" stroke-width="2.0"/>
   <path d="M 342.00 264.00 Q 325.28 292.00 309.43 264.00" fill="none" stroke="#d97706" stroke-width="2.0"/>
 
-  <!-- Key w-plane points -->
   <circle cx="266.00" cy="264.00" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
   <circle cx="304.00" cy="264.00" r="4.8" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
   <circle cx="304.00" cy="302.00" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
@@ -38,18 +32,14 @@
   <circle cx="342.00" cy="264.00" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
   <circle cx="296.40" cy="264.00" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
 
-  <!-- Left Labels -->
   <rect x="52" y="120" width="136" height="24" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
   <text x="120" y="136" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#047857">|z| = 3 → [0, 1.2]</text>
-
   <rect x="314" y="120" width="156" height="34" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
   <text x="392" y="134" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#be123c">|z| = 2 (hits pole −2)</text>
   <text x="392" y="148" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" fill="#881337">Unrolls to Re(w) = 1.25</text>
-
   <rect x="344" y="176" width="126" height="24" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
   <text x="407" y="192" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#0369a1">|z| = 1 → [4/3, 2]</text>
 
-  <!-- f(2i) callout routed cleanly BELOW the blue |z|=1 circle into open space! -->
   <line x1="309.00" y1="306.00" x2="334" y2="332" stroke="#be123c" stroke-width="1.2"/>
   <rect x="328" y="328" width="138" height="22" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1"/>
   <text x="397" y="342.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#be123c">f(2i) = 1.25 − 0.25i</text>
@@ -62,18 +52,14 @@
   <text x="381" y="382" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.6" font-weight="700" fill="#b45309">Orbit: 0 → 1.5 → 1.286 → z₊</text>
   <text x="381" y="397" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.1" fill="#78350f">Attractor z₊ ≈ 1.3028</text>
 
-  <!-- Bottom Left Bar (comfortable 20px+ side margins) -->
   <rect x="42" y="442" width="438" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="261" y="462" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#0f172a">f(z) = 1 + 1/(z + 2) is conformal on Φ: circles map to circles or lines</text>
+  <text x="261" y="462" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#0f172a">Compare with Fig. 1.3: pole −1 unrolls |z|=1; pole −2 unrolls |z|=2</text>
 
-  <!-- RIGHT PANEL: 6-FOLD FRACTAL INSIDE 12:72 CLOCK -->
+  <!-- RIGHT PANEL -->
   <rect x="514" y="72" width="442" height="416" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#047857">B. 400-Circle 6-Fold Fractal Seated Inside the 12 : 72 Clock</text>
+  <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. 400-Circle 6-Fold Fractal Seated Inside the 12 : 72 Clock</text>
 
-  <!-- Outer 12:72 clock ring -->
   <circle cx="744.00" cy="268.00" r="124.00" fill="#fafcff" stroke="#0f172a" stroke-width="2.2"/>
-
-  <!-- 399 recursive inner fractal circles -->
   <circle cx='744.00' cy='268.00' r='41.33' fill='rgba(2,132,199,0.06)' stroke='#0284c7' stroke-width='1.4'/>
       <circle cx='744.00' cy='268.00' r='13.78' fill='rgba(5,150,105,0.08)' stroke='#059669' stroke-width='0.9'/>
       <circle cx='744.00' cy='268.00' r='4.59' fill='rgba(124,58,237,0.12)' stroke='#7c3aed' stroke-width='0.45'/>
@@ -474,12 +460,10 @@
       <circle cx='640.59' cy='217.48' r='4.59' fill='rgba(124,58,237,0.12)' stroke='#7c3aed' stroke-width='0.45'/>
       <circle cx='640.59' cy='208.30' r='4.59' fill='rgba(124,58,237,0.12)' stroke='#7c3aed' stroke-width='0.45'/>
 
-  <!-- Crimson 1.5/9 vector at 45 deg -->
   <line x1="744.00" y1="268.00" x2="831.68" y2="180.32" stroke="#be123c" stroke-width="2.6"/>
   <circle cx="831.68" cy="180.32" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
   <text x="841.68" y="174.32" font-family="SF Mono, monospace" font-size="9.3" font-weight="800" fill="#be123c">1.5/9</text>
 
-  <!-- All 12 outer/inner fraction ticks -->
   <line x1='804.00' y1='164.08' x2='808.00' y2='157.15' stroke='#64748b' stroke-width='1.3'/><text x='815.50' y='147.66' text-anchor='middle' font-family='SF Mono, monospace' font-size='9' font-weight='600' fill='#64748b'>1/6</text>
       <line x1='847.92' y1='208.00' x2='854.85' y2='204.00' stroke='#0369a1' stroke-width='1.3'/><text x='867.84' y='200.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9' font-weight='700' fill='#0369a1'>2/12</text>
       <line x1='864.00' y1='268.00' x2='872.00' y2='268.00' stroke='#64748b' stroke-width='1.3'/><text x='887.00' y='271.50' text-anchor='middle' font-family='SF Mono, monospace' font-size='9' font-weight='600' fill='#64748b'>3/18</text>
@@ -493,8 +477,7 @@
       <line x1='684.00' y1='164.08' x2='680.00' y2='157.15' stroke='#64748b' stroke-width='1.3'/><text x='672.50' y='147.66' text-anchor='middle' font-family='SF Mono, monospace' font-size='9' font-weight='600' fill='#64748b'>11/66</text>
       <line x1='744.00' y1='148.00' x2='744.00' y2='140.00' stroke='#be123c' stroke-width='2.2'/><text x='744.00' y='128.50' text-anchor='middle' font-family='SF Mono, monospace' font-size='10.2' font-weight='800' fill='#be123c'>12/72</text>
 
-  <!-- Bottom Right Fractal Routes Summary (widened + crisp fit with generous padding) -->
   <rect x="524" y="432" width="422" height="44" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.1"/>
   <text x="735" y="449" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.9" font-weight="700" fill="#5b21b6">Route 2: 6-Fold 7-Disk Fractal (400 circles) · D = ln 7 / ln 3 ≈ 1.7712</text>
-  <text x="735" y="466" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.9" fill="#4c1d95">Route 1: Degree-2 Julia Web  R_ε(z) = (z² − 9 + ε) / (z² − z − 6)</text>
+  <text x="735" y="466" text-anchor="middle" font-family="SF Mono, monospace" font-size="8.7" fill="#4c1d95">Route 1: Perturbed Julia R_ε(z) &amp; Q_ε(z) = (z² − 2z − 15 + ε)/(z² − 4z − 5)</text>
 </svg>
