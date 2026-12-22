@@ -3,7 +3,7 @@
 **SVH ✧ Silver Horses — ⚜ The Philosophers**  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 
-This GitHub-native textbook repository opens with **Chapter 1** (built directly upon *From a High-School Fraction to Complex-Plane Fractals: The Dual-Scale Clock, the Limit Derivative, and the Bridge to Φ*) and expands in **Chapter 2 & Appendix Volumes 01–11** into an illustrated teaching tour and machine-verified catalog of **4,444 distinct single-variable rational expressions** (`CLK-0001` through `CLK-4444`, organized as $11 \times 404 = 4{,}444$), sprinkling **22 custom vector SVG diagrams** and **rotating teaching commentaries** on tangent lines, derivatives, Euler's number $e$, actual function graphs, concavity, calibrated Argand clocks, and degree-2 fractals throughout.
+This GitHub-native textbook repository opens with **Chapter 1** (built directly upon *From a High-School Fraction to Complex-Plane Fractals: The Dual-Scale Clock, the Limit Derivative, and the Bridge to Φ*) and expands in **Chapter 2 & Appendix Volumes 01–11** into an illustrated teaching tour and machine-verified catalog of **4,444 distinct single-variable rational expressions** (`CLK-0001` through `CLK-4444`, organized as $11 \times 404 = 4{,}444$), sprinkling **24 custom vector SVG diagrams** and **rotating teaching commentaries** on tangent lines, derivatives, Euler's number $e$, actual function graphs, concavity, calibrated Argand clocks, and degree-2 fractals throughout.
 
 ---
 
@@ -27,6 +27,7 @@ New to the 4,444-clock tables or the 11 rational classifications? Read the visua
 ## Chapters, 11 Modular Appendix Volumes & Master CSV
 
 - [**Reader's Guide — How to Read the Argand Clock Constructions, Tables & 11 Categorizations**](GUIDE_Reading_Argand_Clock_Tables.md) — Visual blueprint (`fig_00`), 60-second worked row walkthrough, 12-column dictionary + CSV crosswalk, 4-step hand-sketching instructions, and 11-class decision compass.
+- [**Fun Analysis & Study Guide — Hidden Sequence Patterns & Theoretical Maximum Clocks (`study_guides/`)**](study_guides/Pattern_Analysis_and_Maximum_Clocks_Study_Guide.md) — Empirical data hunt across all 4,444 clocks (564-to-4,444 hole-sliding harmonic staircases, real/elliptic/parabolic regimes, Eisenstein 6th roots of unity, 3 ultra-rare 288-tick giants, record-breakers) plus the theoretical maximum proof from Euler's $\zeta(4) = \pi^4/90$ finite boxes through $\aleph_0$ and Cantor's continuum $\mathfrak{c} = 2^{\aleph_0}$ (`fig_22` & `fig_23`).
 - [**Chapter 1 — From Basic Fractions to Calibrated Argand Clocks on Φ**](chapters/Ch01_Fractions_Direct_Proportionality_and_Argand_Circle.md) — Basic arithmetic fractions, full worked derivation for $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ ($12 : 60$ clock, 72 outer sixth-ticks), universal 7-step rational-to-clock protocol, classic $12 : 72$ reference $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$, Newsvendor critical fractiles $\phi(x) = \frac{x}{x + 1} = \frac{3 - g(x)}{2}$, Apollonius ratio circles, and fractals on $\Phi$.
 - [**Chapter 2 — Eleven Rational-Function Classifications & The 4,444-Clock Critical-Fractile Atlas**](chapters/Ch02_Rational_Classifications_and_4444_Clock_Atlas.md) — Illustrated master tour across all 11 rational classifications with sprinkled function/clock graphics, rotating commentaries (tangent lines, derivatives, Euler's $e$, function graphs, concavity, cobweb orbits, fractals), showcase tables, and direct links into all **11 modular 404-clock Volumes** (`appendix_4444/Vol_01..Vol_11.md`).
 - [**Master 4,444-Clock CSV Dataset (`4,444` rows × `26` columns)**](data/SVH_4444_Rational_Argand_Clocks.csv) — Clean RFC 4180 table of every verified single-variable rational expression (`CLK-0001` – `CLK-4444`).
@@ -49,13 +50,14 @@ New to the 4,444-clock tables or the 11 rational classifications? Read the visua
 
 ---
 
-## Reproducing All 4,444 Clocks, 21 Vector SVGs & Audits
+## Reproducing All 4,444 Clocks, 24 Vector SVGs, Study Guides & Audits
 
 Zero external gems or packages are required on macOS:
 
 ```zsh
 /usr/bin/ruby scripts/generate_figures.rb
 /usr/bin/ruby scripts/generate_appendix_4444.rb
+/usr/bin/ruby scripts/generate_pattern_study_guide.rb
 /usr/bin/ruby scripts/audit_repo.rb
 ```
 

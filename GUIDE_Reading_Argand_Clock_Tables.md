@@ -2,7 +2,7 @@
 
 > **Purpose:** A complete, plain-English field manual for decoding every column in Chapter 2, Appendix Volumes 01–11 (`CLK-0001` through `CLK-4444`), and the master CSV dataset — plus a visual compass explaining how all 11 rational classifications organize the entire 4,444-clock atlas.
 
-> **Quick Navigation:** [Repository Home](README.md) &nbsp;|&nbsp; [Chapter 1 — Step-by-Step Constructions](chapters/Ch01_Fractions_Direct_Proportionality_and_Argand_Circle.md) &nbsp;|&nbsp; [Chapter 2 — 11 Classifications & 4,444-Clock Atlas](chapters/Ch02_Rational_Classifications_and_4444_Clock_Atlas.md) &nbsp;|&nbsp; [Master 4,444-Row CSV](data/SVH_4444_Rational_Argand_Clocks.csv)
+> **Quick Navigation:** [Repository Home](README.md) &nbsp;|&nbsp; [Pattern Analysis & Max Clocks Study Guide](study_guides/Pattern_Analysis_and_Maximum_Clocks_Study_Guide.md) &nbsp;|&nbsp; [Chapter 1 — Step-by-Step Constructions](chapters/Ch01_Fractions_Direct_Proportionality_and_Argand_Circle.md) &nbsp;|&nbsp; [Chapter 2 — 11 Classifications & 4,444-Clock Atlas](chapters/Ch02_Rational_Classifications_and_4444_Clock_Atlas.md) &nbsp;|&nbsp; [Master 4,444-Row CSV](data/SVH_4444_Rational_Argand_Clocks.csv)
 
 ![Reader's Blueprint — How to decode every column of the 4,444 Argand clock tables and all 11 rational classifications](figures/fig_00_how_to_read_argand_clock_tables.svg)
 
