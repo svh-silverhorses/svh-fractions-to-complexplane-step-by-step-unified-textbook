@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="Rational index ratio diagnostic r(m) = c_m/c_{m-1} and sharp Planck occupation bounds for SVH 3F2">
+  <rect width="980" height="520" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">Figure 3.5 — The Reverse Bridge: Rational Functions of Index m → SVH ₃F₂ &amp; Planck Bounds</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.0" fill="#475569">Left: Each hypergeometric family is fingerprinted by its rational index ratio c_m / c_{m−1}. Right: Side Quests II Theorem 2 bounds on (0, 1).</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="24" y="72" width="444" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0369a1">A. Index Ratio Fingerprint r(m) = c_m / c_{m−1} (m = 1..12)</text>
+
+  <rect x="64.00" y="114.00" width="382.00" height="312.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x='64.00' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>m=1</text>
+      <text x='133.45' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>m=3</text>
+      <text x='237.64' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>m=6</text>
+      <text x='341.82' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>m=9</text>
+      <text x='446.00' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>m=12</text>
+  <text x='58.00' y='429.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.00</text>
+      <text x='58.00' y='361.67' text-anchor='end' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.25</text>
+      <text x='58.00' y='293.85' text-anchor='end' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.50</text>
+      <text x='58.00' y='226.02' text-anchor='end' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.75</text>
+      <text x='58.00' y='158.20' text-anchor='end' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>1.00</text>
+
+  <path d="M 64.00 154.70 L 98.73 154.70 L 133.45 154.70 L 168.18 154.70 L 202.91 154.70 L 237.64 154.70 L 272.36 154.70 L 307.09 154.70 L 341.82 154.70 L 376.55 154.70 L 411.27 154.70 L 446.00 154.70" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="5 3"/>
+  <path d="M 64.00 191.12 L 98.73 164.19 L 133.45 158.98 L 168.18 157.12 L 202.91 156.25 L 237.64 155.78 L 272.36 155.49 L 307.09 155.31 L 341.82 155.18 L 376.55 155.09 L 411.27 155.02 L 446.00 154.97"  fill="none" stroke="#be123c" stroke-width="2.6"/>
+  <path d="M 64.00 290.35 L 98.73 245.13 L 133.45 222.52 L 168.18 208.96 L 202.91 199.91 L 237.64 193.45 L 272.36 188.61 L 307.09 184.84 L 341.82 181.83 L 376.55 179.36 L 411.27 177.30 L 446.00 175.57"  fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+  <path d="M 64.00 154.70 L 98.73 290.35 L 133.45 335.57 L 168.18 358.17 L 202.91 371.74 L 237.64 380.78 L 272.36 387.24 L 307.09 392.09 L 341.82 395.86 L 376.55 398.87 L 411.27 401.34 L 446.00 403.39"  fill="none" stroke="#059669" stroke-width="2.2"/>
+
+  <circle cx='64.00' cy='191.12' r='3.5' fill='#be123c'/>
+      <circle cx='98.73' cy='164.19' r='3.5' fill='#be123c'/>
+      <circle cx='133.45' cy='158.98' r='3.5' fill='#be123c'/>
+      <circle cx='168.18' cy='157.12' r='3.5' fill='#be123c'/>
+      <circle cx='202.91' cy='156.25' r='3.5' fill='#be123c'/>
+      <circle cx='237.64' cy='155.78' r='3.5' fill='#be123c'/>
+      <circle cx='272.36' cy='155.49' r='3.5' fill='#be123c'/>
+      <circle cx='307.09' cy='155.31' r='3.5' fill='#be123c'/>
+      <circle cx='341.82' cy='155.18' r='3.5' fill='#be123c'/>
+      <circle cx='376.55' cy='155.09' r='3.5' fill='#be123c'/>
+      <circle cx='411.27' cy='155.02' r='3.5' fill='#be123c'/>
+      <circle cx='446.00' cy='154.97' r='3.5' fill='#be123c'/>
+  <text x="272.36" y="146.70" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#0284c7">1 (Geometric ₁F₀)</text>
+  <text x="209.85" y="176.40" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#be123c">SVH ₃F₂: 1 − 7/(48m²) + 5/(432m³)</text>
+  <text x="185.55" y="219.81" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">m/(m+1) [−ln(1−t)/t]</text>
+  <text x="185.55" y="352.75" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#059669">1/m [Euler e^t = ₀F₀]</text>
+
+  <rect x="44" y="448" width="406" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="247" y="464" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">SVH ₃F₂ climbs rapidly to 1 from below (m=1: 187/216 ≈ 0.8657)</text>
+  <text x="247" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.3" fill="#475569">Because 0 &lt; r(m) &lt; 1 strictly, its coefficients decrease monotonically to 0.</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="492" y="72" width="464" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="510" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#be123c">B. Sharp Planck Bounds: K &lt; (G(t) − 1)/μ(t) &lt; 187/216</text>
+
+  <rect x="542.00" y="114.00" width="394.00" height="312.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Shaded legal corridor between K and 187/216 -->
+  <rect x="542.00" y="172.22" width="394.00" height="183.66" fill="#dcfce7" fill-opacity="0.45"/>
+
+  <line x1="542.00" y1="172.22" x2="936.00" y2="172.22" stroke="#be123c" stroke-width="1.8" stroke-dasharray="6 3"/>
+  <line x1="542.00" y1="355.88" x2="936.00" y2="355.88" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 3"/>
+
+  <text x='542.00' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.0</text>
+      <text x='640.50' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.25</text>
+      <text x='739.00' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.5</text>
+      <text x='837.50' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>0.75</text>
+      <text x='936.00' y='441.00' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>1.0</text>
+  <text x='536.00' y='381.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.3' fill='#475569'>0.78</text>
+      <text x='536.00' y='333.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.3' fill='#475569'>0.80</text>
+      <text x='536.00' y='285.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.3' fill='#475569'>0.82</text>
+      <text x='536.00' y='237.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.3' fill='#475569'>0.84</text>
+      <text x='536.00' y='189.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.3' fill='#475569'>0.86</text>
+      <text x='536.00' y='141.50' text-anchor='end' font-family='SF Mono, monospace' font-size='9.3' fill='#475569'>0.88</text>
+
+  <path d="M 549.88 173.69 L 553.82 174.43 L 557.76 175.18 L 561.70 175.94 L 565.64 176.70 L 569.58 177.48 L 573.52 178.25 L 577.46 179.04 L 581.40 179.83 L 585.34 180.63 L 589.28 181.44 L 593.22 182.26 L 597.16 183.08 L 601.10 183.91 L 605.04 184.75 L 608.98 185.60 L 612.92 186.46 L 616.86 187.32 L 620.80 188.20 L 624.74 189.08 L 628.68 189.98 L 632.62 190.88 L 636.56 191.79 L 640.50 192.71 L 644.44 193.65 L 648.38 194.59 L 652.32 195.54 L 656.26 196.51 L 660.20 197.48 L 664.14 198.47 L 668.08 199.47 L 672.02 200.48 L 675.96 201.50 L 679.90 202.54 L 683.84 203.59 L 687.78 204.65 L 691.72 205.72 L 695.66 206.81 L 699.60 207.91 L 703.54 209.03 L 707.48 210.16 L 711.42 211.31 L 715.36 212.47 L 719.30 213.65 L 723.24 214.84 L 727.18 216.05 L 731.12 217.28 L 735.06 218.53 L 739.00 219.80 L 742.94 221.08 L 746.88 222.39 L 750.82 223.71 L 754.76 225.06 L 758.70 226.43 L 762.64 227.82 L 766.58 229.23 L 770.52 230.67 L 774.46 232.14 L 778.40 233.63 L 782.34 235.14 L 786.28 236.69 L 790.22 238.26 L 794.16 239.86 L 798.10 241.50 L 802.04 243.17 L 805.98 244.87 L 809.92 246.61 L 813.86 248.38 L 817.80 250.19 L 821.74 252.05 L 825.68 253.95 L 829.62 255.89 L 833.56 257.88 L 837.50 259.92 L 841.44 262.01 L 845.38 264.16 L 849.32 266.37 L 853.26 268.65 L 857.20 270.99 L 861.14 273.40 L 865.08 275.89 L 869.02 278.46 L 872.96 281.12 L 876.90 283.89 L 880.84 286.75 L 884.78 289.74 L 888.72 292.85 L 892.66 296.10 L 896.60 299.52 L 900.54 303.11 L 904.48 306.91 L 908.42 310.96 L 912.36 315.35 L 916.30 320.43" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+
+  <text x="554.00" y="165.22" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#be123c">Upper Limit: 187/216 ≈ 0.865741 (as t → 0⁺)</text>
+  <text x="554.00" y="370.88" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">Lower Limit: K = [Γ(2/3)Γ(11/12)Γ(17/12)]⁻¹ ≈ 0.789216 (t → 1⁻)</text>
+  <text x="758.70" y="229.20" font-family="SF Mono, monospace" font-size="9.8" font-weight="700" fill="#0369a1">(G(t) − 1) / μ(t)</text>
+
+  <rect x="514" y="448" width="420" height="36" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="724" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">G(t) = 1 + E[μ(tU)] + (12/5)·E[V(tU)],  U = X_{2/3}·X_{11/12}·X_{5/12}</text>
+  <text x="724" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.3" fill="#475569">Exact Beta-weighted identity on (0, 1) with mean μ(q) = q/(1−q) and variance V(q) = q/(1−q)².</text>
+</svg>
