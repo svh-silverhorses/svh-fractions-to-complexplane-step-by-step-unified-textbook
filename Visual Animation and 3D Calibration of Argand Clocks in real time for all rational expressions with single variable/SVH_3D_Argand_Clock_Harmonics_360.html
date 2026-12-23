@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>⚜ SVH — 3D Real-Time Argand Clock Harmonics (1/1 to 1/360) &amp; Rational Calibration Studio</title>
+<style>
+  /* ==========================================================================
+     SVH PEARLESCENT HOROLOGICAL OBSERVATORY — DESIGN TOKENS
+     Obsidian Iridescent Dark (default) & Porcelain Opal Light
+     Zero external CDN dependencies — runs natively on file:// & GitHub
+     ========================================================================== */
+  :root {
+    --bg-canvas: #050811;
+    --bg-canvas-radial: #0c162b;
+    --bg-surface: rgba(10, 16, 30, 0.82);
+    --bg-elevated: rgba(14, 22, 40, 0.92);
+    --bg-control: rgba(148, 197, 255, 0.06);
+    --bg-control-hover: rgba(148, 197, 255, 0.12);
+    --border-subtle: rgba(165, 212, 255, 0.15);
+    --border-strong: rgba(56, 189, 248, 0.46);
+    --border-pearl: linear-gradient(135deg, rgba(56,189,248,0.45), rgba(167,139,250,0.35), rgba(245,158,11,0.35));
+    --text-primary: #f1f6fd;
+    --text-secondary: #c5d6ec;
+    --text-muted: #8aa0be;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --accent-contrast: #03111f;
+    --gold: #f59e0b;
+    --gold-soft: rgba(245, 158, 11, 0.16);
+    --crimson: #fb7185;
+    --crimson-soft: rgba(251, 113, 133, 0.18);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.16);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, 0.16);
+    --shadow-glass: 0 14px 38px rgba(0, 0, 0, 0.56);
+    --radius-lg: 14px;
+    --radius-md: 9px;
+    --radius-sm: 6px;
+  }
+
+  html.light {
+    --bg-canvas: #eef3f9;
+    --bg-canvas-radial: #ffffff;
+    --bg-surface: rgba(255, 255, 255, 0.86);
+    --bg-elevated: rgba(255, 255, 255, 0.96);
+    --bg-control: rgba(15, 23, 42, 0.045);
+    --bg-control-hover: rgba(15, 23, 42, 0.09);
+    --border-subtle: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(2, 132, 199, 0.46);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #5b6b82;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.12);
+    --accent-contrast: #ffffff;
+    --gold: #d97706;
+    --gold-soft: rgba(217, 119, 6, 0.14);
+    --crimson: #e11d48;
+    --crimson-soft: rgba(225, 29, 72, 0.12);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.13);
+    --violet: #7c3aed;
+    --violet-soft: rgba(124, 58, 237, 0.12);
+    --shadow-glass: 0 12px 30px rgba(15, 23, 42, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden;
+    background: var(--bg-canvas); color: var(--text-primary);
+    font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  .mono  { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  #viewport {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    display: block; cursor: grab; z-index: 1;
+  }
+  #viewport:active { cursor: grabbing; }
+
+  /* --------------------------------------------------------------------------
+     TOP TELEMETRY BAR
+     -------------------------------------------------------------------------- */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 50px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 14px;
+    background: var(--bg-elevated);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 9px; min-width: 0; flex: 0 1 auto;
+  }
+  .brand-emblem {
+    width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(167,139,250,0.20), rgba(245,158,11,0.18));
+    border: 1px solid var(--border-strong);
+    color: var(--accent); font-size: 15px; font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+  .brand-text { min-width: 0; }
+  .brand-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 9.8px; color: var(--text-muted); letter-spacing: 0.04em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* 5-Mode Observatory Switcher */
+  .mode-bar {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+    border-radius: 10px; background: var(--bg-control); border: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+  .mode-btn {
+    appearance: none; border: none; background: transparent; color: var(--text-muted);
+    font-family: inherit; font-size: 10.3px; font-weight: 700; letter-spacing: 0.015em;
+    padding: 4.5px 8px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+    transition: all 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mode-btn:hover { color: var(--text-primary); background: var(--bg-control-hover); }
+  .mode-btn.active {
+    background: var(--accent-soft); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+
+  .top-telemetry {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    border: 1px solid var(--border-subtle); background: var(--bg-control);
+    white-space: nowrap;
+  }
+  .pill.prime   { border-color: rgba(245,158,11,0.52); background: var(--gold-soft); color: var(--gold); }
+  .pill.divisor { border-color: rgba(56,189,248,0.50); background: var(--accent-soft); color: var(--accent); }
+  .pill.warn    { border-color: rgba(251,113,133,0.55); background: var(--crimson-soft); color: var(--crimson); }
+  .pill.cls     { border-color: rgba(52,211,153,0.45); background: var(--emerald-soft); color: var(--emerald); }
+  .pill .dot    { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .btn {
+    appearance: none; border: 1px solid var(--border-subtle); background: var(--bg-control);
+    color: var(--text-primary); font-family: inherit; font-size: 10.8px; font-weight: 600;
+    padding: 5px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    transition: all 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn:hover { border-color: var(--border-strong); background: var(--bg-control-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent); }
+  .btn.gold    { background: var(--gold-soft); border-color: rgba(245,158,11,0.48); color: var(--gold); }
+  .btn.emerald { background: var(--emerald-soft); border-color: rgba(52,211,153,0.48); color: var(--emerald); }
+  .btn.violet  { background: var(--violet-soft); border-color: rgba(167,139,250,0.48); color: var(--violet); }
+  .btn.crimson { background: var(--crimson-soft); border-color: rgba(251,113,133,0.48); color: var(--crimson); }
+  .btn.sm      { padding: 3.5px 7px; font-size: 10px; border-radius: 6px; }
+
+  /* --------------------------------------------------------------------------
+     FLOATING FROSTED GLASS DRAWERS (LEFT CONTROLS + RIGHT TELEMETRY)
+     -------------------------------------------------------------------------- */
+  .drawer {
+    position: fixed; top: 60px; bottom: 54px; z-index: 20;
+    width: 318px; display: flex; flex-direction: column;
+    background: var(--bg-surface);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glass);
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 220ms ease;
+    overflow: hidden;
+  }
+  .drawer.left  { left: 12px; }
+  .drawer.right { right: 12px; width: 326px; }
+  body.hud-hidden .drawer.left  { transform: translateX(-350px); opacity: 0; pointer-events: none; }
+  body.hud-hidden .drawer.right { transform: translateX(350px); opacity: 0; pointer-events: none; }
+  body.hud-hidden .bottombar    { transform: translateY(70px); opacity: 0; pointer-events: none; }
+
+  .drawer-tabs {
+    display: flex; border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-control); flex-shrink: 0;
+  }
+  .dtab {
+    flex: 1; appearance: none; border: none; background: transparent;
+    color: var(--text-muted); font-family: inherit; font-size: 10.4px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; padding: 9px 6px; cursor: pointer;
+    border-bottom: 2px solid transparent; transition: all 140ms ease;
+  }
+  .dtab:hover { color: var(--text-primary); }
+  .dtab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-soft); }
+
+  .drawer-scroll {
+    flex: 1; overflow-y: auto; padding: 11px 12px 14px 12px;
+  }
+  .drawer-scroll::-webkit-scrollbar { width: 5px; }
+  .drawer-scroll::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 99px; }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .sec-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 10.1px; font-weight: 700; letter-spacing: 0.03em;
+    color: var(--text-muted); margin: 12px 0 7px 0; padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .sec-hdr:first-child { margin-top: 0; }
+  .sec-hdr .tag { color: var(--accent); font-size: 9.6px; }
+
+  /* Live Formula Showcase Box */
+  .formula-box {
+    padding: 9px 10px; border-radius: var(--radius-md);
+    background: linear-gradient(145deg, rgba(56,189,248,0.09), rgba(167,139,250,0.06));
+    border: 1px solid var(--border-subtle); margin-bottom: 10px;
+  }
+  .formula-lbl { font-size: 9.6px; font-weight: 700; letter-spacing: 0.02em; color: var(--text-muted); margin-bottom: 3px; }
+  .formula-main { font-size: 12.2px; font-weight: 700; color: var(--text-primary); line-height: 1.42; word-break: break-word; }
+  .formula-sub  { font-size: 11px; color: var(--accent); margin-top: 3px; line-height: 1.38; }
+
+  /* Custom Precision Sliders */
+  .slider-row { margin-bottom: 8px; }
+  .slider-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+    margin-bottom: 3px; font-size: 10.8px;
+  }
+  .slider-lbl { color: var(--text-secondary); font-weight: 600; }
+  .slider-val { color: var(--accent); font-weight: 700; font-size: 11px; }
+  .slider-val.gold    { color: var(--gold); }
+  .slider-val.crimson { color: var(--crimson); }
+  .slider-val.emerald { color: var(--emerald); }
+  .slider-val.violet  { color: var(--violet); }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
+    border-radius: 99px; background: var(--bg-control-hover); outline: none;
+    border: 1px solid var(--border-subtle); cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--accent);
+    border: 2px solid var(--bg-elevated); box-shadow: 0 0 10px rgba(56,189,248,0.55);
+    transition: transform 110ms ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.16); }
+  input[type="range"].gold-sl::-webkit-slider-thumb    { background: var(--gold); box-shadow: 0 0 10px rgba(245,158,11,0.55); }
+  input[type="range"].crimson-sl::-webkit-slider-thumb { background: var(--crimson); box-shadow: 0 0 10px rgba(251,113,133,0.55); }
+  input[type="range"].emerald-sl::-webkit-slider-thumb { background: var(--emerald); box-shadow: 0 0 10px rgba(52,211,153,0.55); }
+  input[type="range"].violet-sl::-webkit-slider-thumb  { background: var(--violet); box-shadow: 0 0 10px rgba(167,139,250,0.55); }
+
+  .slider-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .btn-grid .btn { flex: 1 1 auto; text-align: center; }
+
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; margin: 6px 0 8px 0; }
+  .chk {
+    display: flex; align-items: center; gap: 6px; font-size: 10.6px;
+    color: var(--text-secondary); cursor: pointer;
+  }
+  .chk input { accent-color: var(--accent); margin: 0; width: 13px; height: 13px; cursor: pointer; }
+
+  /* Preset Cards (Atlas & Harmonics) */
+  .preset-list { display: flex; flex-direction: column; gap: 5px; }
+  .preset-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 6.5px 8.5px; border-radius: 8px;
+    border: 1px solid var(--border-subtle); background: var(--bg-control);
+    color: var(--text-primary); cursor: pointer; transition: all 130ms ease;
+  }
+  .preset-item:hover { border-color: var(--border-strong); background: var(--bg-control-hover); }
+  .preset-item.active { border-color: var(--border-strong); background: var(--accent-soft); }
+  .preset-name { font-size: 10.8px; font-weight: 700; line-height: 1.25; }
+  .preset-meta { font-size: 9.6px; color: var(--text-muted); margin-top: 1px; }
+  .preset-badge {
+    font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+    background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+    color: var(--accent); flex-shrink: 0;
+  }
+
+  /* Telemetry Readout Cards (Right Drawer) */
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .kv-card {
+    padding: 7px 8px; border-radius: 8px;
+    background: var(--bg-control); border: 1px solid var(--border-subtle);
+  }
+  .kv-card.wide { grid-column: span 2; }
+  .kv-k { font-size: 9.4px; font-weight: 700; letter-spacing: 0.02em; color: var(--text-muted); }
+  .kv-v { font-size: 11.4px; font-weight: 700; color: var(--text-primary); margin-top: 2px; line-height: 1.3; word-break: break-word; }
+  .kv-v.cyan    { color: var(--accent); }
+  .kv-v.gold    { color: var(--gold); }
+  .kv-v.crimson { color: var(--crimson); }
+  .kv-v.emerald { color: var(--emerald); }
+  .kv-v.violet  { color: var(--violet); }
+
+  .callout {
+    padding: 8px 9px; border-radius: 8px; font-size: 10.4px; line-height: 1.5;
+    background: var(--violet-soft); border: 1px solid rgba(167,139,250,0.34);
+    color: var(--text-secondary); margin-top: 8px;
+  }
+  .callout .mono { padding: 0.5px 3.5px; border-radius: 4px; background: var(--bg-control); }
+  .callout strong { color: var(--text-primary); }
+
+  /* --------------------------------------------------------------------------
+     BOTTOM PLAYBACK & SWEEP BAR
+     -------------------------------------------------------------------------- */
+  .bottombar {
+    position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 25;
+    display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border-radius: 12px; background: var(--bg-elevated);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-subtle); box-shadow: var(--shadow-glass);
+    max-width: calc(100vw - 24px); overflow-x: auto;
+    transition: transform 220ms ease, opacity 220ms ease;
+  }
+  .speed-wrap { display: flex; align-items: center; gap: 6px; min-width: 155px; }
+  .speed-wrap input[type="range"] { width: 92px; }
+  .hint-chip { font-size: 9.8px; color: var(--text-muted); white-space: nowrap; }
+
+  @media (max-width: 1180px) {
+    .drawer { width: 276px; }
+    .drawer.right { width: 282px; }
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 900px) {
+    .drawer.right { display: none; }
+    .mode-btn { padding: 4px 7px; font-size: 9.8px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="viewport"></canvas>
+
+<!-- ========================================================================
+     TOP TELEMETRY BAR
+     ======================================================================== -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-emblem serif">⚜</div>
+    <div class="brand-text">
+      <div class="brand-title">SVH · 3D Argand Harmonics</div>
+      <div class="brand-sub">Side Quests III (1..360) · 4,444 Atlas</div>
+    </div>
+  </div>
+
+  <nav class="mode-bar" id="modeBar" aria-label="3D Observatory Modes">
+    <button class="mode-btn active" data-mode="0" title="Key 1">1 · 3D Harmonic Clock</button>
+    <button class="mode-btn" data-mode="1" title="Key 2">2 · 360° Harmony Tower</button>
+    <button class="mode-btn" data-mode="2" title="Key 3">3 · Plane Φ &amp; Möbius</button>
+    <button class="mode-btn" data-mode="3" title="Key 4">4 · Hypergeometric Filter</button>
+    <button class="mode-btn" data-mode="4" title="Key 5">5 · Split Calibration</button>
+  </nav>
+
+  <div class="top-telemetry">
+    <span class="pill divisor mono" id="pillHarmonic"><span class="dot"></span>H = 6 (1/6)</span>
+    <span class="pill cls mono" id="pillClass">C01</span>
+    <span class="pill mono" id="pillScale">12:72 · 48T</span>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn" id="btnTheme" title="Toggle Dark Obsidian / Light Porcelain (T)">Porcelain</button>
+    <button class="btn" id="btnHud" title="Toggle Pure 3D Viewport (H)">HUD</button>
+    <button class="btn primary" id="btnSnap" title="Save Hi-Res PNG Snapshot">PNG</button>
+  </div>
+</header>
+
+<!-- ========================================================================
+     LEFT FLOATING CONTROL DRAWER
+     ======================================================================== -->
+<aside class="drawer left" id="leftDrawer">
+  <div class="drawer-tabs">
+    <button class="dtab active" data-ltab="terms">Rational Terms</button>
+    <button class="dtab" data-ltab="harmonics">1..360 Harmonics</button>
+    <button class="dtab" data-ltab="atlas">4,444 Atlas</button>
+  </div>
+
+  <div class="drawer-scroll">
+    <!-- TAB 1: RATIONAL FUNCTION TERM SLIDERS -->
+    <div class="tab-pane active" id="ltab-terms">
+      <div class="formula-box">
+        <div class="formula-lbl">Unreduced Single-Variable Rational R(x)</div>
+        <div class="formula-main mono" id="eqUnreduced">(x² − 9) / (x² − x − 6)</div>
+        <div class="formula-sub mono" id="eqMixed">g(x) = 1 + 1/(x + 2)  ·  Hole (3, 6/5)</div>
+      </div>
+
+      <div class="sec-hdr">
+        <span>Slide Rational Terms · g(x) = (ax + b)/(cx + d)</span>
+        <span class="tag mono">LIVE</span>
+      </div>
+
+      <div class="slider-grid-2">
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Num x (a)</span><span class="slider-val mono" id="valA">1</span></div>
+          <input type="range" id="slA" min="-12" max="12" step="1" value="1" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Num const (b)</span><span class="slider-val mono" id="valB">3</span></div>
+          <input type="range" id="slB" min="-24" max="24" step="1" value="3" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Den x (c)</span><span class="slider-val mono gold" id="valC">1</span></div>
+          <input type="range" id="slC" class="gold-sl" min="1" max="12" step="1" value="1" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Den const (d)</span><span class="slider-val mono gold" id="valD">2</span></div>
+          <input type="range" id="slD" class="gold-sl" min="-18" max="18" step="1" value="2" />
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-lbl">Removable Hole Factor (x − r)</span>
+          <span class="slider-val mono emerald" id="valR">r = 3</span>
+        </div>
+        <input type="range" id="slR" class="emerald-sl" min="-12" max="12" step="1" value="3" />
+      </div>
+
+      <div class="btn-grid">
+        <button class="btn sm emerald" id="btnSlideHole" title="Step hole r → r + 1 along harmonic staircase">Hole Slide r+1</button>
+        <button class="btn sm primary" id="btnSyncH" title="Couple Harmonic H directly to calibrated rational ratio k">Sync H ← k: ON</button>
+        <button class="btn sm" id="btnResetFlagship">1/6 Flagship</button>
+      </div>
+
+      <div class="sec-hdr">
+        <span>Live Probe &amp; Degree-2 Fractal Perturbation ε</span>
+        <span class="tag mono">ON Φ</span>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-lbl">Live Input Probe x₀</span>
+          <span class="slider-val mono crimson" id="valX0">0.00</span>
+        </div>
+        <input type="range" id="slX0" class="crimson-sl" min="-8" max="8" step="0.05" value="0" />
+      </div>
+
+      <div class="slider-grid-2">
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Perturb Re(ε)</span><span class="slider-val mono violet" id="valEpsR">0.00</span></div>
+          <input type="range" id="slEpsR" class="violet-sl" min="-8" max="8" step="0.25" value="0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Perturb Im(ε)</span><span class="slider-val mono violet" id="valEpsI">0.00</span></div>
+          <input type="range" id="slEpsI" class="violet-sl" min="-4" max="4" step="0.25" value="0" />
+        </div>
+      </div>
+
+      <div class="btn-grid">
+        <button class="btn sm violet" id="btnJuliaPulse" title="Load Chapter 1 Section 1.7 degree-2 Julia perturbation">Julia ε = −6.25 + 0.75i</button>
+        <button class="btn sm" id="btnClearEps">Clear ε = 0</button>
+      </div>
+
+      <div class="sec-hdr">
+        <span>3D Visual Layers</span>
+        <span class="tag mono">TOGGLES</span>
+      </div>
+      <div class="check-grid">
+        <label class="chk"><input type="checkbox" id="chkLobes" checked />Lobe Packing</label>
+        <label class="chk"><input type="checkbox" id="chkWave" checked />3D Harmonic Wave</label>
+        <label class="chk"><input type="checkbox" id="chkGears" checked />H× Gear Sub-Dials</label>
+        <label class="chk"><input type="checkbox" id="chkPrimes" checked />Prime Fractions</label>
+        <label class="chk"><input type="checkbox" id="chkTangents" checked />Bezel-Barrier Tan</label>
+        <label class="chk"><input type="checkbox" id="chkBezel360" checked />360° Master Bezel</label>
+        <label class="chk"><input type="checkbox" id="chkPhiGrid" checked />Plane Φ Rings</label>
+        <label class="chk"><input type="checkbox" id="chkAutoOrbit" />Auto-Orbit 3D</label>
+      </div>
+    </div>
+
+    <!-- TAB 2: HARMONICS 1..360 & PRIME FRACTIONS -->
+    <div class="tab-pane" id="ltab-harmonics">
+      <div class="sec-hdr">
+        <span>Full Circle of Harmonies · H ∈ [1, 360]</span>
+        <span class="tag mono" id="hdrPrimeStatus">DIVISOR OF 360</span>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-lbl">Harmonic Integer H (Fraction 1/H)</span>
+          <span class="slider-val mono gold" id="valH">H = 6 (1/6)</span>
+        </div>
+        <input type="range" id="slH" class="gold-sl" min="1" max="360" step="1" value="6" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="slider-lbl">Selected Fraction Spoke (p / 2H)</span>
+          <span class="slider-val mono" id="valSpoke">2/12 = 1/6 · LOBE (+1)</span>
+        </div>
+        <input type="range" id="slSpoke" min="1" max="12" step="1" value="2" />
+      </div>
+
+      <div class="slider-grid-2">
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Packing Depth d</span><span class="slider-val mono emerald" id="valDepth">2</span></div>
+          <input type="range" id="slDepth" class="emerald-sl" min="1" max="4" step="1" value="2" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-lbl">Optical Squeeze q</span><span class="slider-val mono violet" id="valQ">0.50</span></div>
+          <input type="range" id="slQ" class="violet-sl" min="0.10" max="0.90" step="0.05" value="0.50" />
+        </div>
+      </div>
+
+      <div class="sec-hdr">
+        <span>Harmonic Sweep &amp; Prime Jumpers</span>
+        <span class="tag mono">72 PRIMES</span>
+      </div>
+      <div class="btn-grid">
+        <button class="btn sm gold" id="btnPrevPrime">← Prev Prime</button>
+        <button class="btn sm gold" id="btnNextPrime">Next Prime →</button>
+        <button class="btn sm primary" id="btnSweepAll">Sweep 1→360</button>
+        <button class="btn sm gold" id="btnSweepPrimes">Sweep Primes</button>
+        <button class="btn sm emerald" id="btnSweepDiv">Divisors of 360</button>
+        <button class="btn sm" id="btnStopSweep">Stop Sweep</button>
+      </div>
+
+      <div class="sec-hdr">
+        <span>Landmark Harmonics &amp; Prime Fractions</span>
+        <span class="tag mono">1/H</span>
+      </div>
+      <div class="btn-grid" id="harmonicQuickGrid"></div>
+
+      <div class="sec-hdr">
+        <span>Active Harmonic Fraction Spectrum</span>
+        <span class="tag mono" id="phiCountTag">φ(6) = 2</span>
+      </div>
+      <div class="kv-card wide" style="margin-bottom:6px;">
+        <div class="kv-k">Prime Factorization &amp; 360° Bezel Resonance</div>
+        <div class="kv-v mono cyan" id="harmFactorText">6 = 2 × 3 · Exact 60.00° Lobe Step (360 / 6)</div>
+      </div>
+      <div class="kv-card wide">
+        <div class="kv-k">Primitive Coprime Fractions p/H · gcd(p, H) = 1</div>
+        <div class="kv-v mono gold" id="harmCoprimeList" style="font-size:10.3px;line-height:1.45;">1/6, 5/6</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 4,444 TEXTBOOK ATLAS PRESETS -->
+    <div class="tab-pane" id="ltab-atlas">
+      <div class="sec-hdr">
+        <span>SVH 4,444-Clock Atlas (All 11 Classes)</span>
+        <span class="tag mono">VERIFIED</span>
+      </div>
+      <div class="preset-list" id="atlasList"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========================================================================
+     RIGHT FLOATING TELEMETRY & HYPERGEOMETRIC BRIDGE DRAWER
+     ======================================================================== -->
+<aside class="drawer right" id="rightDrawer">
+  <div class="drawer-tabs">
+    <button class="dtab active" data-rtab="calib">Calibration</button>
+    <button class="dtab" data-rtab="sidequest">Side Quest III</button>
+    <button class="dtab" data-rtab="hyper">Hypergeometric</button>
+  </div>
+
+  <div class="drawer-scroll">
+    <!-- RIGHT TAB 1: UNIVERSAL 7-STEP CALIBRATION -->
+    <div class="tab-pane active" id="rtab-calib">
+      <div class="sec-hdr">
+        <span>Universal 7-Step Calibration Telemetry</span>
+        <span class="tag mono" id="rtClassId">C01</span>
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-k">Asymptote A &amp; Pole p</div>
+          <div class="kv-v mono emerald" id="kvAsymPole">A = 1 · p = −2</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Residue K &amp; R_iso</div>
+          <div class="kv-v mono gold" id="kvResIso">K = 1 · R = 1.000</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Origin g(0) &amp; Slope g′(0)</div>
+          <div class="kv-v mono crimson" id="kvOrigin">3/2 · m = −1/4</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Concavity g″(0) &amp; Zone</div>
+          <div class="kv-v mono" id="kvConcav">+1/4 · Zone 1</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Origin Tangent Line T₀(x) &amp; Probe Tangent T_x₀(x)</div>
+          <div class="kv-v mono cyan" id="kvTangent">y = 3/2 − (1/4)x</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Clock Scale (M : kM)</div>
+          <div class="kv-v mono cyan" id="kvClockScale">12 : 72 (k = 6)</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Fine Ticks &amp; Step</div>
+          <div class="kv-v mono" id="kvTicks">48 ticks · 7.50°</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Flagship Origin Spoke &amp; Bezel-Barrier Tangent</div>
+          <div class="kv-v mono crimson" id="kvSpoke">3/2 : 9 (45.0°) · Orthogonal 90°</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Fractile F* / Normal z*</div>
+          <div class="kv-v mono emerald" id="kvFractile">0.6667 / +0.431</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Unrolling Line Re(w)</div>
+          <div class="kv-v mono violet" id="kvUnroll">Re(w) = 5/4</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Fixed Points g(z) = z &amp; Dynamical Species</div>
+          <div class="kv-v mono" id="kvFixed">1.30, −2.30 · Hyperbolic (Δ &gt; 0)</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">SVH Textbook Classification</div>
+          <div class="kv-v" id="kvClassName" style="font-size:10.6px;">Class 01 — Unit-Asymptote Positive-Residue (A = 1, K &gt; 0)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT TAB 2: PERPLEXITY SIDE QUESTS III GENERALIZED TO H -->
+    <div class="tab-pane" id="rtab-sidequest">
+      <div class="sec-hdr">
+        <span>Generalized Side Quests III · Harmonic H</span>
+        <span class="tag mono" id="sqHBadge">H = 6</span>
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv-card">
+          <div class="kv-k">First Separating Moment</div>
+          <div class="kv-v mono cyan" id="sqMoment">m = 6 (M_L=+1, M_S=−1)</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Vanishing Moments</div>
+          <div class="kv-v mono" id="sqVanish">m = 1 .. 5 all 0</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Outer Lobe Radius r_H</div>
+          <div class="kv-v mono emerald" id="sqRad">0.333333 (1/3)</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">Center Disk Radius</div>
+          <div class="kv-v mono gold" id="sqCenterRad">0.333333 (1/3)</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Prop. 2 Radial Moment E|Z_d|² (Depth d &amp; Limit)</div>
+          <div class="kv-v mono cyan" id="sqRadialMom">d=2: 0.423280423 · Lim: 0.428571429 (3/7)</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Prop. 2 Harmonic Moment E[Z_d^H]</div>
+          <div class="kv-v mono gold" id="sqHarmMom">d=2: 0.075353076 · Lim: 0.075353218 (48/637)</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Selected Spoke Test · T_H(θ) = cos(Hθ)</div>
+          <div class="kv-v mono crimson" id="sqSpokeTest">Spoke 2/12 · θ = 60.00° · cos(Hθ) = +1 (LOBE)</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Sec. 6 Quadratic Orbit z_{n+1} = z_n² + c (c = i·e^{−iθ})</div>
+          <div class="kv-v mono" id="sqQuadOrbit" style="font-size:10.3px;">c = 0.87 + 0.50i → Escapes</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">Prop. 3 Quantum Optical Witness W_H = ±q^{−H/2}</div>
+          <div class="kv-v mono violet" id="sqQuantum">Lobe: +8.00 · Seam: −8.00 · Bound |W| ≤ 1</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Side Quests III Principle:</strong> Reducing <span class="mono">h/(H·h) = 1/H</span> erases the direction. Only the <strong>H-th harmonic moment</strong> separates Lobes (<span class="mono">+1</span>) from Seams (<span class="mono">−1</span>) — while quadratic iteration <span class="mono">z² + c</span> breaks even antipodal seam symmetry (<span class="mono">3 o'clock +1</span> vs <span class="mono">9 o'clock −1</span>).
+      </div>
+    </div>
+
+    <!-- RIGHT TAB 3: HYPERGEOMETRIC SERIES BRIDGE (NEXT CHAPTER) -->
+    <div class="tab-pane" id="rtab-hyper">
+      <div class="sec-hdr">
+        <span>Chapter 3 Bridge · Hypergeometric Series</span>
+        <span class="tag mono">₁F₀ · ₂F₁ · ₃F₂</span>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-lbl">Exact Hypergeometric Form of Current g(x)</div>
+        <div class="formula-main mono" id="hypFormula">g(x) = 3/2 − (1/4)x · ₁F₀(1; −; −x/2)</div>
+        <div class="formula-sub mono" id="hypRadius">Radius of Convergence |x| &lt; |p| = 2.000</div>
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv-card wide">
+          <div class="kv-k">Series Coefficients b_n (n = 0..5)</div>
+          <div class="kv-v mono cyan" id="hypCoeffs" style="font-size:10.3px;">b₀=1.500, b₁=−0.250, b₂=+0.125, b₃=−0.063</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">H-Harmonic Roots-of-Unity Filter · n ≡ H (mod 2H)</div>
+          <div class="kv-v mono violet" id="hypSelectedExp">Surviving Exponents: 6, 18, 30, 42, 54, ...</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">g(x) Lobe Avg L_g(t)</div>
+          <div class="kv-v mono cyan" id="hypLg">1.507936508</div>
+        </div>
+        <div class="kv-card">
+          <div class="kv-k">g(x) Seam Avg S_g(t)</div>
+          <div class="kv-v mono gold" id="hypSg">1.492307692</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">g(x) Half-Difference (L_g − S_g)/2 at t = 0.5|p|</div>
+          <div class="kv-v mono violet" id="hypDiffG">+0.007814408</div>
+        </div>
+        <div class="kv-card wide">
+          <div class="kv-k">SVH Analytic Factor ₃F₂(2/3, 11/12, 17/12; 1, 1; t=1/2)</div>
+          <div class="kv-v mono emerald" id="hyp3F2" style="font-size:10.4px;">L=1.012807206 · S=0.987582755 · Δ=0.012612225</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Next Chapter Preview — "How to build hypergeometric series for every rational expression":</strong> Every rational function splits into partial fractions whose poles <span class="mono">1/(1 − x/p)^m</span> equal <span class="mono">₁F₀(m; −; x/p) = ₂F₁(m, 1; 1; x/p)</span>. Applying the <strong>H-Harmonic Argand Clock Filter</strong> lifts any rational expression into lacunary hypergeometric sub-series <span class="mono">b_H x^H · ₁F₀(1; −; (x/p)^{2H})</span> — connecting high-school fractions straight to NIST <span class="mono">pFq</span> motives.
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========================================================================
+     BOTTOM PLAYBACK, SPEED LEVER & CAMERA BAR
+     ======================================================================== -->
+<footer class="bottombar">
+  <button class="btn primary sm" id="btnPlay" title="Space">Pause</button>
+  <div class="speed-wrap">
+    <span class="hint-chip mono">Speed</span>
+    <input type="range" id="slSpeed" min="-100" max="300" step="5" value="100" />
+    <span class="hint-chip mono" id="valSpeed" style="min-width:38px;color:var(--accent);">+100%</span>
+  </div>
+  <button class="btn sm" id="btnCamIso" title="3D Isometric Angle">3D Iso</button>
+  <button class="btn sm" id="btnCamTop" title="Top-Down Argand Dial">Top Dial</button>
+  <button class="btn sm" id="btnCamSide" title="Side Harmonic Wave Elevation">Side Wave</button>
+  <button class="btn sm" id="btnCamReset" title="Reset Camera (R)">Reset</button>
+  <span class="hint-chip mono">Drag: Orbit · Wheel: Zoom · Shift+Drag: Pan · Keys 1–5, P, [, ], H, Space</span>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==========================================================================
+     1. EXACT ARITHMETIC, PRIMES <= 360, DIVISORS OF 360 & ACKLAM NORMAL INV
+     ========================================================================== */
+  function gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b !== 0) { const t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+  function lcm(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    if (!a || !b) return 1;
+    return (a / gcd(a, b)) * b;
+  }
+  function mkRat(n, d = 1) {
+    if (d === 0) return { n: Math.sign(n) || 1, d: 0 };
+    if (n === 0) return { n: 0, d: 1 };
+    const sign = d < 0 ? -1 : 1;
+    n = Math.round(n) * sign;
+    d = Math.round(Math.abs(d));
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function ratVal(r) { return r.d === 0 ? Infinity : r.n / r.d; }
+  function fmtRat(r) {
+    if (r.d === 0) return '∞';
+    if (r.n === 0) return '0';
+    const neg = r.n < 0 ? '−' : '';
+    const an = Math.abs(r.n);
+    return r.d === 1 ? `${neg}${an}` : `${neg}${an}/${r.d}`;
+  }
+  function fmtRatParen(r) {
+    if (r.d === 0) return '∞';
+    if (r.d === 1) return fmtRat(r);
+    return `(${fmtRat(r)})`;
+  }
+  function fmtNum(v, dec = 3) {
+    if (!Number.isFinite(v)) return '∞';
+    const s = Math.abs(v) < 1e-12 ? 0 : v;
+    return s < 0 ? '−' + Math.abs(s).toFixed(dec) : s.toFixed(dec);
+  }
+  function fmtSigned(v, dec = 3) {
+    if (!Number.isFinite(v)) return '∞';
+    const s = Math.abs(v) < 1e-12 ? 0 : v;
+    return (s >= 0 ? '+' : '−') + Math.abs(s).toFixed(dec);
+  }
+  function fmtPoly(a, b, c) {
+    const terms = [];
+    if (a !== 0) terms.push(a === 1 ? 'x²' : (a === -1 ? '−x²' : `${a < 0 ? '−' + Math.abs(a) : a}x²`));
+    if (b !== 0) {
+      const mag = Math.abs(b) === 1 ? 'x' : `${Math.abs(b)}x`;
+      if (!terms.length) terms.push(b < 0 ? `−${mag}` : mag);
+      else terms.push(b > 0 ? ` + ${mag}` : ` − ${mag}`);
+    }
+    if (c !== 0) {
+      const mag = `${Math.abs(c)}`;
+      if (!terms.length) terms.push(c < 0 ? `−${mag}` : mag);
+      else terms.push(c > 0 ? ` + ${mag}` : ` − ${mag}`);
+    }
+    return terms.length ? terms.join('') : '0';
+  }
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    if (n === 2 || n === 3) return true;
+    if (n % 2 === 0 || n % 3 === 0) return false;
+    for (let i = 5; i * i <= n; i += 6) {
+      if (n % i === 0 || n % (i + 2) === 0) return false;
+    }
+    return true;
+  }
+
+  const PRIMES_360 = [];
+  const DIVISORS_360 = [];
+  for (let i = 1; i <= 360; i++) {
+    if (isPrime(i)) PRIMES_360.push(i);
+    if (360 % i === 0) DIVISORS_360.push(i);
+  }
+
+  function factorizeStr(n) {
+    if (n === 1) return '1 (unit)';
+    if (isPrime(n)) return `${n} (prime)`;
+    let x = n;
+    const parts = [];
+    for (let p = 2; p * p <= x; p++) {
+      let e = 0;
+      while (x % p === 0) { x /= p; e++; }
+      if (e > 0) parts.push(e === 1 ? `${p}` : `${p}^${e}`);
+    }
+    if (x > 1) parts.push(`${x}`);
+    return parts.join(' × ');
+  }
+
+  function coprimesOf(H) {
+    const out = [];
+    for (let p = 1; p <= H; p++) {
+      if (gcd(p, H) === 1) out.push(p);
+    }
+    return out;
+  }
+
+  /* Acklam high-accuracy inverse standard Normal CDF Phi_norm^{-1}(p) */
+  function normInv(p) {
+    if (p <= 0) return -Infinity;
+    if (p >= 1) return Infinity;
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239];
+    const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+    const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+    const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    const plow = 0.02425, phigh = 1 - plow;
+    if (p < plow) {
+      const q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+    } else if (p <= phigh) {
+      const q = p - 0.5, r = q * q;
+      return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+    } else {
+      const q = Math.sqrt(-2 * Math.log(1 - p));
+      return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+    }
+  }
+
+  /* Precompute SVH 3F2(2/3, 11/12, 17/12; 1, 1; t) coefficients up to m = 420
+     Side Quests III Eq. (8): b_0 = 1, b_m / b_{m-1} = 1 - 7/(48 m^2) + 5/(432 m^3) */
+  const SVH_3F2_B = new Float64Array(421);
+  SVH_3F2_B[0] = 1.0;
+  for (let m = 1; m <= 420; m++) {
+    const ratio = 1.0 - 7.0 / (48.0 * m * m) + 5.0 / (432.0 * m * m * m);
+    SVH_3F2_B[m] = SVH_3F2_B[m - 1] * ratio;
+  }
+
+  /* ==========================================================================
+     2. VERIFIED 4,444-CLOCK ATLAS PRESETS (ALL 11 TEXTBOOK CLASSIFICATIONS)
+     ========================================================================== */
+  const ATLAS_PRESETS = [
+    { id: 'CLK-0001', cls: 'C01', title: 'Side Quests III · 1/6 Classic Flagship', sub: '1 + 1/(x + 2) · 12:72 · 48T', a: 1, b: 3, c: 1, d: 2, r: 3, H: 6 },
+    { id: 'CLK-0002', cls: 'C01', title: 'Ch.1 Worked · 1/5 Flagship', sub: '1 + 2/(x + 1) · 12:60 · 72T', a: 1, b: 3, c: 1, d: 1, r: 5, H: 5 },
+    { id: 'CLK-0110', cls: 'C01', title: 'Gentlest Slope & Peak F* (0.909)', sub: '1 + 1/(x + 10) · 12:120 · 120T', a: 1, b: 11, c: 1, d: 10, r: 1, H: 10 },
+    { id: 'CLK-0405', cls: 'C02', title: 'Canonical Newsvendor Fractile', sub: 'x/(x + 1) = 1 − 1/(x + 1) · Parabolic Δ=0', a: 1, b: 0, c: 1, d: 1, r: 1, H: 4 },
+    { id: 'CLK-0809', cls: 'C03', title: 'Multi-Asymptote Floor (A = 2)', sub: '2 + 1/(x + 1) · 12:48 · 24T', a: 2, b: 3, c: 1, d: 1, r: 1, H: 4 },
+    { id: 'CLK-1213', cls: 'C04', title: 'Golden Ratio φ Saturation Ceiling', sub: '2 − 1/(x + 1) · Fixed Pt φ ≈ 1.618', a: 2, b: 1, c: 1, d: 1, r: 1, H: 5 },
+    { id: 'CLK-1233', cls: 'C04', title: 'Eisenstein 6th Roots of Unity', sub: '2 − 3/(x + 1) · z = (1 ± i√3)/2', a: 2, b: -1, c: 1, d: 1, r: 1, H: 6 },
+    { id: 'CLK-1751', cls: 'C05', title: 'Positive-Pole Mirror Concavity', sub: '1 − 1/(x − 2) · 12:96 · Elliptic', a: 1, b: -3, c: 1, d: -2, r: 4, H: 8 },
+    { id: 'CLK-2021', cls: 'C06', title: 'Euler e^x [1/1] Padé · Re(w) = 0', sub: '(2 + x)/(2 − x) · Matches e^x through y″', a: -1, b: -2, c: 1, d: -2, r: 1, H: 2 },
+    { id: 'CLK-2022', cls: 'C06', title: 'Cayley Circle Map · Fixed ±i', sub: '(1 + x)/(1 − x) · Maps iℝ → |w| = 1', a: -1, b: -1, c: 1, d: -1, r: 2, H: 4 },
+    { id: 'CLK-2069', cls: 'C06', title: 'Largest Isometric Ring (√32)', sub: '−1 − 32/(x − 16) · Re(w) = 0', a: -1, b: -16, c: 1, d: -16, r: 1, H: 16 },
+    { id: 'CLK-2425', cls: 'C07', title: 'Fractional-Pole Non-Monic (c = 2)', sub: '1/2 + 1/[2(2x + 1)] · 72T', a: 1, b: 1, c: 2, d: 1, r: 1, H: 6 },
+    { id: 'CLK-2829', cls: 'C08', title: 'Proper Zero-Asymptote Reciprocal', sub: '1/(x + 1) · Const Triangle Area 2|K|', a: 0, b: 1, c: 1, d: 1, r: 1, H: 4 },
+    { id: 'CLK-3174', cls: 'C08', title: 'Smallest Isometric Ring (1/√6)', sub: '1/(6x + 1) · Non-monic c = 6', a: 0, b: 1, c: 6, d: 1, r: 1, H: 6 },
+    { id: 'CLK-3233', cls: 'C09', title: 'Negative Reflection (CCW Wrap)', sub: '−1 − 4/(x + 1) · 210° Spoke', a: -1, b: -5, c: 1, d: 1, r: 1, H: 4 },
+    { id: 'CLK-3637', cls: 'C10', title: 'Silver Ratio 1 + √2 Cobweb', sub: '3 − 2/(x + 1) · 12:24 · 72T', a: 3, b: 1, c: 1, d: 1, r: 2, H: 7 },
+    { id: 'CLK-3854', cls: 'C10', title: 'Ultra-Rare 288-Tick Giant (1/3)', sub: '1/3 + 44/[3(3x + 1)] · 24:120 · 288T', a: 1, b: 15, c: 3, d: 1, r: 5, H: 12 },
+    { id: 'CLK-4041', cls: 'C11', title: 'Exact Period-2 Involution g(g)=z', sub: '1/2 + 3/[2(2x − 1)] · Trace a+d=0', a: 1, b: 1, c: 2, d: -1, r: -1, H: 2 },
+    { id: 'CLK-4421', cls: 'C11', title: 'Extreme Curvature g″(0) = −516', sub: '1/6 + 43/[6(6x − 1)] · 12:48 · 72T', a: 1, b: 7, c: 6, d: -1, r: -1, H: 6 },
+    { id: 'CLK-4444', cls: 'C11', title: 'Atlas Finale CLK-4444 Involution', sub: '1/2 + 17/[2(2x − 1)] · 12:48', a: 1, b: 8, c: 2, d: -1, r: -4, H: 11 }
+  ];
+
+  const QUICK_HARMONICS = [1, 2, 3, 5, 6, 7, 11, 12, 13, 17, 19, 24, 29, 36, 37, 60, 72, 97, 120, 180, 257, 359, 360];
+
+  /* ==========================================================================
+     3. APPLICATION STATE
+     ========================================================================== */
+  const state = {
+    mode: 0, // 0: 3D Clock, 1: 360 Tower, 2: Plane Phi, 3: Hypergeometric, 4: Split Deck
+    lightTheme: false,
+    playing: true,
+    speed: 100, // -100 .. +300 (%)
+    time: 0,
+    // Rational terms g(x) = (ax + b)/(cx + d), hole (x - r), perturbation eps
+    a: 1, b: 3, c: 1, d: 2, r: 3,
+    x0: 0,
+    epsRe: 0, epsIm: 0,
+    // Harmonic engine (Side Quests III generalized 1..360)
+    H: 6,
+    spokeIdx: 2, // 1 .. 2H (even = lobe, odd = seam)
+    depth: 2,    // recursive circle packing depth 1..4
+    qSqueeze: 0.50,
+    syncHFromK: false,
+    sweepMode: 'off', // 'off' | 'all' | 'primes' | 'divisors'
+    sweepAccum: 0,
+    activePresetId: 'CLK-0001',
+    // Visual layer toggles
+    showLobes: true,
+    showWave: true,
+    showGears: true,
+    showPrimes: true,
+    showTangents: true,
+    showBezel360: true,
+    showPhiGrid: true,
+    autoOrbit: false,
+    // 3D Orbit Camera
+    cam: { yaw: 0.48, pitch: 0.62, dist: 5.8, panX: 0, panY: 0, targetYaw: 0.48, targetPitch: 0.62, targetDist: 5.8 }
+  };
+
+  /* ==========================================================================
+     4. LIVE MATHEMATICAL CALIBRATION ENGINE
+     ========================================================================== */
+  function computeMath() {
+    const a = state.a, b = state.b, c = Math.max(1, state.c);
+    const d = state.d === 0 ? 1 : state.d;
+    const r = state.r;
+    const det = a * d - b * c;
+    const degenerate = det === 0;
+    const holeHitsPole = (c * r + d) === 0;
+
+    // Unreduced quadratic coefficients: (x - r)(ax + b) / (x - r)(cx + d)
+    const n2 = a, n1 = b - a * r, n0 = -b * r;
+    const d2 = c, d1 = d - c * r, d0 = -d * r;
+
+    const asym = mkRat(a, c);
+    const pole = mkRat(-d, c);
+    const kRes = mkRat(b * c - a * d, c * c); // K in A + K/(x - p)
+    const g0   = mkRat(b, d);
+    const gp0  = mkRat(a * d - b * c, d * d);
+    const gpp0 = mkRat(-2 * c * (a * d - b * c), d * d * d);
+    const yHole = holeHitsPole ? { n: 1, d: 0 } : mkRat(a * r + b, c * r + d);
+
+    const asymV = ratVal(asym), poleV = ratVal(pole), kResV = ratVal(kRes);
+    const g0V = ratVal(g0), gp0V = ratVal(gp0), gpp0V = ratVal(gpp0);
+    const rIso = Math.sqrt(Math.abs(kResV));
+
+    // Unrolling line Re(w) = A - K/(2p) = A + K/(-2p)
+    const unrollNum = a * (-2 * d) + (b * c - a * d);
+    // Double-check exact: A - K/(2p) = a/c - ((bc-ad)/c^2) / (-2d/c) = a/c + (bc-ad)/(2cd) = (2ad + bc - ad)/(2cd) = (ad + bc)/(2cd)
+    const unrollRe = mkRat(a * d + b * c, 2 * c * d);
+    const unrollV = ratVal(unrollRe);
+
+    // Universal 7-Step Clock Calibration (exact match to generate_appendix_4444.rb)
+    const cDenAbs = Math.abs(d0);
+    const denG0 = g0.d || 1;
+    let kMult;
+    if (cDenAbs >= 2 && cDenAbs <= 12 && (cDenAbs % denG0 === 0)) {
+      kMult = cDenAbs;
+    } else if (Math.abs(d) >= 2 && Math.abs(d) <= 12 && (Math.abs(d) % denG0 === 0)) {
+      kMult = Math.abs(d);
+    } else {
+      let m = denG0;
+      while (m < 4) m *= 2;
+      kMult = m;
+    }
+
+    const outerM = Math.abs(g0V) >= 12 ? 24 : 12;
+    const innerN = outerM * kMult;
+    const innerG0 = Math.round(g0V * kMult);
+
+    const dens = [g0.d || 1, asym.d || 1];
+    if (!holeHitsPole && yHole.d > 0 && yHole.d <= 4) dens.push(yHole.d);
+    if (gp0.d > 0 && gp0.d <= 4) dens.push(gp0.d);
+    let dTick = dens.reduce((acc, v) => lcm(acc, v), 1);
+    if (dTick === 1) dTick = 4;
+    if (dTick === 3) dTick = 6;
+    if (dTick > 12) dTick = (dTick % 3 === 0) ? 12 : ((dTick % 5 === 0) ? 10 : 8);
+
+    const totalTicks = outerM * dTick;
+    const degPerTick = 360.0 / totalTicks;
+    const originDeg = (((360.0 / outerM) * g0V) % 360 + 360) % 360;
+    const asymDeg   = (((360.0 / outerM) * asymV) % 360 + 360) % 360;
+    const holeDeg   = holeHitsPole ? 0 : (((360.0 / outerM) * ratVal(yHole)) % 360 + 360) % 360;
+
+    // Origin Zoom Zone
+    const absSlope0 = Math.abs(gp0V);
+    const originZone = Math.abs(absSlope0 - 1) < 1e-9 ? 'Zone 2 (Isometric 1×)'
+                     : (absSlope0 < 1 ? 'Zone 1 (Shrink)' : 'Zone 3 (Blow-Up)');
+
+    // Auto-detect SVH Classification (C01..C11)
+    let clsId = 'C01', clsName = 'Class 01 — Unit-Asymptote Positive-Residue (A = 1, K > 0)';
+    if (a + d === 0 && !degenerate) {
+      clsId = 'C11'; clsName = 'Class 11 — Exact Period-2 Involution (a + d = 0, g(g(z)) = z)';
+    } else if (a === 0) {
+      clsId = 'C08'; clsName = 'Class 08 — Proper Zero-Asymptote Reciprocal (A = 0)';
+    } else if (c > 1 && gcd(c, Math.abs(d)) === 1) {
+      clsId = 'C07'; clsName = 'Class 07 — Fractional-Pole Non-Monic Clocks (c > 1)';
+    } else if (a < 0 && d < 0 && a * d + b * c === 0) {
+      clsId = 'C06'; clsName = 'Class 06 — Euler e [1/1] Padé / Cayley Circle (Re(w) = 0)';
+    } else if (a < 0 && d > 0) {
+      clsId = 'C09'; clsName = 'Class 09 — Negative-Asymptote Inverted Reflection (A < 0)';
+    } else if (poleV > 0) {
+      clsId = 'C05'; clsName = 'Class 05 — Positive-Pole Mirror Concavity (z_pole > 0)';
+    } else if (a === d && b > 0 && c === 1) {
+      clsId = 'C10'; clsName = 'Class 10 — Metallic-Ratio & √N Fixed-Point Cobweb';
+    } else if (asymV === 1 && kResV < 0) {
+      clsId = 'C02'; clsName = 'Class 02 — Newsvendor Critical-Fractile Clocks (A = 1, K < 0)';
+    } else if (asymV > 1 && kResV > 0) {
+      clsId = 'C03'; clsName = 'Class 03 — Multi-Asymptote Positive-Floor Clocks (A ≥ 2, K > 0)';
+    } else if (asymV > 1 && kResV < 0) {
+      clsId = 'C04'; clsName = 'Class 04 — Saturation Ceiling & Kinetics Clocks (A ≥ 2, K < 0)';
+    } else if (asymV < 0) {
+      clsId = 'C09'; clsName = 'Class 09 — Negative-Asymptote Inverted Reflection (A < 0)';
+    }
+
+    // Critical Fractile F* & Normal z*
+    let fStar;
+    if (clsId === 'C02' && (c + d) !== 0 && (a + b) / (c + d) > 0 && (a + b) / (c + d) < 1) {
+      fStar = (a + b) / (c + d);
+    } else {
+      const denom = Math.abs(poleV) + Math.abs(kResV);
+      fStar = denom > 0 ? Math.abs(poleV) / denom : 0.5;
+    }
+    const zStar = normInv(Math.min(0.999999, Math.max(0.000001, fStar)));
+
+    // Fixed points of g(z) = z: c z^2 + (d - a) z - b = 0
+    const qa = c, qb = d - a, qc = -b;
+    const disc = qb * qb - 4 * qa * qc;
+    let fixedType = 'Hyperbolic', fixedStr = '', fixedPts = [];
+    if (Math.abs(disc) < 1e-10) {
+      const fp = -qb / (2 * qa);
+      fixedType = 'Parabolic (Δ = 0)';
+      fixedStr = `${fmtNum(fp, 2)} (dbl)`;
+      fixedPts = [{ re: fp, im: 0 }];
+    } else if (disc > 0) {
+      const s = Math.sqrt(disc);
+      const r1 = (-qb + s) / (2 * qa), r2 = (-qb - s) / (2 * qa);
+      fixedType = 'Hyperbolic (Δ > 0)';
+      fixedStr = `${fmtNum(r1, 2)}, ${fmtNum(r2, 2)}`;
+      fixedPts = [{ re: r1, im: 0 }, { re: r2, im: 0 }];
+    } else {
+      const re = -qb / (2 * qa), im = Math.sqrt(-disc) / (2 * qa);
+      fixedType = 'Elliptic (Δ < 0)';
+      fixedStr = `${fmtNum(re, 2)} ± ${fmtNum(im, 2)}i`;
+      fixedPts = [{ re, im }, { re, im: -im }];
+    }
+
+    // Live probe x0 evaluation
+    const x0 = state.x0;
+    const x0AtPole = Math.abs(x0 - poleV) < 0.03;
+    const gx0 = x0AtPole ? Infinity : asymV + kResV / (x0 - poleV);
+    const gpx0 = x0AtPole ? Infinity : -kResV / ((x0 - poleV) * (x0 - poleV));
+    const probeDeg = x0AtPole ? 0 : (((360.0 / outerM) * gx0) % 360 + 360) % 360;
+
+    // Mixed form string
+    const linStr = (c === 1 ? 'x' : `${c}x`) + (d > 0 ? ` + ${d}` : ` − ${Math.abs(d)}`);
+    const rNum = b * c - a * d;
+    const gFac = gcd(Math.abs(rNum), c);
+    const pNum = rNum / gFac, pDen = c / gFac;
+    const denPart = pDen === 1 ? `(${linStr})` : `[${pDen}(${linStr})]`;
+    let mixedStr;
+    if (degenerate) {
+      mixedStr = `Constant ${fmtRat(asym)} (degenerate: ad = bc)`;
+    } else if (asym.n === 0) {
+      mixedStr = `${pNum < 0 ? '−' : ''}${Math.abs(pNum)}/${denPart}`;
+    } else {
+      mixedStr = `${fmtRat(asym)} ${pNum >= 0 ? '+' : '−'} ${Math.abs(pNum)}/${denPart}`;
+    }
+
+    const unredStr = `(${fmtPoly(n2, n1, n0)}) / (${fmtPoly(d2, d1, d0)})`;
+    const tan0Str = `y = ${fmtRat(g0)} ${gp0.n >= 0 ? '+' : '−'} ${Math.abs(gp0.n) === 1 && gp0.d === 1 ? '' : fmtRatParen(mkRat(Math.abs(gp0.n), gp0.d))}x`;
+
+    // Sync Harmonic H if coupled
+    if (state.syncHFromK) {
+      const targetH = Math.max(1, Math.min(360, kMult));
+      if (state.H !== targetH) {
+        state.H = targetH;
+        if (state.spokeIdx > 2 * state.H) state.spokeIdx = Math.min(2, 2 * state.H);
+      }
+    }
+
+    // Harmonic H & Side Quests III Generalized Quantities
+    const H = state.H;
+    const HPrime = isPrime(H);
+    const HDiv360 = (360 % H === 0);
+    const spoke = Math.max(1, Math.min(2 * H, state.spokeIdx));
+    const spokeIsLobe = (spoke % 2 === 0);
+    const spokeAngleDeg = ((spoke / (2 * H)) * 360) % 360;
+    const spokeAngleRad = (Math.PI * spoke) / H;
+    const spokeCosH = spokeIsLobe ? 1 : -1; // exact cos(H * pi * spoke / H) = cos(pi * spoke) = (-1)^spoke
+    const spokeFrac = mkRat(spoke, 2 * H);
+    const spokeLobeNum = spoke / 2;
+
+    // Generalized Circle Packing Geometry for Harmonic H
+    let rLobe, rhoLobe, rCenter;
+    if (H === 1) {
+      rLobe = 0.5; rhoLobe = 0.5; rCenter = 0.0;
+    } else if (H === 2) {
+      rLobe = 0.5; rhoLobe = 0.5; rCenter = 0.0;
+    } else {
+      const s = Math.sin(Math.PI / H);
+      rLobe = s / (1 + s);
+      rhoLobe = 1 / (1 + s);
+      rCenter = (1 - s) / (1 + s);
+    }
+
+    // Generalized Prop. 2 Moments for Depth d
+    const depth = state.depth;
+    let eRad2, eRad2Lim, eZH, eZHLim;
+    if (H === 1) {
+      eRad2 = 0.5 * 0.25 * (1 - Math.pow(0.25, depth)) / 0.75;
+      eRad2Lim = 1 / 6;
+      eZH = 0.5 * 0.5 * (1 - Math.pow(0.5, depth)) / 0.5;
+      eZHLim = 0.5;
+    } else {
+      const pWeight = H / (H + 1);
+      const r2 = rLobe * rLobe;
+      eRad2Lim = pWeight * (rhoLobe * rhoLobe) / (1 - r2);
+      eRad2 = eRad2Lim * (1 - Math.pow(r2, depth));
+      const rH = Math.pow(rLobe, H);
+      const rhoH = Math.pow(rhoLobe, H);
+      eZHLim = pWeight * rhoH / (1 - rH);
+      eZH = eZHLim * (1 - Math.pow(rH, depth));
+    }
+
+    // Section 6 Quadratic Iteration z_{n+1} = z_n^2 + c at conventional Argand z = i * e^{-i*theta} = sin(theta) + i cos(theta)
+    const cRe = Math.sin(spokeAngleRad);
+    const cIm = Math.cos(spokeAngleRad);
+    let zr = 0, zi = 0, escaped = false, escStep = -1;
+    const qOrbit = [{ re: 0, im: 0 }];
+    for (let it = 1; it <= 32; it++) {
+      const nr = zr * zr - zi * zi + cRe;
+      const ni = 2 * zr * zi + cIm;
+      zr = nr; zi = ni;
+      if (it <= 6) qOrbit.push({ re: zr, im: zi });
+      if (zr * zr + zi * zi > 16) { escaped = true; escStep = it; break; }
+    }
+
+    // Prop. 3 Quantum Optical Entanglement Witness W_H = ± q^{-H/2}
+    const q = state.qSqueeze;
+    const log10W = -(H / 2) * Math.log10(q);
+    let wMagStr;
+    if (log10W < 6) {
+      wMagStr = Math.pow(10, log10W).toFixed(2);
+    } else {
+      const exp = Math.floor(log10W);
+      const mant = Math.pow(10, log10W - exp);
+      wMagStr = `${mant.toFixed(2)}×10^${exp}`;
+    }
+
+    // Section 4 & Chapter 3 Bridge: Hypergeometric Series & Roots-of-Unity Filter
+    // g(x) = g(0) + g'(0) x * 1F0(1; -; x/p), |x| < |p|
+    const evalRatio = 0.5; // t = 0.5 * |p| so |t/p| = 0.5 < 1
+    const uSign = poleV < 0 ? -1 : 1; // t/p = 0.5 * |p| / p = 0.5 * sign(p)
+    const uVal = evalRatio * uSign;
+    // Direct exact harmonic averages for g(x) = A - (K/p) * 1/(1 - u):
+    // L_g(t) = A - (K/p) / (1 - u^H),  S_g(t) = A - (K/p) / (1 + u^H)
+    // Half-difference = -(K/p) * u^H / (1 - u^{2H})
+    const uH = Math.pow(uVal, H);
+    const u2H = uH * uH;
+    const factorKP = poleV !== 0 ? (-kResV / poleV) : 0;
+    const Lg = asymV + factorKP / (1 - uH);
+    const Sg = asymV + factorKP / (1 + uH);
+    const diffG = factorKP * uH / (1 - u2H);
+
+    // Exact SVH 3F2(2/3, 11/12, 17/12; 1, 1; t = 0.5) roots-of-unity filter
+    let L3F2 = SVH_3F2_B[0], S3F2 = SVH_3F2_B[0], diff3F2 = 0;
+    for (let m = 1; m * H <= 420; m++) {
+      const idx = m * H;
+      const term = SVH_3F2_B[idx] * Math.pow(0.5, idx);
+      L3F2 += term;
+      S3F2 += (m % 2 === 0 ? term : -term);
+      if (m % 2 === 1) diff3F2 += term;
+    }
+
+    // First 6 Maclaurin coefficients b_n of g(x)
+    const coeffs = [g0V];
+    for (let n = 1; n <= 24; n++) {
+      coeffs.push(poleV !== 0 ? (-kResV / Math.pow(poleV, n + 1)) : 0);
+    }
+
+    return {
+      a, b, c, d, r, det, degenerate, holeHitsPole,
+      n2, n1, n0, d2, d1, d0,
+      asym, pole, kRes, g0, gp0, gpp0, yHole,
+      asymV, poleV, kResV, g0V, gp0V, gpp0V, rIso,
+      unrollRe, unrollV,
+      kMult, outerM, innerN, innerG0, dTick, totalTicks, degPerTick,
+      originDeg, asymDeg, holeDeg, originZone,
+      clsId, clsName, fStar, zStar,
+      disc, fixedType, fixedStr, fixedPts,
+      x0, x0AtPole, gx0, gpx0, probeDeg,
+      mixedStr, unredStr, tan0Str,
+      H, HPrime, HDiv360, spoke, spokeIsLobe, spokeAngleDeg, spokeAngleRad, spokeCosH, spokeFrac, spokeLobeNum,
+      rLobe, rhoLobe, rCenter, depth, eRad2, eRad2Lim, eZH, eZHLim,
+      cRe, cIm, escaped, escStep, qOrbit,
+      q, wMagStr, log10W,
+      Lg, Sg, diffG, L3F2, S3F2, diff3F2, coeffs
+    };
+  }
+
+  /* ==========================================================================
+     5. 3D SOFTWARE ENGINE (PEARLESCENT SHADING, DEPTH SORTING, ZERO CDN)
+     ========================================================================== */
+  const canvas = document.getElementById('viewport');
+  const ctx = canvas.getContext('2d');
+  let W = window.innerWidth, Hpx = window.innerHeight, DPR = Math.min(2, window.devicePixelRatio || 1);
+
+  function resize() {
+    W = window.innerWidth;
+    Hpx = window.innerHeight;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(Hpx * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = Hpx + 'px';
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let activePane = { left: 0, top: 50, right: W, bottom: Hpx, cx: W * 0.5, cy: (Hpx + 50) * 0.5, vw: W, vh: Hpx - 50 };
+
+  function setPane(left, top, right, bottom) {
+    activePane = { left, top, right, bottom, cx: (left + right) * 0.5, cy: (top + bottom) * 0.5, vw: right - left, vh: bottom - top };
+  }
+
+  function project(x, y, z) {
+    // World coordinates: X = East (+Re), Y = North (+Im / 12 o'clock), Z = Up (+Elevation)
+    const cy = Math.cos(state.cam.yaw), sy = Math.sin(state.cam.yaw);
+    const cp = Math.cos(state.cam.pitch), sp = Math.sin(state.cam.pitch);
+    // Rotate around Z (yaw), then tilt X (pitch) so Z points up on screen
+    const rx = x * cy - y * sy;
+    const ry = x * sy + y * cy;
+    const rz = z;
+    // Camera pitch: pitch = 0 -> looking from side (+Y horizontal), pitch = pi/2 -> top-down looking down -Z
+    const sx = rx;
+    const syCam = rz * Math.cos(state.cam.pitch) + ry * Math.sin(state.cam.pitch);
+    const szCam = -rz * Math.sin(state.cam.pitch) + ry * Math.cos(state.cam.pitch);
+    const depth = state.cam.dist - szCam;
+    if (depth < 0.4) return null;
+    const fov = Math.min(activePane.vw * 0.95, activePane.vh * 0.95) * 1.06;
+    const s = fov / depth;
+    return {
+      x: activePane.cx + state.cam.panX + sx * s,
+      y: activePane.cy + state.cam.panY - syCam * s,
+      z: depth,
+      s
+    };
+  }
+
+  function pal() {
+    return state.lightTheme ? {
+      bg0: '#f5f8fc', bg1: '#dde7f5',
+      grid: 'rgba(15, 23, 42, 0.09)',
+      gridStrong: 'rgba(15, 23, 42, 0.24)',
+      text: '#0f172a', muted: '#475569',
+      badgeBg: 'rgba(255, 255, 255, 0.94)',
+      cyan: '#0369a1', cyanSoft: 'rgba(2, 132, 199, 0.22)',
+      gold: '#b45309', goldSoft: 'rgba(180, 83, 9, 0.24)',
+      crimson: '#be123c', crimsonSoft: 'rgba(225, 29, 72, 0.20)',
+      emerald: '#047857', emeraldSoft: 'rgba(5, 150, 105, 0.20)',
+      violet: '#6d28d9', violetSoft: 'rgba(124, 58, 237, 0.22)',
+      pearlCore: '#ffffff', pearlEdge: '#0284c7',
+      ringFace: 'rgba(255, 255, 255, 0.62)',
+      bezelStroke: 'rgba(15, 23, 42, 0.30)'
+    } : {
+      bg0: '#040710', bg1: '#0c162d',
+      grid: 'rgba(148, 190, 235, 0.10)',
+      gridStrong: 'rgba(148, 190, 235, 0.28)',
+      text: '#f1f6fd', muted: '#8ea3c2',
+      badgeBg: 'rgba(6, 10, 22, 0.88)',
+      cyan: '#38bdf8', cyanSoft: 'rgba(56, 189, 248, 0.22)',
+      gold: '#f59e0b', goldSoft: 'rgba(245, 158, 11, 0.24)',
+      crimson: '#fb7185', crimsonSoft: 'rgba(251, 113, 133, 0.22)',
+      emerald: '#34d399', emeraldSoft: 'rgba(52, 211, 153, 0.22)',
+      violet: '#a78bfa', violetSoft: 'rgba(167, 139, 250, 0.22)',
+      pearlCore: '#e8f6ff', pearlEdge: '#38bdf8',
+      ringFace: 'rgba(16, 26, 48, 0.52)',
+      bezelStroke: 'rgba(180, 218, 255, 0.30)'
+    };
+  }
+
+  function drawLine3D(a, b, stroke, width = 1.2, dash = null) {
+    const p1 = project(a[0], a[1], a[2]);
+    const p2 = project(b[0], b[1], b[2]);
+    if (!p1 || !p2) return;
+    ctx.save();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPolyline3D(pts, stroke, width = 1.4, close = false, fill = null, dash = null) {
+    const proj = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = project(pts[i][0], pts[i][1], pts[i][2]);
+      if (p) proj.push(p);
+    }
+    if (proj.length < 2) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(proj[0].x, proj[0].y);
+    for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].x, proj[i].y);
+    if (close) ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      if (dash) ctx.setLineDash(dash);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawCircle3D(cx, cy, cz, radius, segments, stroke, width = 1.3, fill = null, dash = null) {
+    const pts = [];
+    for (let i = 0; i < segments; i++) {
+      const th = (i / segments) * Math.PI * 2;
+      pts.push([cx + Math.cos(th) * radius, cy + Math.sin(th) * radius, cz]);
+    }
+    drawPolyline3D(pts, stroke, width, true, fill, dash);
+  }
+
+  function drawPearlSphere3D(pos, worldR, colorHex, glow = null) {
+    const p = project(pos[0], pos[1], pos[2]);
+    if (!p) return;
+    const pr = Math.max(2.0, worldR * p.s);
+    ctx.save();
+    if (glow) {
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = Math.min(20, pr * 1.4);
+    }
+    const grad = ctx.createRadialGradient(p.x - pr * 0.34, p.y - pr * 0.34, pr * 0.08, p.x, p.y, pr);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.35, colorHex);
+    grad.addColorStop(1, state.lightTheme ? 'rgba(15,23,42,0.45)' : 'rgba(4,8,20,0.85)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, pr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLabel3D(pos, text, color, size = 10, align = 'center') {
+    const p = project(pos[0], pos[1], pos[2]);
+    if (!p) return;
+    ctx.save();
+    ctx.font = `700 ${size}px "SF Mono", ui-monospace, Menlo, monospace`;
+    const tw = ctx.measureText(text).width;
+    const padX = 4.5, h = size + 5;
+    let bx = p.x - tw * 0.5 - padX;
+    if (align === 'left') bx = p.x - padX;
+    if (align === 'right') bx = p.x - tw - padX;
+    // Clamp lightly inside pane
+    bx = Math.max(activePane.left + 4, Math.min(activePane.right - tw - padX * 2 - 4, bx));
+    const by = Math.max(activePane.top + 8, Math.min(activePane.bottom - h - 8, p.y - h * 0.5));
+    ctx.fillStyle = pal().badgeBg;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, tw + padX * 2, h, 4.5);
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + padX, by + h * 0.5 + 0.5);
+    ctx.restore();
+  }
+
+  /* Clock angle theta clockwise from 12 o'clock (+Y): x = R sin(theta), y = R cos(theta) */
+  function clockXY(R, angleRad) {
+    return [R * Math.sin(angleRad), R * Math.cos(angleRad)];
+  }
+
+  /* ==========================================================================
+     6. MODE 0 — 3D HARMONIC ARGAND CLOCK (1/1 .. 1/360 + RATIONAL CALIBRATION)
+     ========================================================================== */
+  function renderHarmonicClock3D(M, P) {
+    const R = 1.65; // Primary outer Argand clock radius
+    const RInner = R * 0.72;
+    const H = M.H;
+    const phase = state.time * 0.55;
+
+    // 1. Extended Complex Plane Phi Grid underneath (z = -0.35)
+    if (state.showPhiGrid) {
+      const gz = -0.38;
+      for (let g = -2.4; g <= 2.41; g += 0.6) {
+        drawLine3D([g, -2.4, gz], [g, 2.4, gz], P.grid, 0.9);
+        drawLine3D([-2.4, g, gz], [2.4, g, gz], P.grid, 0.9);
+      }
+      drawLine3D([-2.5, 0, gz], [2.5, 0, gz], P.gridStrong, 1.2);
+      drawLine3D([0, -2.5, gz], [0, 2.5, gz], P.gridStrong, 1.2);
+      // Isometric Ring Projection on Phi floor (scaled cleanly)
+      const isoR = Math.min(2.35, Math.max(0.35, M.rIso * 0.68));
+      drawCircle3D(0, 0, gz + 0.01, isoR, 72, P.gold, 1.3, null, [5, 4]);
+      drawLabel3D([isoR * 0.75, -isoR * 0.75, gz + 0.02], `R_iso = ${M.rIso.toFixed(2)}`, P.gold, 9.2);
+      drawLabel3D([2.3, 0.14, gz], '+Re (Φ)', P.muted, 9.2);
+      drawLabel3D([0.16, 2.3, gz], '+Im (12h)', P.muted, 9.2);
+    }
+
+    // 2. Translucent Pearlescent Clock Base Plate & Dual Rings (z = 0)
+    drawCircle3D(0, 0, -0.02, R * 1.07, 96, P.bezelStroke, 1.5, P.ringFace);
+    drawCircle3D(0, 0, 0.0, R, 120, P.cyan, 2.2);
+    drawCircle3D(0, 0, 0.01, RInner, 96, P.gold, 1.3, null, [4, 4]);
+
+    // 3. 360-Degree Master Harmonic Bezel (outermost gleaming graduation ring)
+    if (state.showBezel360) {
+      const RB = R * 1.14;
+      drawCircle3D(0, 0, 0.0, RB, 180, P.bezelStroke, 1.1);
+      for (let deg = 0; deg < 360; deg += 1) {
+        const rad = deg * Math.PI / 180;
+        const isMajor = (deg % 30 === 0);
+        const isMid = (deg % 10 === 0);
+        const isFive = (deg % 5 === 0);
+        if (!isMajor && !isMid && !isFive && state.cam.dist > 6.8) continue;
+        const len = isMajor ? 0.11 : (isMid ? 0.07 : (isFive ? 0.045 : 0.022));
+        const pA = clockXY(RB - len * 0.35, rad);
+        const pB = clockXY(RB + len * 0.65, rad);
+        const col = isMajor ? P.cyan : (isMid ? P.gridStrong : P.grid);
+        drawLine3D([pA[0], pA[1], 0], [pB[0], pB[1], 0], col, isMajor ? 1.6 : 0.85);
+      }
+      // Show 360° resonance indicator on cardinal bearings
+      drawLabel3D([0, RB + 0.22, 0.02], `0° / 360° (12:${12 * M.kMult})`, P.cyan, 9.5);
+      drawLabel3D([RB + 0.26, 0, 0.02], `90° (3:${3 * M.kMult})`, P.muted, 9.2);
+      drawLabel3D([0, -RB - 0.22, 0.02], `180° (6:${6 * M.kMult})`, P.muted, 9.2);
+      drawLabel3D([-RB - 0.28, 0, 0.02], `270° (9:${9 * M.kMult})`, P.muted, 9.2);
+    }
+
+    // 4. Calibrated Rational Fine Rim Ticks (T = M * d_tick)
+    const ticks = Math.min(288, M.totalTicks);
+    for (let t = 0; t < ticks; t++) {
+      const th = (t / ticks) * Math.PI * 2;
+      const isHour = (t % M.dTick === 0);
+      const len = isHour ? 0.085 : 0.038;
+      const pA = clockXY(R - len, th), pB = clockXY(R, th);
+      drawLine3D([pA[0], pA[1], 0.01], [pB[0], pB[1], 0.01], isHour ? P.cyan : P.muted, isHour ? 1.6 : 0.8);
+    }
+
+    // 5. Recursive Circle Packing (Side Quests III Sec. 3 Generalized to Harmonic H!)
+    if (state.showLobes) {
+      const depthCap = H <= 10 ? state.depth : (H <= 36 ? Math.min(state.depth, 2) : 1);
+      const lobeSegs = H <= 18 ? 44 : (H <= 72 ? 22 : 12);
+
+      // Draw recursive packing inside center + H outer lobes
+      const drawPack = (cx, cy, rad, lv) => {
+        // Center disk (when rCenter > 0.015)
+        if (M.rCenter > 0.015 && rad * M.rCenter > 0.012) {
+          const cr = rad * M.rCenter;
+          drawCircle3D(cx, cy, 0.02 + (state.depth - lv) * 0.015, cr, Math.max(16, lobeSegs),
+            lv === depthCap ? P.violet : P.cyanSoft, lv === depthCap ? 1.5 : 0.85,
+            lv === depthCap ? P.violetSoft : null);
+          if (lv > 1 && H <= 12) drawPack(cx, cy, cr, lv - 1);
+        }
+        // H tangent outer lobe disks
+        for (let j = 0; j < H; j++) {
+          const th = (j / H) * Math.PI * 2;
+          const off = rad * M.rhoLobe;
+          const lr = rad * M.rLobe;
+          const lx = cx + Math.sin(th) * off;
+          const ly = cy + Math.cos(th) * off;
+          const isCoprime = gcd(j === 0 ? H : j, H) === 1;
+          const isTopLv = (lv === depthCap);
+          const stroke = (isTopLv && state.showPrimes && (M.HPrime || isCoprime))
+            ? (M.HPrime ? P.gold : P.cyan)
+            : (isTopLv ? P.cyan : P.cyanSoft);
+          const fill = isTopLv ? ((state.showPrimes && M.HPrime) ? P.goldSoft : P.cyanSoft) : null;
+          if (H > 90 && isTopLv) {
+            // Crisp pearlescent bead sphere for high-H necklace (H up to 360)
+            drawPearlSphere3D([lx, ly, 0.03], Math.max(0.014, lr), isCoprime && state.showPrimes ? P.gold : P.cyan);
+          } else {
+            drawCircle3D(lx, ly, 0.02 + (depthCap - lv) * 0.015, lr, lobeSegs, stroke, isTopLv ? 1.35 : 0.75, fill);
+            if (lv > 1 && lr > 0.045) drawPack(lx, ly, lr, lv - 1);
+          }
+        }
+      };
+      drawPack(0, 0, R, depthCap);
+    }
+
+    // 6. Lobe Rays L_H (solid) & Seam Rays S_H (dashed) + Prime Fraction Highlights
+    const rayStep = H <= 36 ? 1 : (H <= 120 ? Math.ceil(H / 36) : Math.ceil(H / 40));
+    for (let j = 0; j < 2 * H; j++) {
+      const isLobe = (j % 2 === 0);
+      const lobeIdx = j / 2;
+      const isSelected = ((j === 0 ? 2 * H : j) === M.spoke);
+      const isPrimeFrac = isLobe && gcd(lobeIdx === 0 ? H : lobeIdx, H) === 1;
+      if (!isSelected && (j % (rayStep * 2) !== 0) && !(isPrimeFrac && state.showPrimes && H <= 48)) continue;
+      const th = (Math.PI * j) / H;
+      const rTip = isLobe ? R : R * (M.rhoLobe * Math.cos(Math.PI / Math.max(3, H)));
+      const tip = clockXY(isLobe ? R : R * 0.96, th);
+      const col = isSelected ? P.crimson : (isLobe ? (isPrimeFrac && state.showPrimes ? P.gold : P.cyan) : P.gold);
+      drawLine3D([0, 0, 0.03], [tip[0], tip[1], 0.03], col, isSelected ? 2.6 : (isLobe ? 1.15 : 0.85), isLobe ? null : [4, 4]);
+      if (isLobe && isPrimeFrac && state.showPrimes && H <= 72) {
+        drawPearlSphere3D([tip[0], tip[1], 0.04], 0.032, P.gold, P.gold);
+      }
+      // Label fractions cleanly when H <= 12
+      if (H <= 12 && j > 0 && j <= 2 * H) {
+        const lblPos = clockXY(R * 0.84, th);
+        const txt = isLobe ? `${lobeIdx}/${H}` : `${j}/${2 * H}`;
+        if (H <= 6 || isLobe) {
+          drawLabel3D([lblPos[0], lblPos[1], 0.06], txt, isLobe ? P.cyan : P.gold, 8.6);
+        }
+      }
+    }
+
+    // 7. 3D Harmonic Cosine Wave Crown z(theta) = zBase + amp * cos(H * theta)
+    if (state.showWave) {
+      const zBase = 0.56;
+      const amp = 0.24;
+      const samples = Math.min(720, Math.max(180, H * 6));
+      const wavePts = [];
+      const basePts = [];
+      for (let i = 0; i <= samples; i++) {
+        const th = (i / samples) * Math.PI * 2;
+        const val = Math.cos(H * th);
+        const z = zBase + amp * val;
+        const xy = clockXY(R, th);
+        wavePts.push([xy[0], xy[1], z]);
+        basePts.push([xy[0], xy[1], zBase]);
+      }
+      drawPolyline3D(basePts, P.gridStrong, 0.9, true, null, [3, 4]);
+      drawPolyline3D(wavePts, M.HPrime ? P.gold : P.cyan, 2.0, false);
+
+      // Vertical harmonic pillars connecting Lobe (+1) & Seam (-1) to crown
+      const pillarStride = Math.max(1, Math.floor(H / 18));
+      for (let j = 0; j < 2 * H; j += pillarStride) {
+        const th = (Math.PI * j) / H;
+        const isLobe = (j % 2 === 0);
+        const xy = clockXY(R, th);
+        const zTop = zBase + (isLobe ? amp : -amp);
+        drawLine3D([xy[0], xy[1], 0.02], [xy[0], xy[1], zTop], isLobe ? P.cyanSoft : P.goldSoft, 1.0);
+        drawPearlSphere3D([xy[0], xy[1], zTop], 0.026, isLobe ? P.cyan : P.gold);
+      }
+
+      // Animated phase pulse racing around the 3D harmonic crown
+      const pTh = ((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const pZ = zBase + amp * Math.cos(H * pTh);
+      const pXY = clockXY(R, pTh);
+      drawLine3D([pXY[0], pXY[1], 0.02], [pXY[0], pXY[1], pZ], P.violet, 1.7);
+      drawPearlSphere3D([pXY[0], pXY[1], pZ], 0.055, P.violet, P.violet);
+      drawLabel3D([0, 0, zBase + amp + 0.22], `T_${H}(θ) = cos(${H}θ) · Lobe +1 / Seam −1`, M.HPrime ? P.gold : P.cyan, 9.8);
+    }
+
+    // 8. Calibrated Rational Spokes: Asymptote (Emerald), Hole (White), Flagship Origin (Crimson), Probe (Violet)
+    const compactMode = activePane.vw < 450;
+    const drawRationalSpoke = (deg, len, col, lbl, withTangent, isHole, lblExtraR = 0.22, lblZ = 0.11) => {
+      const rad = deg * Math.PI / 180;
+      const tip = clockXY(len, rad);
+      drawLine3D([0, 0, 0.05], [tip[0], tip[1], 0.05], col, withTangent ? 2.8 : 2.0, isHole ? [4, 4] : null);
+      if (isHole) {
+        const p = project(tip[0], tip[1], 0.06);
+        if (p) {
+          ctx.save();
+          ctx.fillStyle = state.lightTheme ? '#ffffff' : '#050811';
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+      } else {
+        drawPearlSphere3D([tip[0], tip[1], 0.06], 0.052, col, col);
+      }
+      // Orthogonal Bezel-Barrier Tangent (90 degrees to radial spoke!)
+      if (withTangent && state.showTangents) {
+        const tx = Math.cos(rad), ty = -Math.sin(rad); // exact 90° tangent to [sin, cos]
+        const tLen = compactMode ? 0.56 : 0.68;
+        drawLine3D(
+          [tip[0] - tx * tLen, tip[1] - ty * tLen, 0.06],
+          [tip[0] + tx * tLen, tip[1] + ty * tLen, 0.06],
+          col, 2.0, [6, 4]
+        );
+        if (!compactMode) {
+          drawLabel3D([tip[0] + tx * (tLen + 0.06), tip[1] + ty * (tLen + 0.06), 0.04], 'Bezel-Barrier Tan (90°)', col, 8.6);
+        }
+      }
+      if (!compactMode || withTangent) {
+        const lp = clockXY(len + lblExtraR, rad);
+        drawLabel3D([lp[0], lp[1], lblZ], lbl, col, compactMode ? 8.4 : 9.0);
+      }
+    };
+
+    if (!M.degenerate) {
+      drawRationalSpoke(M.asymDeg, R * 0.94, P.emerald, `Asym A=${fmtRat(M.asym)}`, false, false, 0.14, 0.28);
+      if (!M.holeHitsPole) {
+        drawRationalSpoke(M.holeDeg, R, P.text, `Hole (${M.r}, ${fmtRat(M.yHole)})`, false, true, 0.24, 0.16);
+      }
+      drawRationalSpoke(M.originDeg, R, P.crimson, `Origin ${fmtRat(M.g0)}:${M.innerG0} (${M.originDeg.toFixed(1)}°)`, true, false, 0.26, 0.05);
+      if (Math.abs(M.x0) > 0.02 && !M.x0AtPole) {
+        drawRationalSpoke(M.probeDeg, R * 0.88, P.violet, `x₀=${M.x0.toFixed(2)} → ${M.gx0.toFixed(2)}`, true, false, 0.20, 0.34);
+      }
+    }
+
+    // 9. Twin Orbiting H-Times Geared Harmonic Sub-Dials (Side Quests III Figure 1)
+    if (state.showGears && !compactMode) {
+      const gR = 0.36;
+      const gZ = 0.36;
+      // Upper-left floating dial: Lobe H× Gear (collapses UP +1)
+      const lx = -R * 1.12, ly = 1.08;
+      drawCircle3D(lx, ly, gZ, gR, 48, P.cyan, 1.8, P.ringFace);
+      const gearTh = (phase * H) % (Math.PI * 2);
+      // Static collapsed Lobe needle UP (+1) + spinning gear hand
+      drawLine3D([lx, ly, gZ + 0.02], [lx, ly + gR * 0.88, gZ + 0.02], P.cyan, 2.8);
+      drawPearlSphere3D([lx, ly + gR * 0.88, gZ + 0.03], 0.044, P.cyan, P.cyan);
+      const spL = clockXY(gR * 0.65, gearTh);
+      drawLine3D([lx, ly, gZ + 0.01], [lx + spL[0], ly + spL[1], gZ + 0.01], P.violet, 1.2, [3, 3]);
+      drawLabel3D([lx, ly + gR + 0.16, gZ + 0.06], `LOBE ${H}× GEAR → +1 UP`, P.cyan, 8.6);
+
+      // Upper-right floating dial: Seam H× Gear (collapses DOWN -1)
+      const rx = R * 1.12, ry = 1.08;
+      drawCircle3D(rx, ry, gZ, gR, 48, P.gold, 1.8, P.ringFace);
+      drawLine3D([rx, ry, gZ + 0.02], [rx, ry - gR * 0.88, gZ + 0.02], P.gold, 2.8);
+      drawPearlSphere3D([rx, ry - gR * 0.88, gZ + 0.03], 0.044, P.gold, P.gold);
+      const spS = clockXY(gR * 0.65, gearTh + Math.PI);
+      drawLine3D([rx, ry, gZ + 0.01], [rx + spS[0], ry + spS[1], gZ + 0.01], P.violet, 1.2, [3, 3]);
+      drawLabel3D([rx, ry + gR + 0.16, gZ + 0.06], `SEAM ${H}× GEAR → −1 DOWN`, P.gold, 8.6);
+    }
+
+    // Center hub jewel
+    drawPearlSphere3D([0, 0, 0.07], 0.075, P.pearlEdge, P.cyan);
+  }
+
+  /* ==========================================================================
+     7. MODE 1 — FULL 360° CIRCLE OF HARMONIES TOWER (H = 1 .. 360 & 72 PRIMES)
+     ========================================================================== */
+  function renderHarmonyTower3D(M, P) {
+    const H = M.H;
+    const zMin = -1.65, zMax = 1.65;
+    const hToZ = (h) => zMin + ((h - 1) / 359) * (zMax - zMin);
+    const RBase = 1.45;
+
+    // Reference cylinder rails every 30° around full 360° circle
+    for (let deg = 0; deg < 360; deg += 30) {
+      const rad = deg * Math.PI / 180;
+      const xy = clockXY(RBase, rad);
+      drawLine3D([xy[0], xy[1], zMin], [xy[0], xy[1], zMax], P.grid, 0.9);
+      drawLabel3D([xy[0] * 1.12, xy[1] * 1.12, zMin - 0.12], `${deg}°`, P.muted, 8.5);
+    }
+
+    // Draw all 24 Divisors of 360 as gleaming cyan resonant rings
+    for (let i = 0; i < DIVISORS_360.length; i++) {
+      const dv = DIVISORS_360[i];
+      const z = hToZ(dv);
+      const isAct = (dv === H);
+      drawCircle3D(0, 0, z, RBase, 64, isAct ? P.crimson : P.cyan, isAct ? 2.8 : 1.05);
+      if (dv === 1 || dv === 6 || dv === 12 || dv === 60 || dv === 120 || dv === 180 || dv === 360) {
+        drawLabel3D([RBase + 0.34, 0, z], `H=${dv} (1/${dv})`, dv === 6 ? P.gold : P.cyan, 8.8);
+      }
+    }
+
+    // Draw all 72 Primes <= 360 as golden iridescent beacon helices!
+    const spin = state.time * 0.35;
+    const helixPts = [];
+    for (let i = 0; i < PRIMES_360.length; i++) {
+      const p = PRIMES_360[i];
+      const z = hToZ(p);
+      const th = (360 / p) * (Math.PI / 180) * 6 + spin;
+      const xy = clockXY(RBase * 1.04, th);
+      helixPts.push([xy[0], xy[1], z]);
+      drawPearlSphere3D([xy[0], xy[1], z], p === H ? 0.08 : 0.036, p === H ? P.crimson : P.gold, p === H ? P.crimson : null);
+      if (p === 2 || p === 7 || p === 37 || p === 97 || p === 257 || p === 359) {
+        drawLabel3D([xy[0] * 1.18, xy[1] * 1.18, z], `Prime 1/${p}`, P.gold, 8.6);
+      }
+    }
+    drawPolyline3D(helixPts, P.goldSoft, 1.3);
+
+    // Draw the Active Harmonic H Slice Ring with its Lobe & Prime Fraction Spokes!
+    const zAct = hToZ(H);
+    const RAct = RBase * 1.24;
+    drawCircle3D(0, 0, zAct, RAct, 96, M.HPrime ? P.gold : P.crimson, 2.6, M.HPrime ? P.goldSoft : P.crimsonSoft);
+    const stride = Math.max(1, Math.floor(H / 48));
+    for (let j = 0; j < H; j += stride) {
+      const th = (j / H) * Math.PI * 2 + spin * 0.25;
+      const xy = clockXY(RAct, th);
+      const coprime = gcd(j === 0 ? H : j, H) === 1;
+      drawLine3D([0, 0, zAct], [xy[0], xy[1], zAct], coprime ? P.gold : P.cyan, coprime ? 1.4 : 0.8);
+      drawPearlSphere3D([xy[0], xy[1], zAct], 0.025, coprime ? P.gold : P.cyan);
+    }
+    drawLabel3D([-RAct - 0.35, 0, zAct + 0.08], `ACTIVE H = ${H} · 1/${H} · ${M.HPrime ? 'PRIME' : (M.HDiv360 ? 'DIVISOR OF 360' : 'COMPOSITE')}`, P.crimson, 9.6);
+    drawLabel3D([0, 0, zMax + 0.25], 'FULL 360° CIRCLE OF HARMONIES TOWER (24 DIVISORS · 72 PRIMES)', P.cyan, 10);
+  }
+
+  /* ==========================================================================
+     8. MODE 2 — 3D EXTENDED PLANE Φ, MÖBIUS UNROLLING LINE & APOLLONIUS CIRCLES
+     ========================================================================== */
+  function renderPlanePhi3D(M, P) {
+    const scale = 0.42;
+    const to3D = (re, im, z = 0) => [
+      Math.max(-3.2, Math.min(3.2, re * scale)),
+      Math.max(-3.2, Math.min(3.2, im * scale)),
+      z
+    ];
+
+    // Grid on Extended Plane Phi (z = -0.35: input z-plane; z = +0.35: output w-plane!)
+    const zIn = -0.55, zOut = 0.55;
+    for (let g = -5; g <= 5; g += 1) {
+      drawLine3D(to3D(g, -5, zIn), to3D(g, 5, zIn), P.grid, 0.8);
+      drawLine3D(to3D(-5, g, zIn), to3D(5, g, zIn), P.grid, 0.8);
+      drawLine3D(to3D(g, -5, zOut), to3D(g, 5, zOut), P.grid, 0.8);
+      drawLine3D(to3D(-5, g, zOut), to3D(5, g, zOut), P.grid, 0.8);
+    }
+    drawLine3D(to3D(-5.5, 0, zIn), to3D(5.5, 0, zIn), P.gridStrong, 1.2);
+    drawLine3D(to3D(0, -5.5, zIn), to3D(0, 5.5, zIn), P.gridStrong, 1.2);
+    drawLine3D(to3D(-5.5, 0, zOut), to3D(5.5, 0, zOut), P.gridStrong, 1.2);
+    drawLine3D(to3D(0, -5.5, zOut), to3D(0, 5.5, zOut), P.gridStrong, 1.2);
+
+    drawLabel3D(to3D(-4.2, 4.5, zIn), 'INPUT z-PLANE ON Φ', P.cyan, 9.5);
+    drawLabel3D(to3D(-4.2, 4.5, zOut), 'OUTPUT w = g(z) PLANE ON Φ', P.emerald, 9.5);
+
+    if (M.degenerate) return;
+
+    // Complex evaluation of g(z) = (az+b)/(cz+d) or R_eps(z)
+    const evalMap = (zr, zi) => {
+      if (Math.abs(state.epsRe) > 1e-6 || Math.abs(state.epsIm) > 1e-6) {
+        // R_eps(z) = (n2 z^2 + n1 z + n0 + eps) / (d2 z^2 + d1 z + d0)
+        const z2r = zr * zr - zi * zi, z2i = 2 * zr * zi;
+        const nr = M.n2 * z2r + M.n1 * zr + M.n0 + state.epsRe;
+        const ni = M.n2 * z2i + M.n1 * zi + state.epsIm;
+        const dr = M.d2 * z2r + M.d1 * zr + M.d0;
+        const di = M.d2 * z2i + M.d1 * zi;
+        const den = dr * dr + di * di;
+        if (den < 1e-8) return null;
+        return { re: (nr * dr + ni * di) / den, im: (ni * dr - nr * di) / den };
+      }
+      const nr = M.a * zr + M.b, ni = M.a * zi;
+      const dr = M.c * zr + M.d, di = M.c * zi;
+      const den = dr * dr + di * di;
+      if (den < 1e-8) return null;
+      return { re: (nr * dr + ni * di) / den, im: (ni * dr - nr * di) / den };
+    };
+
+    // 1. Concentric input circles |z| = R mapped upward to w = g(z)
+    const radii = [Math.abs(M.poleV), Math.abs(M.poleV) * 0.6, Math.abs(M.poleV) * 1.6, Math.abs(M.poleV) * 2.5];
+    const cols  = [P.crimson, P.gold, P.cyan, P.violet];
+    for (let ri = 0; ri < radii.length; ri++) {
+      const rad = radii[ri];
+      if (rad < 0.1 || rad > 6.5) continue;
+      const inPts = [], outPts = [];
+      const segs = 96;
+      for (let i = 0; i <= segs; i++) {
+        const th = (i / segs) * Math.PI * 2;
+        const zr = rad * Math.cos(th), zi = rad * Math.sin(th);
+        inPts.push(to3D(zr, zi, zIn));
+        const w = evalMap(zr, zi);
+        if (w && Math.hypot(w.re, w.im) < 6.5) {
+          outPts.push(to3D(w.re, w.im, zOut));
+        } else if (outPts.length > 1) {
+          drawPolyline3D(outPts, cols[ri], ri === 0 ? 2.4 : 1.5);
+          outPts.length = 0;
+        }
+      }
+      drawPolyline3D(inPts, cols[ri], ri === 0 ? 2.2 : 1.3, true);
+      if (outPts.length > 1) drawPolyline3D(outPts, cols[ri], ri === 0 ? 2.4 : 1.5);
+    }
+
+    // Highlight exact unrolling vertical line Re(w) = A - K/(2p) on output plane!
+    if (Math.abs(M.unrollV) < 5.5) {
+      drawLine3D(to3D(M.unrollV, -5.2, zOut), to3D(M.unrollV, 5.2, zOut), P.crimson, 2.5, [6, 4]);
+      drawLabel3D(to3D(M.unrollV, 4.3, zOut + 0.12), `Unrolls → Re(w) = ${fmtRat(M.unrollRe)}`, P.crimson, 9.4);
+    }
+
+    // 2. Pole-centered Isometric Ring & -2θ Spinning Derivative Vector (Mechanism B!)
+    if (Math.abs(M.poleV) < 5.2) {
+      drawPearlSphere3D(to3D(M.poleV, 0, zIn), 0.065, P.crimson, P.crimson);
+      drawLabel3D(to3D(M.poleV, -0.55, zIn), `Pole p = ${fmtRat(M.pole)}`, P.crimson, 9);
+      const rIsoC = Math.min(4.0, M.rIso);
+      drawCircle3D(M.poleV * scale, 0, zIn + 0.02, rIsoC * scale, 72, P.gold, 1.8, null, [5, 4]);
+
+      // Animated point on pole-centered circle z(theta) = p + R_iso e^{i theta}
+      const th = state.time * 0.9;
+      const zr = M.poleV + rIsoC * Math.cos(th), zi = rIsoC * Math.sin(th);
+      const w = evalMap(zr, zi);
+      drawPearlSphere3D(to3D(zr, zi, zIn + 0.04), 0.055, P.gold, P.gold);
+      if (w && Math.hypot(w.re, w.im) < 6) {
+        drawLine3D(to3D(zr, zi, zIn + 0.04), to3D(w.re, w.im, zOut), P.goldSoft, 1.4, [3, 3]);
+        drawPearlSphere3D(to3D(w.re, w.im, zOut + 0.03), 0.055, P.emerald, P.emerald);
+        // -2theta derivative tangent spin vector!
+        const dAng = -2 * th + (M.kResV > 0 ? Math.PI : 0);
+        const vLen = 0.85;
+        drawLine3D(to3D(w.re, w.im, zOut + 0.03), to3D(w.re + vLen * Math.cos(dAng), w.im + vLen * Math.sin(dAng), zOut + 0.03), P.violet, 2.2);
+        drawLabel3D(to3D(w.re + vLen * Math.cos(dAng), w.im + vLen * Math.sin(dAng), zOut + 0.16), 'g′ spin (−2θ)', P.violet, 8.6);
+      }
+    }
+
+    // 3. Fixed Points & Live Iterated Orbit z_{n+1} = g(z_n) on Output Plane
+    for (let i = 0; i < M.fixedPts.length; i++) {
+      const fp = M.fixedPts[i];
+      if (Math.hypot(fp.re, fp.im) < 5.5) {
+        drawPearlSphere3D(to3D(fp.re, fp.im, zOut + 0.04), 0.062, P.emerald, P.emerald);
+      }
+    }
+
+    // Orbit ribbon from z0 = x0 + 0.35i
+    let ozr = M.x0, ozi = 0.25;
+    const orbPts = [to3D(ozr, ozi, zOut + 0.06)];
+    for (let k = 0; k < 20; k++) {
+      const nxt = evalMap(ozr, ozi);
+      if (!nxt || Math.hypot(nxt.re, nxt.im) > 6) break;
+      ozr = nxt.re; ozi = nxt.im;
+      orbPts.push(to3D(ozr, ozi, zOut + 0.06 + k * 0.018));
+    }
+    if (orbPts.length > 1) drawPolyline3D(orbPts, P.cyan, 1.8);
+
+    // 4. Degree-2 Rational Julia Cloud when ε != 0!
+    if (Math.abs(state.epsRe) > 1e-5 || Math.abs(state.epsIm) > 1e-5) {
+      drawLabel3D([0, 0, zOut + 0.85], `DEGREE-2 JULIA THRESHOLD ACTIVE · ε = ${M.a === 1 && state.epsRe === -6.25 ? '−6.25+0.75i' : fmtNum(state.epsRe, 2) + fmtSigned(state.epsIm, 2) + 'i'}`, P.violet, 9.5);
+      // Sample boundary filaments of R_eps(z)
+      for (let gx = -4.2; gx <= 4.2; gx += 0.35) {
+        for (let gy = -4.2; gy <= 4.2; gy += 0.35) {
+          let jr = gx, ji = gy, it = 0;
+          for (; it < 14; it++) {
+            const nw = evalMap(jr, ji);
+            if (!nw || Math.hypot(nw.re, nw.im) > 20) break;
+            jr = nw.re; ji = nw.im;
+          }
+          if (it >= 4 && it < 14) {
+            const p = project(...to3D(gx, gy, (zIn + zOut) * 0.5 + (it - 4) * 0.04));
+            if (p) {
+              ctx.fillStyle = it % 2 === 0 ? P.violet : P.crimson;
+              ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* ==========================================================================
+     9. MODE 3 — 3D HYPERGEOMETRIC SERIES & ROOTS-OF-UNITY FILTER LAB
+        (DIRECT BRIDGE TO NEXT CHAPTER: HYPERGEOMETRIC SERIES FOR EVERY RATIONAL)
+     ========================================================================== */
+  function renderHypergeometric3D(M, P) {
+    const H = M.H;
+    const R = 1.55;
+    const NMax = Math.min(36, Math.max(18, H <= 18 ? 3 * H : 24));
+    const phase = state.time * 0.65;
+
+    // Base complex disk |t| = 0.5 (Side Quests III Table 2 evaluation circle!)
+    drawCircle3D(0, 0, -0.35, R, 96, P.cyan, 1.8, P.ringFace);
+    drawCircle3D(0, 0, -0.35, R * 0.5, 72, P.violet, 1.3, null, [4, 4]);
+    drawLabel3D([0, R + 0.25, -0.32], `Roots-of-Unity Filter Circle · H = ${H} · Keeps n ≡ ${H} (mod ${2 * H})`, P.violet, 9.6);
+
+    // Draw the H Lobe evaluation inputs (t * zeta_H^j) & H Seam inputs (t * eta_H * zeta_H^j)
+    const sampleStride = Math.max(1, Math.floor(H / 24));
+    for (let j = 0; j < H; j += sampleStride) {
+      const thL = (j / H) * Math.PI * 2 + phase * 0.2;
+      const thS = ((j + 0.5) / H) * Math.PI * 2 + phase * 0.2;
+      const pL = clockXY(R, thL), pS = clockXY(R, thS);
+      drawLine3D([0, 0, -0.34], [pL[0], pL[1], -0.34], P.cyanSoft, 1.1);
+      drawLine3D([0, 0, -0.34], [pS[0], pS[1], -0.34], P.goldSoft, 0.9, [3, 3]);
+      drawPearlSphere3D([pL[0], pL[1], -0.33], 0.036, P.cyan, P.cyan);
+      drawPearlSphere3D([pS[0], pS[1], -0.33], 0.030, P.gold);
+    }
+
+    // 3D Spiral Spectrum of Hypergeometric Terms n = 0 .. NMax
+    // Comparing g(x) = g(0) + g'(0) x 1F0(1; -; x/p) vs SVH 3F2(2/3, 11/12, 17/12; 1, 1; t)
+    const spiralPts = [];
+    for (let n = 0; n <= NMax; n++) {
+      const th = (n / Math.max(6, Math.min(24, H * 2))) * Math.PI * 2 + phase * 0.15;
+      const rad = 0.42 + (n / NMax) * (R * 0.72);
+      const xy = clockXY(rad, th);
+      const isSurviving = (n > 0) && (n % (2 * H) === H);
+      const isDouble = (n % (2 * H) === 0);
+      // Bar height from SVH 3F2 coefficient * 0.85^n (visual clarity across all n)
+      const bVal = (n < SVH_3F2_B.length ? SVH_3F2_B[n] : 0.6) * Math.pow(0.92, n);
+      const barH = 0.25 + bVal * 1.15;
+      const zTop = -0.34 + (isSurviving ? barH * 1.35 : (isDouble ? barH * 0.65 : barH * 0.25));
+      spiralPts.push([xy[0], xy[1], zTop]);
+
+      const col = isSurviving ? P.violet : (isDouble ? P.emerald : P.gridStrong);
+      drawLine3D([xy[0], xy[1], -0.34], [xy[0], xy[1], zTop], col, isSurviving ? 3.2 : (isDouble ? 1.6 : 0.9));
+      if (isSurviving) {
+        drawPearlSphere3D([xy[0], xy[1], zTop], 0.068, P.violet, P.violet);
+        drawLabel3D([xy[0], xy[1], zTop + 0.18], `n=${n} SURVIVES`, P.violet, 9);
+      } else if (isDouble && n <= 24) {
+        drawPearlSphere3D([xy[0], xy[1], zTop], 0.038, P.emerald);
+        if (n === 0 || n === 2 * H) drawLabel3D([xy[0], xy[1], zTop + 0.14], `n=${n} (L=S)`, P.emerald, 8.4);
+      } else {
+        drawPearlSphere3D([xy[0], xy[1], zTop], 0.022, P.muted);
+      }
+    }
+    drawPolyline3D(spiralPts, P.cyanSoft, 1.2);
+
+    // Floating Quantum Witness Gauge Pillars (+W_H vs -W_H vs Separability Wall ±1)
+    const gx = 1.62, gy = 0.0;
+    drawLine3D([gx, gy - 0.48, -0.35], [gx, gy + 0.48, -0.35], P.gridStrong, 1.4);
+    const barScale = Math.min(1.15, 0.25 + 0.20 * M.log10W);
+    drawLine3D([gx, gy + 0.24, -0.35], [gx, gy + 0.24, -0.35 + barScale], P.cyan, 4.2);
+    drawLine3D([gx, gy - 0.24, -0.35], [gx, gy - 0.24, -0.35 - barScale * 0.55], P.gold, 4.2);
+    drawLabel3D([gx, gy + 0.24, -0.35 + barScale + 0.16], `W_${H}(L) = +${M.wMagStr}`, P.cyan, 8.8);
+    drawLabel3D([gx, gy - 0.24, -0.35 - barScale * 0.55 - 0.14], `W_${H}(S) = −${M.wMagStr}`, P.gold, 8.8);
+  }
+
+  /* ==========================================================================
+     10. MODE 4 — SPLIT CALIBRATION DECK (3D CLOCK + LIVE CARTESIAN + NORMAL BELL)
+     ========================================================================== */
+  function renderSplitDeck(M, P) {
+    // Compute clear center region between floating drawers (or full width if HUD hidden)
+    const hudHidden = document.body.classList.contains('hud-hidden');
+    const padL = hudHidden ? 16 : (W > 900 ? 340 : 292);
+    const padR = hudHidden ? 16 : (W > 900 ? 348 : 16);
+    const availW = Math.max(320, W - padL - padR);
+    const splitX = padL + availW * 0.52;
+
+    // Left Half: 3D Harmonic Argand Clock
+    setPane(padL, 54, splitX - 8, Hpx - 62);
+    renderHarmonicClock3D(M, P);
+
+    // Right Half: 2D Scientific Panels (Top = Cartesian Hyperbola & Tangents, Bottom = Normal Bell + Harmonic Moments)
+    const rx = splitX + 4, rw = Math.max(160, (W - padR) - rx);
+    const topY = 62, totalH = Hpx - 126;
+    const h1 = totalH * 0.54, h2 = totalH - h1 - 10;
+
+    drawCartesianPanel(rx, topY, rw, h1, M, P);
+    drawNormalAndMomentsPanel(rx, topY + h1 + 10, rw, h2, M, P);
+
+    // Restore full pane
+    setPane(0, 50, W, Hpx);
+  }
+
+  function drawCartesianPanel(x, y, w, h, M, P) {
+    ctx.save();
+    ctx.fillStyle = P.badgeBg;
+    ctx.strokeStyle = P.gridStrong;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill(); ctx.stroke();
+    ctx.clip();
+
+    // Header
+    ctx.fillStyle = P.cyan;
+    ctx.font = '700 10.5px "SF Mono", ui-monospace, monospace';
+    ctx.fillText(`CARTESIAN HYPERBOLA & TANGENTS · g(x) = ${M.mixedStr}`, x + 10, y + 17);
+
+    // World bounds centered near pole & origin
+    const cxW = Math.max(-4, Math.min(4, M.poleV * 0.5));
+    const cyW = Math.max(-5, Math.min(6, M.asymV));
+    const spanX = 12, spanY = 12;
+    const mapX = (vx) => x + 16 + ((vx - (cxW - spanX / 2)) / spanX) * (w - 32);
+    const mapY = (vy) => y + h - 18 - ((vy - (cyW - spanY / 2)) / spanY) * (h - 42);
+
+    // Axes
+    ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x + 12, mapY(0)); ctx.lineTo(x + w - 12, mapY(0));
+    ctx.moveTo(mapX(0), y + 26); ctx.lineTo(mapX(0), y + h - 12);
+    ctx.stroke();
+
+    // Horizontal asymptote y = A (emerald dashed)
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = P.emerald; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x + 12, mapY(M.asymV)); ctx.lineTo(x + w - 12, mapY(M.asymV)); ctx.stroke();
+
+    // Vertical pole x = p (crimson dashed)
+    ctx.strokeStyle = P.crimson; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(mapX(M.poleV), y + 26); ctx.lineTo(mapX(M.poleV), y + h - 12); ctx.stroke();
+
+    // Diagonal y = x for cobweb visualization
+    ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(mapX(cxW - spanX / 2), mapY(cxW - spanX / 2)); ctx.lineTo(mapX(cxW + spanX / 2), mapY(cxW + spanX / 2)); ctx.stroke();
+    ctx.restore();
+
+    if (!M.degenerate) {
+      // Plot both hyperbola branches
+      const drawBranch = (xStart, xEnd) => {
+        ctx.strokeStyle = P.cyan; ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        let started = false;
+        const steps = 160;
+        for (let i = 0; i <= steps; i++) {
+          const vx = xStart + (i / steps) * (xEnd - xStart);
+          if (Math.abs(vx - M.poleV) < 0.06) { started = false; continue; }
+          const vy = M.asymV + M.kResV / (vx - M.poleV);
+          if (Math.abs(vy - cyW) > spanY * 1.4) { started = false; continue; }
+          const px = mapX(vx), py = mapY(vy);
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      };
+      drawBranch(cxW - spanX / 2, M.poleV - 0.05);
+      drawBranch(M.poleV + 0.05, cxW + spanX / 2);
+
+      // Origin Tangent Line T_0(x) = g(0) + g'(0) x (crimson)
+      ctx.strokeStyle = P.crimson; ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      const tx1 = cxW - spanX / 2, tx2 = cxW + spanX / 2;
+      ctx.moveTo(mapX(tx1), mapY(M.g0V + M.gp0V * tx1));
+      ctx.lineTo(mapX(tx2), mapY(M.g0V + M.gp0V * tx2));
+      ctx.stroke();
+
+      // Probe Tangent Line T_{x0}(x) (violet)
+      if (Math.abs(M.x0) > 0.02 && !M.x0AtPole) {
+        ctx.strokeStyle = P.violet; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(mapX(tx1), mapY(M.gx0 + M.gpx0 * (tx1 - M.x0)));
+        ctx.lineTo(mapX(tx2), mapY(M.gx0 + M.gpx0 * (tx2 - M.x0)));
+        ctx.stroke();
+        ctx.fillStyle = P.violet;
+        ctx.beginPath(); ctx.arc(mapX(M.x0), mapY(M.gx0), 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Cobweb orbit starting at x = 0 (gold staircase)
+      let cxCob = 0;
+      ctx.strokeStyle = P.gold; ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(mapX(cxCob), mapY(0));
+      for (let step = 0; step < 8; step++) {
+        if (Math.abs(cxCob - M.poleV) < 0.05) break;
+        const ny = M.asymV + M.kResV / (cxCob - M.poleV);
+        if (Math.abs(ny) > 15) break;
+        ctx.lineTo(mapX(cxCob), mapY(ny));
+        ctx.lineTo(mapX(ny), mapY(ny));
+        cxCob = ny;
+      }
+      ctx.stroke();
+
+      // Origin Dot & Hollow Removable Hole Dot
+      ctx.fillStyle = P.crimson;
+      ctx.beginPath(); ctx.arc(mapX(0), mapY(M.g0V), 4.8, 0, Math.PI * 2); ctx.fill();
+
+      if (!M.holeHitsPole) {
+        const hx = mapX(M.r), hy = mapY(ratVal(M.yHole));
+        ctx.fillStyle = state.lightTheme ? '#ffffff' : '#050811';
+        ctx.strokeStyle = P.text; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawNormalAndMomentsPanel(x, y, w, h, M, P) {
+    ctx.save();
+    ctx.fillStyle = P.badgeBg;
+    ctx.strokeStyle = P.gridStrong;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill(); ctx.stroke();
+    ctx.clip();
+
+    // Left 50%: Standard Normal Bell Curve Φ_norm (Critical Fractile F* / z*)
+    const mid = x + w * 0.5;
+    ctx.fillStyle = P.emerald;
+    ctx.font = '700 9.8px "SF Mono", ui-monospace, monospace';
+    ctx.fillText(`Φ_norm · F*=${M.fStar.toFixed(3)} · z*=${fmtSigned(M.zStar, 2)}`, x + 10, y + 16);
+
+    const bx0 = x + 12, bw = w * 0.5 - 20, byBot = y + h - 18, bh = h - 42;
+    const zToX = (z) => bx0 + ((z + 3.2) / 6.4) * bw;
+    const pdf = (z) => Math.exp(-0.5 * z * z);
+
+    // Shaded fractile area up to z*
+    const zClamp = Math.max(-3.1, Math.min(3.1, M.zStar));
+    ctx.fillStyle = P.emeraldSoft;
+    ctx.beginPath();
+    ctx.moveTo(zToX(-3.2), byBot);
+    for (let z = -3.2; z <= zClamp; z += 0.08) ctx.lineTo(zToX(z), byBot - pdf(z) * bh);
+    ctx.lineTo(zToX(zClamp), byBot);
+    ctx.closePath(); ctx.fill();
+
+    // Bell curve stroke
+    ctx.strokeStyle = P.emerald; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let z = -3.2; z <= 3.21; z += 0.08) {
+      const px = zToX(z), py = byBot - pdf(z) * bh;
+      if (z === -3.2) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Vertical z* marker
+    ctx.strokeStyle = P.crimson; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(zToX(zClamp), byBot); ctx.lineTo(zToX(zClamp), byBot - pdf(zClamp) * bh - 6); ctx.stroke();
+
+    // Right 50%: Harmonic Moment Bar Chart M_L(m) vs M_S(m) (Prop. 1 of Side Quests III!)
+    ctx.strokeStyle = P.grid; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(mid, y + 8); ctx.lineTo(mid, y + h - 8); ctx.stroke();
+
+    ctx.fillStyle = P.gold;
+    ctx.fillText(`HARMONIC MOMENTS m=1..${Math.min(24, M.H * 2)}`, mid + 10, y + 16);
+
+    const mx0 = mid + 12, mw = w * 0.5 - 22, myMid = y + 26 + (h - 40) * 0.5, mHalf = (h - 46) * 0.42;
+    ctx.strokeStyle = P.gridStrong; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(mx0, myMid); ctx.lineTo(mx0 + mw, myMid); ctx.stroke();
+
+    const maxM = Math.min(24, Math.max(12, M.H * 2));
+    const stepM = M.H > 12 ? Math.ceil((M.H * 2) / 24) : 1;
+    const count = Math.floor(maxM / stepM);
+    const barW = Math.max(3, (mw / Math.max(1, count)) * 0.55);
+
+    for (let idx = 1; idx <= count; idx++) {
+      const m = M.H > 12 ? Math.round((idx / count) * (M.H * 2)) : idx;
+      const px = mx0 + ((idx - 0.5) / count) * mw;
+      const isH = (m === M.H);
+      const is2H = (m === 2 * M.H);
+      if (isH) {
+        ctx.fillStyle = P.cyan;
+        ctx.fillRect(px - barW, myMid - mHalf, barW, mHalf);
+        ctx.fillStyle = P.gold;
+        ctx.fillRect(px, myMid, barW, mHalf);
+      } else if (is2H) {
+        ctx.fillStyle = P.emerald;
+        ctx.fillRect(px - barW * 0.6, myMid - mHalf, barW * 1.2, mHalf);
+      } else {
+        ctx.fillStyle = P.gridStrong;
+        ctx.fillRect(px - barW * 0.4, myMid - 2, barW * 0.8, 4);
+      }
+    }
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     11. MAIN RENDER LOOP & DOM TELEMETRY SYNCHRONIZATION
+     ========================================================================== */
+  let cachedMath = null;
+
+  function syncUI(M) {
+    // Top telemetry pills
+    const pillH = document.getElementById('pillHarmonic');
+    pillH.className = 'pill mono ' + (M.HPrime ? 'prime' : (M.HDiv360 ? 'divisor' : ''));
+    pillH.innerHTML = `<span class="dot"></span>H = ${M.H} (1/${M.H})${M.HPrime ? ' · PRIME' : (M.HDiv360 ? ' · 360°' : '')}`;
+
+    document.getElementById('pillClass').textContent = M.degenerate ? 'DEGEN' : M.clsId;
+    document.getElementById('pillClass').className = 'pill mono ' + (M.degenerate ? 'warn' : 'cls');
+    document.getElementById('pillScale').textContent = `${M.outerM}:${M.innerN} · ${M.totalTicks}T`;
+
+    // Left drawer live equations & slider values
+    document.getElementById('eqUnreduced').textContent =
+      (Math.abs(state.epsRe) > 1e-5 || Math.abs(state.epsIm) > 1e-5)
+        ? `R_ε(z) = [${fmtPoly(M.n2, M.n1, M.n0)} + (${fmtNum(state.epsRe, 2)}${fmtSigned(state.epsIm, 2)}i)] / (${fmtPoly(M.d2, M.d1, M.d0)})`
+        : M.unredStr;
+    document.getElementById('eqMixed').textContent =
+      `g(x) = ${M.mixedStr}  ·  ${M.holeHitsPole ? 'Hole = Pole' : `Hole (${M.r}, ${fmtRat(M.yHole)})`}`;
+
+    document.getElementById('valA').textContent = M.a;
+    document.getElementById('valB').textContent = M.b;
+    document.getElementById('valC').textContent = M.c;
+    document.getElementById('valD').textContent = M.d;
+    document.getElementById('valR').textContent = `r = ${M.r}`;
+    document.getElementById('valX0').textContent = M.x0.toFixed(2);
+    document.getElementById('valEpsR').textContent = state.epsRe.toFixed(2);
+    document.getElementById('valEpsI').textContent = state.epsIm.toFixed(2);
+
+    // Sync sliders (in case changed via preset/sweep)
+    document.getElementById('slA').value = state.a;
+    document.getElementById('slB').value = state.b;
+    document.getElementById('slC').value = state.c;
+    document.getElementById('slD').value = state.d;
+    document.getElementById('slR').value = state.r;
+    document.getElementById('slH').value = state.H;
+    const slSpoke = document.getElementById('slSpoke');
+    slSpoke.max = 2 * state.H;
+    slSpoke.value = M.spoke;
+
+    // Harmonic tab readouts
+    document.getElementById('valH').textContent = `H = ${M.H} (1/${M.H})`;
+    document.getElementById('hdrPrimeStatus').textContent = M.HPrime ? 'PRIME HARMONIC' : (M.HDiv360 ? 'DIVISOR OF 360' : 'COMPOSITE');
+    document.getElementById('valSpoke').textContent = `${M.spoke}/${2 * M.H} = ${fmtRat(M.spokeFrac)} · ${M.spokeIsLobe ? 'LOBE (+1)' : 'SEAM (−1)'}`;
+    document.getElementById('valDepth').textContent = state.depth;
+    document.getElementById('valQ').textContent = state.qSqueeze.toFixed(2);
+
+    const stepDeg = 360 / M.H;
+    document.getElementById('harmFactorText').textContent =
+      `${M.H} = ${factorizeStr(M.H)} · Lobe Step ${stepDeg.toFixed(M.HDiv360 ? 1 : 4)}° (${M.HDiv360 ? 'exact 360° divisor' : 'incommensurate beat'})`;
+
+    const coprimes = coprimesOf(M.H);
+    document.getElementById('phiCountTag').textContent = `φ(${M.H}) = ${coprimes.length}`;
+    const previewCoprimes = coprimes.slice(0, 18).map(p => `${p}/${M.H}`).join(', ') + (coprimes.length > 18 ? `, … (${coprimes.length} total)` : '');
+    document.getElementById('harmCoprimeList').textContent = previewCoprimes;
+
+    // Right Tab 1: Calibration Telemetry
+    document.getElementById('rtClassId').textContent = M.clsId;
+    document.getElementById('kvAsymPole').textContent = `A = ${fmtRat(M.asym)} · p = ${fmtRat(M.pole)}`;
+    document.getElementById('kvResIso').textContent = `K = ${fmtRat(M.kRes)} · R = ${M.rIso.toFixed(3)}`;
+    document.getElementById('kvOrigin').textContent = `${fmtRat(M.g0)} · m = ${fmtRat(M.gp0)}`;
+    document.getElementById('kvConcav').textContent = `${fmtRat(M.gpp0)} · ${M.originZone.split(' ')[0]} ${M.originZone.split(' ')[1]}`;
+    document.getElementById('kvTangent').textContent =
+      Math.abs(M.x0) > 0.02 && !M.x0AtPole
+        ? `T₀: ${M.tan0Str} | T(${M.x0.toFixed(2)}): slope ${fmtNum(M.gpx0, 2)}`
+        : `T₀: ${M.tan0Str}`;
+    document.getElementById('kvClockScale').textContent = `${M.outerM} : ${M.innerN} (k = ${M.kMult})`;
+    document.getElementById('kvTicks').textContent = `${M.totalTicks} ticks · ${M.degPerTick.toFixed(2)}°`;
+    document.getElementById('kvSpoke').textContent = `${fmtRat(M.g0)} : ${M.innerG0} (${M.originDeg.toFixed(1)}°) · Bezel-Barrier 90°`;
+    document.getElementById('kvFractile').textContent = `${M.fStar.toFixed(4)} / ${fmtSigned(M.zStar, 3)}`;
+    document.getElementById('kvUnroll').textContent = `Re(w) = ${fmtRat(M.unrollRe)}`;
+    document.getElementById('kvFixed').textContent = `${M.fixedStr} · ${M.fixedType}`;
+    document.getElementById('kvClassName').textContent = M.clsName;
+
+    // Right Tab 2: Side Quests III Generalized Telemetry
+    document.getElementById('sqHBadge').textContent = `H = ${M.H}`;
+    document.getElementById('sqMoment').textContent = `m = ${M.H} (M_L=+1, M_S=−1)`;
+    document.getElementById('sqVanish').textContent = M.H === 1 ? 'None (fundamental H=1)' : `m = 1 .. ${M.H - 1} all zero`;
+    document.getElementById('sqRad').textContent = M.H === 6 ? '0.333333 (exact 1/3)' : M.rLobe.toFixed(6);
+    document.getElementById('sqCenterRad').textContent = M.H === 6 ? '0.333333 (exact 1/3)' : M.rCenter.toFixed(6);
+    const fmtMom = (v) => (Math.abs(v) > 0 && Math.abs(v) < 1e-5) ? v.toExponential(3) : v.toFixed(9);
+    document.getElementById('sqRadialMom').textContent =
+      `d=${M.depth}: ${fmtMom(M.eRad2)} · Lim: ${fmtMom(M.eRad2Lim)}${M.H === 6 ? ' (3/7)' : ''}`;
+    document.getElementById('sqHarmMom').textContent =
+      `d=${M.depth}: ${fmtMom(M.eZH)} · Lim: ${fmtMom(M.eZHLim)}${M.H === 6 ? ' (48/637)' : ''}`;
+    document.getElementById('sqSpokeTest').textContent =
+      `Spoke ${M.spoke}/${2 * M.H} · θ = ${M.spokeAngleDeg.toFixed(2)}° · cos(${M.H}θ) = ${M.spokeCosH > 0 ? '+1 (LOBE)' : '−1 (SEAM)'}`;
+    document.getElementById('sqQuadOrbit').textContent =
+      `c = ${fmtNum(M.cRe, 2)}${fmtSigned(M.cIm, 2)}i → ${M.escaped ? `Escapes at step ${M.escStep}` : 'Bounded Orbit (in Mandelbrot)'}`;
+    document.getElementById('sqQuantum').textContent =
+      `Lobe: +${M.wMagStr} · Seam: −${M.wMagStr} · Separable |W| ≤ 1`;
+
+    // Right Tab 3: Hypergeometric Bridge Telemetry
+    const pRatioStr = M.poleV === -1 ? '−x' : (M.poleV === 1 ? 'x' : `x/(${fmtRat(M.pole)})`);
+    document.getElementById('hypFormula').textContent =
+      `g(x) = ${fmtRat(M.g0)} ${M.gp0.n >= 0 ? '+' : '−'} ${fmtRatParen(mkRat(Math.abs(M.gp0.n), M.gp0.d))}x · ₁F₀(1; −; ${pRatioStr})`;
+    document.getElementById('hypRadius').textContent =
+      `Radius of Convergence |x| < |p| = ${Math.abs(M.poleV).toFixed(3)} · Equivalent to ₂F₁(1, 1; 1; ${pRatioStr})`;
+    document.getElementById('hypCoeffs').textContent =
+      M.coeffs.slice(0, 6).map((v, i) => `b${i}=${fmtNum(v, 3)}`).join(', ');
+    document.getElementById('hypSelectedExp').textContent =
+      `Surviving n: ${M.H}, ${3 * M.H}, ${5 * M.H}, ${7 * M.H}, ${9 * M.H}, …`;
+    document.getElementById('hypLg').textContent = M.Lg.toFixed(9);
+    document.getElementById('hypSg').textContent = M.Sg.toFixed(9);
+    document.getElementById('hypDiffG').textContent = (Math.abs(M.diffG) < 1e-6 && M.diffG !== 0) ? M.diffG.toExponential(4) : fmtSigned(M.diffG, 9);
+    document.getElementById('hyp3F2').textContent =
+      `L=${M.L3F2.toFixed(9)} · S=${M.S3F2.toFixed(9)} · Δ=${(Math.abs(M.diff3F2) < 1e-6 && M.diff3F2 !== 0) ? M.diff3F2.toExponential(3) : M.diff3F2.toFixed(9)}`;
+
+    // Sync H Button
+    const btnSync = document.getElementById('btnSyncH');
+    btnSync.textContent = state.syncHFromK ? 'Sync H ← k: ON' : 'Sync H ← k: OFF';
+    btnSync.className = 'btn sm ' + (state.syncHFromK ? 'primary' : '');
+  }
+
+  function refreshAll() {
+    cachedMath = computeMath();
+    syncUI(cachedMath);
+  }
+
+  let lastTs = performance.now();
+  function animate(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (state.playing) {
+      state.time += dt * (state.speed / 100);
+      if (state.autoOrbit) {
+        state.cam.targetYaw += dt * 0.28 * (state.speed / 100);
+      }
+      // Optional Harmonic Auto-Sweep across 1..360, Primes, or Divisors
+      if (state.sweepMode !== 'off') {
+        state.sweepAccum += dt * Math.max(0.25, Math.abs(state.speed) / 100);
+        const interval = state.sweepMode === 'all' ? 0.16 : 0.65;
+        if (state.sweepAccum >= interval) {
+          state.sweepAccum = 0;
+          state.syncHFromK = false;
+          if (state.sweepMode === 'all') {
+            state.H = (state.H % 360) + 1;
+          } else if (state.sweepMode === 'primes') {
+            const idx = PRIMES_360.findIndex(p => p > state.H);
+            state.H = idx === -1 ? PRIMES_360[0] : PRIMES_360[idx];
+          } else if (state.sweepMode === 'divisors') {
+            const idx = DIVISORS_360.findIndex(v => v > state.H);
+            state.H = idx === -1 ? DIVISORS_360[0] : DIVISORS_360[idx];
+          }
+          state.spokeIdx = Math.min(state.spokeIdx, 2 * state.H);
+          refreshAll();
+        }
+      }
+    }
+
+    // Smooth camera interpolation
+    state.cam.yaw += (state.cam.targetYaw - state.cam.yaw) * 0.14;
+    state.cam.pitch += (state.cam.targetPitch - state.cam.pitch) * 0.14;
+    state.cam.dist += (state.cam.targetDist - state.cam.dist) * 0.14;
+
+    // Render frame
+    const P = pal();
+    ctx.save();
+    ctx.scale(DPR, DPR);
+    const bgGrad = ctx.createRadialGradient(W * 0.5, Hpx * 0.48, 20, W * 0.5, Hpx * 0.5, Math.max(W, Hpx) * 0.72);
+    bgGrad.addColorStop(0, P.bg1);
+    bgGrad.addColorStop(1, P.bg0);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, Hpx);
+
+    const hudHidden = document.body.classList.contains('hud-hidden');
+    const safeL = hudHidden ? 12 : (W > 1180 ? 336 : (W > 900 ? 294 : 294));
+    const safeR = hudHidden ? 12 : (W > 1180 ? 344 : (W > 900 ? 298 : 12));
+    setPane(safeL, 56, Math.max(safeL + 240, W - safeR), Hpx - 60);
+    if (!cachedMath) cachedMath = computeMath();
+
+    if (state.mode === 0) renderHarmonicClock3D(cachedMath, P);
+    else if (state.mode === 1) renderHarmonyTower3D(cachedMath, P);
+    else if (state.mode === 2) renderPlanePhi3D(cachedMath, P);
+    else if (state.mode === 3) renderHypergeometric3D(cachedMath, P);
+    else if (state.mode === 4) renderSplitDeck(cachedMath, P);
+
+    ctx.restore();
+    requestAnimationFrame(animate);
+  }
+
+  /* ==========================================================================
+     12. POPULATE PRESET LISTS & WIRE INTERACTIVE CONTROLS
+     ========================================================================== */
+  const harmonicQuickGrid = document.getElementById('harmonicQuickGrid');
+  QUICK_HARMONICS.forEach(h => {
+    const btn = document.createElement('button');
+    const prime = isPrime(h);
+    const div = 360 % h === 0;
+    btn.className = 'btn sm mono ' + (prime ? 'gold' : (div ? 'primary' : ''));
+    btn.textContent = `1/${h}`;
+    btn.title = prime ? `Prime Harmonic H = ${h}` : (div ? `360° Divisor H = ${h}` : `Harmonic H = ${h}`);
+    btn.addEventListener('click', () => {
+      state.syncHFromK = false;
+      state.sweepMode = 'off';
+      state.H = h;
+      state.spokeIdx = Math.min(2, 2 * h);
+      refreshAll();
+    });
+    harmonicQuickGrid.appendChild(btn);
+  });
+
+  const atlasList = document.getElementById('atlasList');
+  function buildAtlasList() {
+    atlasList.innerHTML = '';
+    ATLAS_PRESETS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.className = 'preset-item' + (state.activePresetId === p.id ? ' active' : '');
+      btn.innerHTML = `
+        <div>
+          <div class="preset-name">${p.title}</div>
+          <div class="preset-meta mono">${p.sub}</div>
+        </div>
+        <span class="preset-badge mono">${p.id}</span>
+      `;
+      btn.addEventListener('click', () => {
+        state.a = p.a; state.b = p.b; state.c = p.c; state.d = p.d; state.r = p.r;
+        state.epsRe = 0; state.epsIm = 0; state.x0 = 0;
+        state.H = p.H; state.spokeIdx = Math.min(2, 2 * p.H);
+        state.activePresetId = p.id;
+        state.sweepMode = 'off';
+        buildAtlasList();
+        refreshAll();
+      });
+      atlasList.appendChild(btn);
+    });
+  }
+  buildAtlasList();
+
+  // Drawer tab switching
+  document.querySelectorAll('[data-ltab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ltab]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#leftDrawer .tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ltab-' + btn.dataset.ltab).classList.add('active');
+    });
+  });
+  document.querySelectorAll('[data-rtab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-rtab]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#rightDrawer .tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('rtab-' + btn.dataset.rtab).classList.add('active');
+    });
+  });
+
+  // 5-Mode switcher
+  function setMode(m) {
+    state.mode = m;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.mode) === m));
+    if (m === 1) { state.cam.targetYaw = 0.45; state.cam.targetPitch = 0.34; state.cam.targetDist = 6.5; }
+    else if (m === 2) { state.cam.targetYaw = 0.62; state.cam.targetPitch = 0.55; state.cam.targetDist = 6.2; }
+    else if (m === 3) { state.cam.targetYaw = 0.52; state.cam.targetPitch = 0.52; state.cam.targetDist = 6.1; }
+    else { state.cam.targetYaw = 0.48; state.cam.targetPitch = 0.62; state.cam.targetDist = 5.8; }
+  }
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => setMode(Number(btn.dataset.mode)));
+  });
+
+  // Sliders
+  const bindSlider = (id, key, parse = Number, post = null) => {
+    document.getElementById(id).addEventListener('input', (e) => {
+      let v = parse(e.target.value);
+      if (key === 'd' && v === 0) v = state.d > 0 ? -1 : 1;
+      state[key] = v;
+      if (post) post(v);
+      refreshAll();
+    });
+  };
+  bindSlider('slA', 'a');
+  bindSlider('slB', 'b');
+  bindSlider('slC', 'c');
+  bindSlider('slD', 'd');
+  bindSlider('slR', 'r');
+  bindSlider('slX0', 'x0', parseFloat);
+  bindSlider('slEpsR', 'epsRe', parseFloat);
+  bindSlider('slEpsI', 'epsIm', parseFloat);
+  bindSlider('slH', 'H', Number, (v) => { state.syncHFromK = false; state.sweepMode = 'off'; state.spokeIdx = Math.min(state.spokeIdx, 2 * v); });
+  bindSlider('slSpoke', 'spokeIdx');
+  bindSlider('slDepth', 'depth');
+  bindSlider('slQ', 'qSqueeze', parseFloat);
+
+  // Checkboxes
+  const bindChk = (id, key) => {
+    document.getElementById(id).addEventListener('change', (e) => { state[key] = e.target.checked; });
+  };
+  bindChk('chkLobes', 'showLobes');
+  bindChk('chkWave', 'showWave');
+  bindChk('chkGears', 'showGears');
+  bindChk('chkPrimes', 'showPrimes');
+  bindChk('chkTangents', 'showTangents');
+  bindChk('chkBezel360', 'showBezel360');
+  bindChk('chkPhiGrid', 'showPhiGrid');
+  bindChk('chkAutoOrbit', 'autoOrbit');
+
+  // Action buttons
+  document.getElementById('btnSlideHole').addEventListener('click', () => {
+    state.r = state.r >= 12 ? -12 : state.r + 1;
+    if (state.r === 0) state.r = 1;
+    refreshAll();
+  });
+  document.getElementById('btnSyncH').addEventListener('click', () => {
+    state.syncHFromK = !state.syncHFromK;
+    refreshAll();
+  });
+  document.getElementById('btnResetFlagship').addEventListener('click', () => {
+    state.a = 1; state.b = 3; state.c = 1; state.d = 2; state.r = 3;
+    state.epsRe = 0; state.epsIm = 0; state.x0 = 0; state.H = 6; state.spokeIdx = 2;
+    state.sweepMode = 'off'; state.activePresetId = 'CLK-0001';
+    buildAtlasList();
+    refreshAll();
+  });
+  document.getElementById('btnJuliaPulse').addEventListener('click', () => {
+    state.a = 1; state.b = 3; state.c = 1; state.d = 2; state.r = 3;
+    state.epsRe = -6.25; state.epsIm = 0.75;
+    setMode(2);
+    refreshAll();
+  });
+  document.getElementById('btnClearEps').addEventListener('click', () => {
+    state.epsRe = 0; state.epsIm = 0;
+    refreshAll();
+  });
+
+  // Prime & Sweep buttons
+  document.getElementById('btnNextPrime').addEventListener('click', () => {
+    state.syncHFromK = false; state.sweepMode = 'off';
+    const next = PRIMES_360.find(p => p > state.H) || PRIMES_360[0];
+    state.H = next; state.spokeIdx = Math.min(2, 2 * next);
+    refreshAll();
+  });
+  document.getElementById('btnPrevPrime').addEventListener('click', () => {
+    state.syncHFromK = false; state.sweepMode = 'off';
+    const prev = [...PRIMES_360].reverse().find(p => p < state.H) || PRIMES_360[PRIMES_360.length - 1];
+    state.H = prev; state.spokeIdx = Math.min(2, 2 * prev);
+    refreshAll();
+  });
+  document.getElementById('btnSweepAll').addEventListener('click', () => { state.sweepMode = 'all'; state.playing = true; document.getElementById('btnPlay').textContent = 'Pause'; });
+  document.getElementById('btnSweepPrimes').addEventListener('click', () => { state.sweepMode = 'primes'; state.playing = true; document.getElementById('btnPlay').textContent = 'Pause'; });
+  document.getElementById('btnSweepDiv').addEventListener('click', () => { state.sweepMode = 'divisors'; state.playing = true; document.getElementById('btnPlay').textContent = 'Pause'; });
+  document.getElementById('btnStopSweep').addEventListener('click', () => { state.sweepMode = 'off'; });
+
+  // Playback & Speed Lever
+  document.getElementById('btnPlay').addEventListener('click', () => {
+    state.playing = !state.playing;
+    document.getElementById('btnPlay').textContent = state.playing ? 'Pause' : 'Play';
+  });
+  document.getElementById('slSpeed').addEventListener('input', (e) => {
+    state.speed = Number(e.target.value);
+    document.getElementById('valSpeed').textContent = (state.speed >= 0 ? '+' : '') + state.speed + '%';
+  });
+
+  // Camera Presets
+  document.getElementById('btnCamIso').addEventListener('click', () => { state.cam.targetYaw = 0.48; state.cam.targetPitch = 0.62; state.cam.targetDist = 5.2; state.cam.panX = 0; state.cam.panY = 0; });
+  document.getElementById('btnCamTop').addEventListener('click', () => { state.cam.targetYaw = 0.0; state.cam.targetPitch = 1.54; state.cam.targetDist = 4.9; state.cam.panX = 0; state.cam.panY = 0; });
+  document.getElementById('btnCamSide').addEventListener('click', () => { state.cam.targetYaw = 0.22; state.cam.targetPitch = 0.16; state.cam.targetDist = 5.4; state.cam.panX = 0; state.cam.panY = 0; });
+  document.getElementById('btnCamReset').addEventListener('click', () => { state.cam.targetYaw = 0.48; state.cam.targetPitch = 0.62; state.cam.targetDist = 5.2; state.cam.panX = 0; state.cam.panY = 0; });
+
+  // Theme, HUD & Hi-Res PNG Snapshot
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    state.lightTheme = !state.lightTheme;
+    document.documentElement.classList.toggle('light', state.lightTheme);
+    document.getElementById('btnTheme').textContent = state.lightTheme ? 'Obsidian' : 'Porcelain';
+  });
+  document.getElementById('btnHud').addEventListener('click', () => {
+    document.body.classList.toggle('hud-hidden');
+  });
+  document.getElementById('btnSnap').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = `SVH_3D_Argand_Clock_H${state.H}_${cachedMath.clsId}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  // Pointer Orbit, Pan & Wheel Zoom
+  let dragging = false, dragShift = false, lastX = 0, lastY = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    dragging = true; dragShift = e.shiftKey; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if (dragShift || e.shiftKey) {
+      state.cam.panX += dx; state.cam.panY += dy;
+    } else {
+      state.cam.targetYaw -= dx * 0.008;
+      state.cam.targetPitch = Math.max(0.05, Math.min(1.56, state.cam.targetPitch + dy * 0.008));
+    }
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    state.cam.targetDist = Math.max(2.6, Math.min(11.0, state.cam.targetDist * (1 + e.deltaY * 0.0011)));
+  }, { passive: false });
+  canvas.addEventListener('dblclick', () => {
+    state.cam.targetYaw = 0.48; state.cam.targetPitch = 0.62; state.cam.targetDist = 5.2; state.cam.panX = 0; state.cam.panY = 0;
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key >= '1' && e.key <= '5') setMode(Number(e.key) - 1);
+    else if (e.key === ' ') { e.preventDefault(); document.getElementById('btnPlay').click(); }
+    else if (e.key === 'h' || e.key === 'H') document.getElementById('btnHud').click();
+    else if (e.key === 't' || e.key === 'T') document.getElementById('btnTheme').click();
+    else if (e.key === 'r' || e.key === 'R') document.getElementById('btnCamReset').click();
+    else if (e.key === 'p' || e.key === 'P') document.getElementById('btnNextPrime').click();
+    else if (e.key === ']') { state.syncHFromK = false; state.H = Math.min(360, state.H + 1); refreshAll(); }
+    else if (e.key === '[') { state.syncHFromK = false; state.H = Math.max(1, state.H - 1); refreshAll(); }
+  });
+
+  // Initialize
+  refreshAll();
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
