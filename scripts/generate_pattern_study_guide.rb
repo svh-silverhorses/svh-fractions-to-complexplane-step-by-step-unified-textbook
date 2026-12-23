@@ -404,10 +404,10 @@ def build_fig_23(box_stats)
       <rect x="526" y="396" width="476" height="90" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.4"/>
       <rect x="536" y="406" width="84" height="24" rx="6" fill="#d97706"/>
       <text x="578" y="422" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#ffffff">RUNG 1 · T</text>
-      <text x="630" y="422" font-family="Avenir Next, sans-serif" font-size="10.6" font-weight="700" fill="#92400e">One Fixed Clock Rim: T Marks, Infinite Fiber per Mark</text>
-      <text x="536" y="444" font-family="Avenir Next, sans-serif" font-size="9" fill="#78350f">• A physical 12:60 (72-tick) rim holds only 72 distinct tick positions.</text>
+      <text x="630" y="422" font-family="Avenir Next, sans-serif" font-size="10.6" font-weight="700" fill="#92400e">One Fixed Clock Border: T Marks, Infinite Fiber per Mark</text>
+      <text x="536" y="444" font-family="Avenir Next, sans-serif" font-size="9" fill="#78350f">• A physical 12:60 (72-tick) border holds only 72 distinct tick positions.</text>
       <text x="536" y="460" font-family="Avenir Next, sans-serif" font-size="9" fill="#78350f">• Yet infinitely many rational maps share each mark (sliding hole r or scaling K/p).</text>
-      <text x="536" y="474" font-family="SF Mono, monospace" font-size="8.3" font-weight="700" fill="#b45309">Pigeonhole collapse: ∞ rational formulas → 1 discrete spoke on the clock rim.</text>
+      <text x="536" y="474" font-family="SF Mono, monospace" font-size="8.3" font-weight="700" fill="#b45309">Pigeonhole collapse: ∞ rational formulas → 1 discrete spoke on the clock border.</text>
 
       <!-- BOTTOM SUMMARY STRIP -->
       <rect x="20" y="514" width="1000" height="30" rx="9" fill="#0f172a"/>
@@ -589,9 +589,9 @@ guide_template = <<~'MD'
 
   > **Figure 23 (Theoretical Maximum Ladder):** Left — exact computer-verified counts of valid rational clocks inside integer boxes $[-B, B]$ ($B = 1..6$) track Euler's $\zeta(4) = \pi^4 / 90$ fifth-power law into the billions; Right — the four cardinalities separating finite dials, bounded integer boxes, countable rational infinity ($\aleph_0$), and uncountable complex continua ($\mathfrak{c} = 2^{\aleph_0}$).
 
-  ### Rung 1 — Fixing One Physical Clock Face (Finite Rim, Infinite Fiber)
+  ### Rung 1 — Fixing One Physical Clock Face (Finite Boundary Border, Infinite Fiber)
 
-  Suppose you freeze a single physical dial — say our Chapter 1 flagship `12 : 60` clock with `72` fine ticks. On the rim itself there are only **72 discrete tick positions** (`0°, 5°, 10°, ..., 355°`). Yet by the Pigeonhole Principle, **infinitely many** distinct rational functions collapse onto every single tick mark:
+  Suppose you freeze a single physical dial — say our Chapter 1 flagship `12 : 60` clock with `72` fine ticks. Along the boundary border itself there are only **72 discrete tick positions** (`0°, 5°, 10°, ..., 355°`). Yet by the Pigeonhole Principle, **infinitely many** distinct rational functions collapse onto every single tick mark:
   - Keep $g(x) = 1 + \frac{2}{x + 1}$ fixed and slide the removable hole across every integer $r \in \mathbb{Z} \setminus \{0, -1\}$ — an **infinite sequence of quadratic expressions** all landing on the exact same `3 : 15 (90°)` spoke.
   - Even among reduced curves without holes, scaling residue $K \mapsto mK$ and pole $p \mapsto mp$ simultaneously keeps $g(0) = A - \frac{mK}{mp} = A - \frac{K}{p}$ strictly locked on the exact same spoke while changing the tangent slope $g'(0) = -\frac{K}{m p^2}$ across infinitely many values.
 

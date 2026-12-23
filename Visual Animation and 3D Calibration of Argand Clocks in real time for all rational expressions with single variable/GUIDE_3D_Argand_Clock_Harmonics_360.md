@@ -38,7 +38,7 @@ A defining feature of the 3D observatory is **unclamped 360° over-and-under sph
 
 ![Figure 2 — Top Dial View at +90° Paired With Live Generalized Side Quests III Telemetry](screenshots/img_01_top_dial_harmonic_clock.png)
 
-> **Figure 2 (Top Dial View — `Top +90°`):** Looking straight down along $-Z$ onto the `1/6` clock ($H = 6$). Solid cyan rays mark the six **Lobe directions** $L_6 = \{\zeta_6^j\}$ touching the outer rim; dashed gold rays pierce the six **Seam directions** $S_6 = \{\eta_6 \zeta_6^j\}$ where neighboring lobes kiss tangentially inside the rim. The right drawer reports exact 9-digit verification of *Perplexity Side Quests III* Tables 1 and 3: $\mathbb{E}\lvert Z_2 \rvert^2 = 0.423280423 \to 3/7$, $\mathbb{E}[Z_2^6] = 0.075353076 \to 48/637$, and optical entanglement witness $W_6 = \pm 8.00$.
+> **Figure 2 (Top Dial View — `Top +90°`):** Looking straight down along $-Z$ onto the `1/6` clock ($H = 6$). Solid cyan rays mark the six **Lobe directions** $L_6 = \{\zeta_6^j\}$ touching the outer boundary border; dashed gold rays pierce the six **Seam directions** $S_6 = \{\eta_6 \zeta_6^j\}$ where neighboring lobes kiss tangentially inside the boundary border. The right drawer reports exact 9-digit verification of *Perplexity Side Quests III* Tables 1 and 3: $\mathbb{E}\lvert Z_2 \rvert^2 = 0.423280423 \to 3/7$, $\mathbb{E}[Z_2^6] = 0.075353076 \to 48/637$, and optical entanglement witness $W_6 = \pm 8.00$.
 
 For **any integer harmonic $H \in \{1, 2, \dots, 360\}$**, the studio generalizes every proposition of *Perplexity Side Quests III*:
 
@@ -70,7 +70,7 @@ $$
 
 When $\sin(\text{pitch}) \lt 0$, the rendering engine automatically reverses its 3D layer order and illuminates:
 - The **3D Bezel Wall & Vertical Center Axle Spindle**, linking the top cyan pearl hub ($z = +0.07$) to the underneath violet pearl hub ($z = -0.08$).
-- **Back-Face Conjugate Engraving** ($z = -0.055$): iridescent violet outer rim, dashed gold inner proportional ring, golden underside seam contact pearls, and a conjugate mirror reflection of the harmonic wave.
+- **Back-Face Conjugate Engraving** ($z = -0.055$): iridescent violet outer boundary border, dashed gold inner proportional ring, golden underside seam contact pearls, and a conjugate mirror reflection of the harmonic wave.
 - **Unobstructed Conjugate Orientation Badge:** Displays the live underneath conjugate readout ($\bar{u} = e^{-i\theta}$, $H = 6$) alongside the violet `Under −90°` attitude pill in the bottom bar.
 
 ---

@@ -81,10 +81,10 @@
   <rect x="526" y="396" width="476" height="90" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.4"/>
   <rect x="536" y="406" width="84" height="24" rx="6" fill="#d97706"/>
   <text x="578" y="422" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#ffffff">RUNG 1 · T</text>
-  <text x="630" y="422" font-family="Avenir Next, sans-serif" font-size="10.6" font-weight="700" fill="#92400e">One Fixed Clock Rim: T Marks, Infinite Fiber per Mark</text>
-  <text x="536" y="444" font-family="Avenir Next, sans-serif" font-size="9" fill="#78350f">• A physical 12:60 (72-tick) rim holds only 72 distinct tick positions.</text>
+  <text x="630" y="422" font-family="Avenir Next, sans-serif" font-size="10.6" font-weight="700" fill="#92400e">One Fixed Clock Border: T Marks, Infinite Fiber per Mark</text>
+  <text x="536" y="444" font-family="Avenir Next, sans-serif" font-size="9" fill="#78350f">• A physical 12:60 (72-tick) border holds only 72 distinct tick positions.</text>
   <text x="536" y="460" font-family="Avenir Next, sans-serif" font-size="9" fill="#78350f">• Yet infinitely many rational maps share each mark (sliding hole r or scaling K/p).</text>
-  <text x="536" y="474" font-family="SF Mono, monospace" font-size="8.3" font-weight="700" fill="#b45309">Pigeonhole collapse: ∞ rational formulas → 1 discrete spoke on the clock rim.</text>
+  <text x="536" y="474" font-family="SF Mono, monospace" font-size="8.3" font-weight="700" fill="#b45309">Pigeonhole collapse: ∞ rational formulas → 1 discrete spoke on the clock border.</text>
 
   <!-- BOTTOM SUMMARY STRIP -->
   <rect x="20" y="514" width="1000" height="30" rx="9" fill="#0f172a"/>

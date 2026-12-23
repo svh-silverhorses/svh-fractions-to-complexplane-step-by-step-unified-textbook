@@ -1449,7 +1449,7 @@
       drawCircle3D(0, 0, uz, R * 1.07, 96, P.violet, isUnder ? 2.1 : 0.9, isUnder ? P.ringFace : null);
       drawCircle3D(0, 0, uz - 0.005, R * 0.99, 96, P.gold, isUnder ? 1.5 : 0.7, null, [5, 4]);
       drawCircle3D(0, 0, uz - 0.01, RInner, 72, P.violet, isUnder ? 1.35 : 0.6, null, [3, 4]);
-      // 3D Vertical Bezel Rim Thickness Struts (connects Top Dial z=+0.03 to Underneath Dial z=-0.055)
+      // 3D Vertical Bezel Border Thickness Struts (connects Top Dial z=+0.03 to Underneath Dial z=-0.055)
       for (let deg = 0; deg < 360; deg += 15) {
         const rad = deg * Math.PI / 180;
         const pRim = clockXY(R * 1.07, rad);
@@ -1518,7 +1518,7 @@
         drawLabel3D([-RB - 0.28, 0, 0.02], `270° (9:${9 * M.kMult})`, P.muted, 9.2);
       }
 
-      // Calibrated Rational Fine Rim Ticks (T = M * d_tick)
+      // Calibrated Rational Fine Border Ticks (T = M * d_tick)
       const ticks = Math.min(288, M.totalTicks);
       for (let t = 0; t < ticks; t++) {
         const th = (t / ticks) * Math.PI * 2;

@@ -291,7 +291,7 @@ def build_fig_02
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="Calibrated 12 to 60 Argand clock for Q(x) with 72 outer sixth-ticks, 60 inner 1 to 5 units, and explicit Bezel-Barrier Tangent lines">
       <rect width="980" height="540" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Figure 1.2 — Calibrated 12 : 60 Argand Clock for Q(x): 72 Outer Sixth-Ticks &amp; Bezel-Barrier Tangents</text>
-      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Multiplier k = 5 locks inner 5·g(x) (60 units, 6°) to outer g(x) (12 hours, 72 sixth-ticks at 5°). Dashed rim lines show exact circle tangents.</text>
+      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Multiplier k = 5 locks inner 5·g(x) (60 units, 6°) to outer g(x) (12 hours, 72 sixth-ticks at 5°). Dashed border lines show exact circle tangents.</text>
 
       <!-- Main Wheel Canvas -->
       <rect x="24" y="72" width="676" height="446" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
@@ -307,7 +307,7 @@ def build_fig_02
       #{outer_ticks}
       #{inner_ticks}
 
-      <!-- EXPLICIT RIM TANGENT LINES orthogonal to flagship spokes! -->
+      <!-- EXPLICIT BEZEL-BARRIER TANGENT LINES orthogonal to flagship spokes -->
       #{clock_rim_tangent(cx, cy, r_out, 40.0, 26.0, "#475569", 1.7)}
       #{clock_rim_tangent(cx, cy, r_out, 60.0, 28.0, "#0369a1", 1.9)}
       #{clock_rim_tangent(cx, cy, r_out, 90.0, 38.0, "#be123c", 2.4)}
@@ -687,7 +687,7 @@ def build_fig_04
       <text x="261" y="484" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#0369a1">f′(x) = −1 / (x + 2)²   ⇒   |f′(0)| = 0.25 (quarter-tick)</text>
       <text x="261" y="498" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.4" fill="#0c4a6e">Isometric radius R_iso = √|K| = √1 = 1 (x = −3 and x = −1)</text>
 
-      <!-- RIGHT PANEL: 12:72 48-TICK ARGAND CIRCLE WITH RIM TANGENTS -->
+      <!-- RIGHT PANEL: 12:72 48-TICK ARGAND CIRCLE WITH BEZEL-BARRIER TANGENTS -->
       <rect x="514" y="72" width="442" height="446" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
       <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Classic 12 : 72 Clock (48 Ticks) &amp; Bezel-Barrier Tan</text>
 
@@ -697,7 +697,7 @@ def build_fig_04
       <line x1="#{fmt(cx)}" y1="#{fmt(cy - ro - 6)}" x2="#{fmt(cx)}" y2="#{fmt(cy + ro + 6)}" stroke="#e2e8f0" stroke-width="1.2"/>
       #{ticks48}
 
-      <!-- Rim tangent lines at 45° (crimson 1.5/9) and 60° (isometric 2/12) and 90° (3/18) -->
+      <!-- Bezel-barrier tangent lines at 45° (crimson 1.5/9) and 60° (isometric 2/12) and 90° (3/18) -->
       #{clock_rim_tangent(cx, cy, ro, 45.0, 32.0, "#be123c", 2.3)}
       #{clock_rim_tangent(cx, cy, ro, 60.0, 24.0, "#0369a1", 1.8)}
       #{clock_rim_tangent(cx, cy, ro, 90.0, 24.0, "#d97706", 1.8)}
@@ -844,7 +844,7 @@ def build_fig_05
       <text x="261" y="484" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#0369a1">Exact Möbius Twin: φ(x) = 2 − f(x − 1)  ⇒  φ′(1) = +0.25</text>
       <text x="261" y="498" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="9.4" fill="#0c4a6e">Scale-Invariant Ratio: (k·c_u) / (k·c_u + k·c_o) = c_u / (c_u + c_o) for all k &gt; 0</text>
 
-      <!-- RIGHT PANEL: ARGAND CIRCLE WITH RIM TANGENTS -->
+      <!-- RIGHT PANEL: ARGAND CIRCLE WITH BEZEL-BARRIER TANGENTS -->
       <rect x="514" y="72" width="442" height="446" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
       <text x="532" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#047857">B. Newsvendor Fractile, z* &amp; Bezel-Barrier Tan (12:72)</text>
 
@@ -854,7 +854,7 @@ def build_fig_05
       <line x1="#{fmt(cx)}" y1="#{fmt(cy - ro - 6)}" x2="#{fmt(cx)}" y2="#{fmt(cy + ro + 6)}" stroke="#e2e8f0" stroke-width="1.2"/>
       #{ticks_r}
 
-      <!-- Rim tangent lines at 180° (6/36 crimson) and 270° (9/54 blue) -->
+      <!-- Bezel-barrier tangent lines at 180° (6/36 crimson) and 270° (9/54 blue) -->
       #{clock_rim_tangent(cx, cy, ro, 180.0, 44.0, "#be123c", 2.2)}
       #{clock_rim_tangent(cx, cy, ro, 270.0, 26.0, "#0369a1", 1.8)}
 
@@ -958,7 +958,7 @@ def build_fig_06
       <circle cx="346" cy="#{fmt(ay)}" r="80" fill="rgba(190,18,60,0.08)" stroke="#be123c" stroke-width="2.2"/>
       <circle cx="321" cy="#{fmt(ay)}" r="45" fill="rgba(190,18,60,0.12)" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4 3"/>
 
-      <!-- Witness triangle + explicit rim tangent at P -->
+      <!-- Witness triangle + explicit bezel-barrier tangent at P -->
       #{math_circle_tangent(146.0, ay, 80.0, 58.0, 34.0, "#0f172a", 1.9)}
       <line x1="#{fmt(px)}" y1="#{fmt(py)}" x2="#{fmt(z1x)}" y2="#{fmt(ay)}" stroke="#047857" stroke-width="1.8"/>
       <line x1="#{fmt(px)}" y1="#{fmt(py)}" x2="#{fmt(z2x)}" y2="#{fmt(ay)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>

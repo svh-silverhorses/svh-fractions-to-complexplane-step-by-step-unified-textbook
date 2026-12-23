@@ -21,7 +21,7 @@ $$
 Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5},
 $$
 
-and carrying it all the way from basic fraction rules through quadratic factoring, Euclidean GCD locks, hole and pole limits, first and second derivatives, **explicit tangent lines on both Cartesian graphs and circle rims**, to constructing its own custom-adjusted **12 : 60 Argand clock** (with 72 outer sixth-hour ticks and 60 inner 1:5 units). We then compare that clock directly against the classic **12 : 72 (48-tick)** reference fraction $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ and the **Newsvendor critical fractile** $\phi(x) = \frac{x}{x + 1}$, proving why **every** rational fraction automatically builds directly proportional Argand circles inside the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$ — where every complex number is viewed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin**.
+and carrying it all the way from basic fraction rules through quadratic factoring, Euclidean GCD locks, hole and pole limits, first and second derivatives, **explicit tangent lines on both Cartesian graphs and circle boundary borders**, to constructing its own custom-adjusted **12 : 60 Argand clock** (with 72 outer sixth-hour ticks and 60 inner 1:5 units). We then compare that clock directly against the classic **12 : 72 (48-tick)** reference fraction $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ and the **Newsvendor critical fractile** $\phi(x) = \frac{x}{x + 1}$, proving why **every** rational fraction automatically builds directly proportional Argand circles inside the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$ — where every complex number is viewed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin**.
 
 ---
 
@@ -272,7 +272,7 @@ maps outer origin height $g(0) = 3$ straight onto inner partner $5 \cdot g(0) = 
 
 Taking the least common denominator gives **$d = \mathrm{lcm}(2, 3) = 6$ ticks per outer hour** ($\Delta h = \frac{1}{6}$, **5° per tick**, 12 × 6 = **72 outer ticks**). Check how cleanly **every** landmark snaps dead onto an exact tick mark:
 
-| Input $x$ | Output $g(x)$ | Inner $5\cdot g(x)$ | Exact Angle $\theta = 30^\circ g(x)$ | Outer Tick (# of 72) | Derivative $g'(x) = -\frac{2}{(x+1)^2}$ | Zone & Rim Landmark on Figure 1.2 |
+| Input $x$ | Output $g(x)$ | Inner $5\cdot g(x)$ | Exact Angle $\theta = 30^\circ g(x)$ | Outer Tick (# of 72) | Derivative $g'(x) = -\frac{2}{(x+1)^2}$ | Zone & Boundary Border Landmark on Figure 1.2 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **−3** | **0** | 0 | **0°** | Tick #0 (12/60) | −0.5000 | Top zero anchor; Zone 1 |
 | **$x \to \infty$** | **1** | 5 | **30°** | Tick #6 (1/5) | 0 | Horizontal asymptote |
@@ -505,7 +505,7 @@ Under iteration $z_{n+1} = R_\varepsilon(z_n)$ (for example $\varepsilon = -6.25
 
 ### Route 2 — Recursive 6-Fold Circle Constellations Inside the Dual-Scale Clock
 
-Pairing conformal circle scaling ($r \mapsto r/3$) with the 6-fold rotational symmetry of the 12 : 72 clock packs 1 central disk plus 6 tangent lobes touching the rim cleanly at every even hour (`12/72`, `2/12`, `4/24`, `6/36`, `8/48`, `10/60`). Repeating across four levels yields 1 + 7 + 49 + 343 = 400 nested circles and exact **Hausdorff dimension** $D = \frac{\ln 7}{\ln 3} \approx 1.7712$.
+Pairing conformal circle scaling ($r \mapsto r/3$) with the 6-fold rotational symmetry of the 12 : 72 clock packs 1 central disk plus 6 tangent lobes touching the boundary border cleanly at every even hour (`12/72`, `2/12`, `4/24`, `6/36`, `8/48`, `10/60`). Repeating across four levels yields 1 + 7 + 49 + 343 = 400 nested circles and exact **Hausdorff dimension** $D = \frac{\ln 7}{\ln 3} \approx 1.7712$.
 
 ![Figure 1.7: Classic concentric Mobius circle images alongside the 400-circle 6-fold fractal seated inside the 12:72 Argand clock](../figures/fig_07_mobius_circles_and_fractal_bridge.svg)
 

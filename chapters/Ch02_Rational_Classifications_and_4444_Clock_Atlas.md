@@ -215,7 +215,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 ## 2.8 Class 07 — Fractional-Pole Non-Monic Clocks (c = 2..6)
 
 > **Teaching Commentary — Fractional Poles & Why Clock Tick Counts Jump to 72, 96, or 144:**  
-> In Class 07, the leading denominator coefficient $c \in \{2, 3, 4, 5, 6\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\text{pole}} = -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}, \dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand rim into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks.
+> In Class 07, the leading denominator coefficient $c \in \{2, 3, 4, 5, 6\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\text{pole}} = -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}, \dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand boundary border into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks.
 
 ![Class 07 — Fractional-Pole Non-Monic Clocks (c = 2..6)](../figures/fig_17_class07_fractional_pole_high_ticks.svg)
 

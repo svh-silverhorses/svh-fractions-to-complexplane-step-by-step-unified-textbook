@@ -630,7 +630,7 @@ end
 
 # Helper: builds a clean, spacious 2-panel classification teaching SVG (960 x 460)
 # Left: Actual Cartesian graph of 2–3 representative rational functions + tangent lines (+ special overlay!)
-# Right: Calibrated Argand Clock with rim tangent line + teaching summary card
+# Right: Calibrated Argand Clock with bezel-barrier tangent line + teaching summary card
 def build_class_svg(cls_info, reps, title, subtitle, left_title, right_title, extra_mode = nil)
   e0 = reps[0]
   col = cls_info[:color]
@@ -1244,7 +1244,7 @@ build_fig_00_reader_guide
 INTERLUDES = [
   {
     topic: "Tangent Line Spotlight",
-    body: "A tangent line $T_{x_0}(x) = g(x_0) + g'(x_0)(x - x_0)$ is the **best straight-line imitation** of a curved rational function right next to $x_0$. Whenever the second derivative satisfies $g''(x_0) \\gt 0$ (concave up, as on the right branch of positive-residue hyperbolas), the entire tangent line rests strictly **underneath** the curve; whenever $g''(x_0) \\lt 0$ (concave down, as in Newsvendor critical fractiles), the tangent line sits strictly **above** the curve. On the corresponding Argand circle, that same tangent geometry appears as a straight line touching the rim at an exact $90^\\circ$ right angle to the radial spoke."
+    body: "A tangent line $T_{x_0}(x) = g(x_0) + g'(x_0)(x - x_0)$ is the **best straight-line imitation** of a curved rational function right next to $x_0$. Whenever the second derivative satisfies $g''(x_0) \\gt 0$ (concave up, as on the right branch of positive-residue hyperbolas), the entire tangent line rests strictly **underneath** the curve; whenever $g''(x_0) \\lt 0$ (concave down, as in Newsvendor critical fractiles), the tangent line sits strictly **above** the curve. On the corresponding Argand circle, that same tangent geometry appears as a straight line touching the boundary border at an exact $90^\\circ$ right angle to the radial spoke."
   },
   {
     topic: "Derivative & Local Circle Scaling",
@@ -1466,7 +1466,7 @@ class_commentaries = [
   ],
   [
     "Fractional Poles & Why Clock Tick Counts Jump to 72, 96, or 144",
-    "In Class 07, the leading denominator coefficient $c \\in \\{2, 3, 4, 5, 6\\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\\text{pole}} = -\\frac{1}{2}, -\\frac{2}{3}, -\\frac{3}{4}, \\dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \\frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand rim into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks."
+    "In Class 07, the leading denominator coefficient $c \\in \\{2, 3, 4, 5, 6\\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\\text{pole}} = -\\frac{1}{2}, -\\frac{2}{3}, -\\frac{3}{4}, \\dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \\frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand boundary border into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks."
   ],
   [
     "Proper Fractions ($A = 0$) & The Constant-Area Tangent Triangle",
@@ -1560,7 +1560,7 @@ guide = <<~MD
 
   1. **Algebra & Singularities:** Factoring top and bottom cancels $(x - 5)$, leaving a pinpoint hollow **removable hole at `(5, 4/3)`**, a **vertical pole wall at `x = −1`**, a **horizontal asymptote floor at `A = 1`**, and a positive **residue `K = +2`** in `g(x) = 1 + 2/(x + 1)`.
   2. **Origin Tangent Line:** Reading `T₀(x) = 3 − 2x` immediately tells you two calculus facts at `x = 0` without doing any algebra: the curve crosses the y-axis at height **`g(0) = 3`**, and its instantaneous tangent slope there is **`g′(0) = −2`**.
-  3. **Calibrated Argand Clock:** **`12:60`** means a 12-hour outer ring locked to a 60-unit inner ring (direct-proportionality multiplier **`k = 5`**, so `inner = 5 × outer`). **`72`** outer ticks divide the 360° circle into **5° steps** (`360° / 72 = 5°`, six ticks per outer hour). The flagship origin spoke **`3 : 15 (90°)`** plots outer `3` paired with inner `5 × 3 = 15` pointing straight East at **90°** clockwise from 12 o'clock, carrying an orthogonal tangent line along the rim.
+  3. **Calibrated Argand Clock:** **`12:60`** means a 12-hour outer ring locked to a 60-unit inner ring (direct-proportionality multiplier **`k = 5`**, so `inner = 5 × outer`). **`72`** outer ticks divide the 360° circle into **5° steps** (`360° / 72 = 5°`, six ticks per outer hour). The flagship origin spoke **`3 : 15 (90°)`** plots outer `3` paired with inner `5 × 3 = 15` pointing straight East at **90°** clockwise from 12 o'clock, carrying an orthogonal tangent line along the boundary border.
   4. **Fractiles & Extended Plane $\\Phi$:** The critical fractile **`F* = 0.333`** corresponds to standard Normal quantile **`z* = −0.43`**. Lifting $g(z)$ onto the extended complex plane $\\Phi = \\mathbb{C} \\cup \\{\\infty\\}$ (where every complex number is a rotation vector anchored at the origin), the circle $\\lvert z \\rvert = 1$ passes through the pole $z = -1$ and unrolls into the vertical straight line **`Re(w) = 2`**. Under iteration $z_{n+1} = g(z_n)$, orbits converge toward the real fixed point **`+1.73`** ($+\\sqrt{3}$) and repel from **`−1.73`** ($-\\sqrt{3}$).
 
   ---
@@ -1574,11 +1574,11 @@ guide = <<~MD
   | **ID** | `Clock_ID` | Unique catalog code from `CLK-0001` to `CLK-4444`. Every block of 404 IDs belongs to one classification (`C01`–`C11`). |
   | **Rational Expression $R(x)$** | `Unreduced_Rational_R_x` | Single-variable rational fraction $\\frac{P(x)}{Q(x)}$ before canceling the shared factor $(x - r)$. In Volumes 01–11, `x²` and true minus `−` keep all 404 rows readable at a glance. |
   | **Reduced Form $g(x)$** | `Reduced_Mixed_g_x`, `Asymptote_A`, `Residue_K` | Canonical mixed-fraction form $g(x) = A + \\frac{K}{x - p}$ (or flat non-nested $a/c + p_{\\text{num}} / (p_{\\text{den}}(cx + d))$ when $c \\gt 1$). Read $A$ as the horizontal asymptote and the sign of $K$ as the quadrant orientation of the hyperbola branches. |
-  | **Hole $(r, y)$** | `Hole_x`, `Hole_Limit_y` | Exact coordinate $\\left(r,\\; \\lim_{x \\to r} R(x)\\right)$ of the canceled $0/0$ puncture. Drawn as a hollow white circle on both the Cartesian graph and the Argand clock rim. |
+  | **Hole $(r, y)$** | `Hole_x`, `Hole_Limit_y` | Exact coordinate $\\left(r,\\; \\lim_{x \\to r} R(x)\\right)$ of the canceled $0/0$ puncture. Drawn as a hollow white circle on both the Cartesian graph and the Argand clock boundary border. |
   | **Pole** | `Vertical_Pole` | Exact vertical asymptote $x = p = -d/c$ where $g(p) = \\infty$ on $\\Phi$. Drawn as a dashed crimson vertical line on Cartesian graphs. |
   | **Origin Tangent $T_0(x)$** | `Origin_Tangent_T0`, `Origin_g0`, `Origin_Slope_gp0` | Exact straight line $y = g(0) + g'(0)x$ kissing the curve at $x = 0$. Fractional slopes appear in parentheses like `y = 3/2 − (1/4)x` so `(1/4)x` is never misread as `1/(4x)`. |
   | **Clock ($M:kM$)** | `Clock_Scale_M_kM`, `Multiplier_k` | Direct-proportionality ring pair: outer ring has $M$ hours ($M = 12$, or $M = 24$ when $\\lvert g(0) \\rvert \\ge 12$), and inner ring has $N = kM$ units so every spoke satisfies $n_{\\text{inner}} = k \\cdot h_{\\text{outer}}$. |
-  | **Ticks** | `Outer_Ticks_T`, `Deg_Per_Tick` | Total fine ticks carved around the outer rim, chosen via least common denominator of landmark outputs. Angular spacing between adjacent ticks is $\\Delta\\theta = 360^\\circ / T$. |
+  | **Ticks** | `Outer_Ticks_T`, `Deg_Per_Tick` | Total fine ticks carved around the outer boundary border, chosen via least common denominator of landmark outputs. Angular spacing between adjacent ticks is $\\Delta\\theta = 360^\\circ / T$. |
   | **Spoke** | `Origin_Spoke`, `Origin_Angle_Deg` | Flagship origin vector written `h : n` (θ°) where $h = g(0)$ (outer ring), $n = k \\cdot g(0)$ (guaranteed exact integer on the inner ring for all 4,444 clocks), and clockwise angle $\\theta = (360^\\circ / M) \\cdot g(0) \\bmod 360^\\circ$. |
   | **$F^{\\ast} / z^{\\ast}$** | `Critical_Fractile_F_Star`, `Normal_z_Star` | Critical fractile ratio $F^{\\ast} \\in (0, 1)$ paired with its standard Normal quantile $z^{\\ast} = \\Phi_{\\text{norm}}^{-1}(F^{\\ast})$. For Class 02 (Newsvendor), $F^{\\ast} = \\phi(1)$; for general clocks, $F^{\\ast} = \\frac{\\lvert p \\rvert}{\\lvert p \\rvert + \\lvert K \\rvert}$. |
   | **Line $\\mathrm{Re}(w)$** | `Unrolling_Line_Re_w` | On $\\Phi$, the unique origin-centered circle $\\lvert z \\rvert = \\lvert p \\rvert$ touches the pole and unrolls into the exact vertical straight line $\\mathrm{Re}(w) = A - \\frac{K}{2p}$. |
@@ -1593,7 +1593,7 @@ guide = <<~MD
   Given any row in Volumes 01–11, you can draw both its Cartesian tangent graph and its calibrated Argand clock by hand in under a minute:
 
   1. **Draw the Two Rings From `Clock (M:kM)`:** Draw an outer circle marked `0` through `M` clockwise from 12 o'clock (30° per unit when `M = 12`, or 15° per unit when `M = 24`), and a concentric dashed inner circle scaled by $k = (kM)/M$ so every radial ray reads `h : k·h`.
-  2. **Mark the Fine Rim Ticks From `Ticks`:** Divide the 360° outer rim into `Ticks` equal marks spaced by $\\Delta\\theta = 360^\\circ / \\text{Ticks}$ (for instance, 48 ticks = 7.5° quarter-hours, 72 ticks = 5° sixth-hours, 144 ticks = 2.5° twelfth-hours).
+  2. **Mark the Fine Border Ticks From `Ticks`:** Divide the 360° outer boundary border into `Ticks` equal marks spaced by $\\Delta\\theta = 360^\\circ / \\text{Ticks}$ (for instance, 48 ticks = 7.5° quarter-hours, 72 ticks = 5° sixth-hours, 144 ticks = 2.5° twelfth-hours).
   3. **Plot the Three Landmark Spokes:**
      - **Asymptote Spoke (Green Dashed):** Angle $\\theta_A = (360^\\circ / M) \\cdot A \\bmod 360^\\circ$.
      - **Removable Hole Spoke (Hollow White Dot):** Angle $\\theta_{\\text{hole}} = (360^\\circ / M) \\cdot y_{\\text{hole}} \\bmod 360^\\circ$.
@@ -1616,7 +1616,7 @@ guide = <<~MD
   | [**C04 · Vol 04**](appendix_4444/Vol_04_Saturation_Ceiling_Kinetics.md) | `1213`–`1616` | $A \\in \\{2..7\\},\\; K \\lt 0,\\; z_p \\lt 0$ | Michaelis–Menten saturation ceilings rising toward finite capacity $y = A$ | Origin slope $g'(0)$ sets startup speed; $\\lvert z_p \\rvert$ sets half-saturation midpoint |
   | [**C05 · Vol 05**](appendix_4444/Vol_05_Positive_Pole_Mirror_Concavity.md) | `1617`–`2020` | $z_p \\gt 0,\\; A \\in \\{1..3\\}$ | Pole sits right of the y-axis, placing $x = 0$ on the **left** branch and flipping $g''(0)$ | Flips which side of the curve the tangent line hugs and shifts unrolling line $\\mathrm{Re}(w)$ |
   | [**C06 · Vol 06**](appendix_4444/Vol_06_Euler_e_Pade_Cayley_Clocks.md) | `2021`–`2424` | $(b + ax)/(d - cx)$, positive origin slope | `[1/1]` Padé rational approximants to $e^{\\lambda x}$ (for example $(2+x)/(2-x)$ matches $e^x$ through curvature $y''(0) = 1$) | Cayley maps sending the entire imaginary axis $z = it$ straight onto the unit Argand circle $\\lvert w \\rvert = 1$ |
-  | [**C07 · Vol 07**](appendix_4444/Vol_07_Fractional_Pole_Non_Monic.md) | `2425`–`2828` | Non-monic $c \\in \\{2..6\\}$, $\\gcd(c, d) = 1$ | Fractional poles $z_p = -d/c$ and fractional asymptotes $A = a/c$ with $c^2$ derivative gain | High-resolution rims (72, 96, 120, 144 ticks) auto-calibrated by landmark LCD |
+  | [**C07 · Vol 07**](appendix_4444/Vol_07_Fractional_Pole_Non_Monic.md) | `2425`–`2828` | Non-monic $c \\in \\{2..6\\}$, $\\gcd(c, d) = 1$ | Fractional poles $z_p = -d/c$ and fractional asymptotes $A = a/c$ with $c^2$ derivative gain | High-resolution boundary borders (72, 96, 120, 144 ticks) auto-calibrated by landmark LCD |
   | [**C08 · Vol 08**](appendix_4444/Vol_08_Proper_Zero_Asymptote_Hyperbolas.md) | `2829`–`3232` | Proper fraction $a = 0 \\implies A = 0$ | Pure inverse-proportionality $g(x) = K/(x - p)$ decaying to the x-axis | Every tangent line encloses a **constant-area triangle** ($\\text{Area} = 2\\lvert K \\rvert$) with the asymptotes |
   | [**C09 · Vol 09**](appendix_4444/Vol_09_Negative_Asymptote_Reflections.md) | `3233`–`3636` | Negative asymptote $A \\lt 0,\\; d \\gt 0$ | Inverted hyperbolas settling below the x-axis | Negative origin heights wrap **counterclockwise** around the dial via modular angles |
   | [**C10 · Vol 10**](appendix_4444/Vol_10_Metallic_Ratio_Cobweb_Orbits.md) | `3637`–`4040` | $a = d$ ($\\pm\\sqrt{b/c}$) or $z^2 - mz - b = 0$ | Cobweb staircases between $y = g(x)$ and diagonal $y = x$ contracting at $\\lvert g'(z_+) \\rvert \\lt 1$ | Generates exact rational convergents into Golden Ratio $\\varphi$, Silver Ratio $1 + \\sqrt{2}$, and $\\sqrt{N}$ |

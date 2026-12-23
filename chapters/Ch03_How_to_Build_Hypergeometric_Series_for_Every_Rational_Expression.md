@@ -119,7 +119,7 @@ Can an improper degree-1 fraction ($a \neq 0$, $b \neq 0$) be compressed into a 
 
 Every single-variable rational clock in Chapters 1 and 2 has a special origin-centered circle $\lvert z \rvert = \lvert p \rvert$ that touches the vertical pole $z = p$ and unrolls into the exact vertical line $\mathrm{Re}(w) = A - \frac{K}{2p}$. That exact same circle is the **exact convergence boundary** of the inner hypergeometric series:
 - Strictly **inside** the unrolling circle ($\lvert z \rvert \lt \lvert p \rvert$), the origin-centered series $g(0) + g'(0)z \cdot {}_1F_0(1;\; -;\; z/p)$ converges absolutely and geometrically.
-- Strictly **on** the unrolling circle ($\lvert z \rvert = \lvert p \rvert$), the series meets the pole singularity at $z = p$ and diverges everywhere along the boundary rim.
+- Strictly **on** the unrolling circle ($\lvert z \rvert = \lvert p \rvert$), the series meets the pole singularity at $z = p$ and diverges everywhere along the boundary edge.
 
 ### Step 5 — Build the Twin Outer Hypergeometric Series Around $\infty \in \Phi$ ($\lvert z \rvert \gt \lvert p \rvert$)
 
