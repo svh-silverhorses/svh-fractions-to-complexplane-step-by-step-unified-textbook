@@ -732,10 +732,13 @@
     <span class="hint-chip mono" id="valSpeed" style="min-width:38px;color:var(--accent);">+100%</span>
   </div>
   <button class="btn sm" id="btnCamIso" title="3D Isometric Angle">3D Iso</button>
-  <button class="btn sm" id="btnCamTop" title="Top-Down Argand Dial">Top Dial</button>
+  <button class="btn sm primary" id="btnCamTop" title="Top-Down Argand Dial (Key O)">Top Dial</button>
+  <button class="btn sm violet" id="btnCamBottom" title="Underneath Conjugate Dial View (Key U)">Underneath</button>
   <button class="btn sm" id="btnCamSide" title="Side Harmonic Wave Elevation">Side Wave</button>
+  <button class="btn sm" id="btnCamTumble" title="Continuous Full 360° Over-and-Under Rotation">360° Spin</button>
   <button class="btn sm" id="btnCamReset" title="Reset Camera (R)">Reset</button>
-  <span class="hint-chip mono">Drag: Orbit · Wheel: Zoom · Shift+Drag: Pan · Keys 1–5, P, [, ], H, Space</span>
+  <span class="pill mono" id="camViewBadge" style="padding:2.5px 8px;font-size:9.8px;">Top +36°</span>
+  <span class="hint-chip mono">Drag: Full 360° Orbit · Wheel: Zoom · Shift+Drag: Pan · Keys 1–5, O, U, P, H</span>
 </footer>
 
 <script>
@@ -933,7 +936,8 @@
     showBezel360: true,
     showPhiGrid: true,
     autoOrbit: false,
-    // 3D Orbit Camera
+    tumble360: false,
+    // 3D Orbit Camera (full unclamped 360° horizontal yaw + 360° vertical pitch)
     cam: { yaw: 0.48, pitch: 0.62, dist: 5.8, panX: 0, panY: 0, targetYaw: 0.48, targetPitch: 0.62, targetDist: 5.8 }
   };
 
@@ -1244,19 +1248,26 @@
     activePane = { left, top, right, bottom, cx: (left + right) * 0.5, cy: (top + bottom) * 0.5, vw: right - left, vh: bottom - top };
   }
 
+  function nearestAngle(cur, target) {
+    const tau = Math.PI * 2;
+    let diff = ((target - cur) % tau + tau) % tau;
+    if (diff > Math.PI) diff -= tau;
+    return cur + diff;
+  }
+
   function project(x, y, z) {
-    // World coordinates: X = East (+Re), Y = North (+Im / 12 o'clock), Z = Up (+Elevation)
+    // Right-handed 3D spherical camera: +X East (3h), +Y North (12h), +Z Up (Wave Crown)
+    // pitch = +pi/2: Top Dial (looking down -Z), pitch = 0: Side Wave, pitch = -pi/2: Underneath Dial (looking up +Z)
+    // Completely unclamped for full continuous 360° vertical + horizontal rotation
     const cy = Math.cos(state.cam.yaw), sy = Math.sin(state.cam.yaw);
     const cp = Math.cos(state.cam.pitch), sp = Math.sin(state.cam.pitch);
-    // Rotate around Z (yaw), then tilt X (pitch) so Z points up on screen
     const rx = x * cy - y * sy;
     const ry = x * sy + y * cy;
     const rz = z;
-    // Camera pitch: pitch = 0 -> looking from side (+Y horizontal), pitch = pi/2 -> top-down looking down -Z
     const sx = rx;
-    const syCam = rz * Math.cos(state.cam.pitch) + ry * Math.sin(state.cam.pitch);
-    const szCam = -rz * Math.sin(state.cam.pitch) + ry * Math.cos(state.cam.pitch);
-    const depth = state.cam.dist - szCam;
+    const syCam = ry * sp + rz * cp;
+    const towardCam = -ry * cp + rz * sp;
+    const depth = state.cam.dist - towardCam;
     if (depth < 0.4) return null;
     const fov = Math.min(activePane.vw * 0.95, activePane.vh * 0.95) * 1.06;
     const s = fov / depth;
@@ -1404,16 +1415,19 @@
   }
 
   /* ==========================================================================
-     6. MODE 0 — 3D HARMONIC ARGAND CLOCK (1/1 .. 1/360 + RATIONAL CALIBRATION)
+     6. MODE 0 — 3D HARMONIC ARGAND CLOCK (TOP DIAL + UNDERNEATH DIAL · 360° 3D)
      ========================================================================== */
   function renderHarmonicClock3D(M, P) {
     const R = 1.65; // Primary outer Argand clock radius
     const RInner = R * 0.72;
     const H = M.H;
     const phase = state.time * 0.55;
+    const isUnder = Math.sin(state.cam.pitch) < 0;
+    const compactMode = activePane.vw < 450;
 
-    // 1. Extended Complex Plane Phi Grid underneath (z = -0.35)
-    if (state.showPhiGrid) {
+    // Layer A: Extended Complex Plane Phi Grid (z = -0.38)
+    const drawPhiFloor = () => {
+      if (!state.showPhiGrid) return;
       const gz = -0.38;
       for (let g = -2.4; g <= 2.41; g += 0.6) {
         drawLine3D([g, -2.4, gz], [g, 2.4, gz], P.grid, 0.9);
@@ -1421,232 +1435,284 @@
       }
       drawLine3D([-2.5, 0, gz], [2.5, 0, gz], P.gridStrong, 1.2);
       drawLine3D([0, -2.5, gz], [0, 2.5, gz], P.gridStrong, 1.2);
-      // Isometric Ring Projection on Phi floor (scaled cleanly)
       const isoR = Math.min(2.35, Math.max(0.35, M.rIso * 0.68));
       drawCircle3D(0, 0, gz + 0.01, isoR, 72, P.gold, 1.3, null, [5, 4]);
       drawLabel3D([isoR * 0.75, -isoR * 0.75, gz + 0.02], `R_iso = ${M.rIso.toFixed(2)}`, P.gold, 9.2);
-      drawLabel3D([2.3, 0.14, gz], '+Re (Φ)', P.muted, 9.2);
-      drawLabel3D([0.16, 2.3, gz], '+Im (12h)', P.muted, 9.2);
-    }
+      drawLabel3D([2.35, 0.16, gz], '+Re (Φ)', P.muted, 9.2);
+      drawLabel3D([0.46, 2.38, gz], '+Im (12h)', P.muted, 9.2);
+    };
 
-    // 2. Translucent Pearlescent Clock Base Plate & Dual Rings (z = 0)
-    drawCircle3D(0, 0, -0.02, R * 1.07, 96, P.bezelStroke, 1.5, P.ringFace);
-    drawCircle3D(0, 0, 0.0, R, 120, P.cyan, 2.2);
-    drawCircle3D(0, 0, 0.01, RInner, 96, P.gold, 1.3, null, [4, 4]);
-
-    // 3. 360-Degree Master Harmonic Bezel (outermost gleaming graduation ring)
-    if (state.showBezel360) {
-      const RB = R * 1.14;
-      drawCircle3D(0, 0, 0.0, RB, 180, P.bezelStroke, 1.1);
-      for (let deg = 0; deg < 360; deg += 1) {
+    // Layer B: Dedicated Underneath Dial Case Back & Conjugate Mirror Engraving (z = -0.05)
+    const drawUndersideDial = () => {
+      const uz = -0.055;
+      // Underside iridescent case ring & conjugate inner circle
+      drawCircle3D(0, 0, uz, R * 1.07, 96, P.violet, isUnder ? 2.1 : 0.9, isUnder ? P.ringFace : null);
+      drawCircle3D(0, 0, uz - 0.005, R * 0.99, 96, P.gold, isUnder ? 1.5 : 0.7, null, [5, 4]);
+      drawCircle3D(0, 0, uz - 0.01, RInner, 72, P.violet, isUnder ? 1.35 : 0.6, null, [3, 4]);
+      // 3D Vertical Bezel Rim Thickness Struts (connects Top Dial z=+0.03 to Underneath Dial z=-0.055)
+      for (let deg = 0; deg < 360; deg += 15) {
         const rad = deg * Math.PI / 180;
-        const isMajor = (deg % 30 === 0);
-        const isMid = (deg % 10 === 0);
-        const isFive = (deg % 5 === 0);
-        if (!isMajor && !isMid && !isFive && state.cam.dist > 6.8) continue;
-        const len = isMajor ? 0.11 : (isMid ? 0.07 : (isFive ? 0.045 : 0.022));
-        const pA = clockXY(RB - len * 0.35, rad);
-        const pB = clockXY(RB + len * 0.65, rad);
-        const col = isMajor ? P.cyan : (isMid ? P.gridStrong : P.grid);
-        drawLine3D([pA[0], pA[1], 0], [pB[0], pB[1], 0], col, isMajor ? 1.6 : 0.85);
+        const pRim = clockXY(R * 1.07, rad);
+        drawLine3D([pRim[0], pRim[1], 0.03], [pRim[0], pRim[1], uz], deg % 30 === 0 ? P.violet : P.bezelStroke, deg % 30 === 0 ? 1.4 : 0.8);
       }
-      // Show 360° resonance indicator on cardinal bearings
-      drawLabel3D([0, RB + 0.22, 0.02], `0° / 360° (12:${12 * M.kMult})`, P.cyan, 9.5);
-      drawLabel3D([RB + 0.26, 0, 0.02], `90° (3:${3 * M.kMult})`, P.muted, 9.2);
-      drawLabel3D([0, -RB - 0.22, 0.02], `180° (6:${6 * M.kMult})`, P.muted, 9.2);
-      drawLabel3D([-RB - 0.28, 0, 0.02], `270° (9:${9 * M.kMult})`, P.muted, 9.2);
-    }
+      // Vertical 3D Center Axle Spindle connecting Top Hub (+0.07) to Underneath Hub (-0.08)
+      drawLine3D([0, 0, 0.07], [0, 0, -0.08], P.gold, 2.2);
 
-    // 4. Calibrated Rational Fine Rim Ticks (T = M * d_tick)
-    const ticks = Math.min(288, M.totalTicks);
-    for (let t = 0; t < ticks; t++) {
-      const th = (t / ticks) * Math.PI * 2;
-      const isHour = (t % M.dTick === 0);
-      const len = isHour ? 0.085 : 0.038;
-      const pA = clockXY(R - len, th), pB = clockXY(R, th);
-      drawLine3D([pA[0], pA[1], 0.01], [pB[0], pB[1], 0.01], isHour ? P.cyan : P.muted, isHour ? 1.6 : 0.8);
-    }
-
-    // 5. Recursive Circle Packing (Side Quests III Sec. 3 Generalized to Harmonic H!)
-    if (state.showLobes) {
-      const depthCap = H <= 10 ? state.depth : (H <= 36 ? Math.min(state.depth, 2) : 1);
-      const lobeSegs = H <= 18 ? 44 : (H <= 72 ? 22 : 12);
-
-      // Draw recursive packing inside center + H outer lobes
-      const drawPack = (cx, cy, rad, lv) => {
-        // Center disk (when rCenter > 0.015)
-        if (M.rCenter > 0.015 && rad * M.rCenter > 0.012) {
-          const cr = rad * M.rCenter;
-          drawCircle3D(cx, cy, 0.02 + (state.depth - lv) * 0.015, cr, Math.max(16, lobeSegs),
-            lv === depthCap ? P.violet : P.cyanSoft, lv === depthCap ? 1.5 : 0.85,
-            lv === depthCap ? P.violetSoft : null);
-          if (lv > 1 && H <= 12) drawPack(cx, cy, cr, lv - 1);
-        }
-        // H tangent outer lobe disks
-        for (let j = 0; j < H; j++) {
-          const th = (j / H) * Math.PI * 2;
-          const off = rad * M.rhoLobe;
-          const lr = rad * M.rLobe;
-          const lx = cx + Math.sin(th) * off;
-          const ly = cy + Math.cos(th) * off;
-          const isCoprime = gcd(j === 0 ? H : j, H) === 1;
-          const isTopLv = (lv === depthCap);
-          const stroke = (isTopLv && state.showPrimes && (M.HPrime || isCoprime))
-            ? (M.HPrime ? P.gold : P.cyan)
-            : (isTopLv ? P.cyan : P.cyanSoft);
-          const fill = isTopLv ? ((state.showPrimes && M.HPrime) ? P.goldSoft : P.cyanSoft) : null;
-          if (H > 90 && isTopLv) {
-            // Crisp pearlescent bead sphere for high-H necklace (H up to 360)
-            drawPearlSphere3D([lx, ly, 0.03], Math.max(0.014, lr), isCoprime && state.showPrimes ? P.gold : P.cyan);
-          } else {
-            drawCircle3D(lx, ly, 0.02 + (depthCap - lv) * 0.015, lr, lobeSegs, stroke, isTopLv ? 1.35 : 0.75, fill);
-            if (lv > 1 && lr > 0.045) drawPack(lx, ly, lr, lv - 1);
+      if (isUnder) {
+        // Underside Conjugate Mirror Spokes & Seam Contact Jewels visible cleanly from underneath!
+        const stride = Math.max(1, Math.floor(H / 24));
+        for (let j = 0; j < 2 * H; j += stride) {
+          const isLobe = (j % 2 === 0);
+          const th = (Math.PI * j) / H;
+          const tip = clockXY(R * 0.98, th);
+          drawLine3D([0, 0, uz - 0.01], [tip[0], tip[1], uz - 0.01], isLobe ? P.violetSoft : P.goldSoft, isLobe ? 1.1 : 0.9, isLobe ? null : [3, 3]);
+          if (!isLobe && H <= 48) {
+            drawPearlSphere3D([tip[0], tip[1], uz - 0.015], 0.028, P.gold);
           }
         }
-      };
-      drawPack(0, 0, R, depthCap);
-    }
-
-    // 6. Lobe Rays L_H (solid) & Seam Rays S_H (dashed) + Prime Fraction Highlights
-    const rayStep = H <= 36 ? 1 : (H <= 120 ? Math.ceil(H / 36) : Math.ceil(H / 40));
-    for (let j = 0; j < 2 * H; j++) {
-      const isLobe = (j % 2 === 0);
-      const lobeIdx = j / 2;
-      const isSelected = ((j === 0 ? 2 * H : j) === M.spoke);
-      const isPrimeFrac = isLobe && gcd(lobeIdx === 0 ? H : lobeIdx, H) === 1;
-      if (!isSelected && (j % (rayStep * 2) !== 0) && !(isPrimeFrac && state.showPrimes && H <= 48)) continue;
-      const th = (Math.PI * j) / H;
-      const rTip = isLobe ? R : R * (M.rhoLobe * Math.cos(Math.PI / Math.max(3, H)));
-      const tip = clockXY(isLobe ? R : R * 0.96, th);
-      const col = isSelected ? P.crimson : (isLobe ? (isPrimeFrac && state.showPrimes ? P.gold : P.cyan) : P.gold);
-      drawLine3D([0, 0, 0.03], [tip[0], tip[1], 0.03], col, isSelected ? 2.6 : (isLobe ? 1.15 : 0.85), isLobe ? null : [4, 4]);
-      if (isLobe && isPrimeFrac && state.showPrimes && H <= 72) {
-        drawPearlSphere3D([tip[0], tip[1], 0.04], 0.032, P.gold, P.gold);
-      }
-      // Label fractions cleanly when H <= 12
-      if (H <= 12 && j > 0 && j <= 2 * H) {
-        const lblPos = clockXY(R * 0.84, th);
-        const txt = isLobe ? `${lobeIdx}/${H}` : `${j}/${2 * H}`;
-        if (H <= 6 || isLobe) {
-          drawLabel3D([lblPos[0], lblPos[1], 0.06], txt, isLobe ? P.cyan : P.gold, 8.6);
+        // Underside subtle conjugate wave reflection (-0.18 - 0.09 cos(H theta))
+        if (state.showWave) {
+          const uSamples = Math.min(360, Math.max(120, H * 4));
+          const uPts = [];
+          for (let i = 0; i <= uSamples; i++) {
+            const th = (i / uSamples) * Math.PI * 2;
+            const xy = clockXY(R * 0.98, th);
+            uPts.push([xy[0], xy[1], -0.18 - 0.09 * Math.cos(H * th)]);
+          }
+          drawPolyline3D(uPts, P.violet, 1.5, true, null, [4, 3]);
         }
       }
-    }
-
-    // 7. 3D Harmonic Cosine Wave Crown z(theta) = zBase + amp * cos(H * theta)
-    if (state.showWave) {
-      const zBase = 0.56;
-      const amp = 0.24;
-      const samples = Math.min(720, Math.max(180, H * 6));
-      const wavePts = [];
-      const basePts = [];
-      for (let i = 0; i <= samples; i++) {
-        const th = (i / samples) * Math.PI * 2;
-        const val = Math.cos(H * th);
-        const z = zBase + amp * val;
-        const xy = clockXY(R, th);
-        wavePts.push([xy[0], xy[1], z]);
-        basePts.push([xy[0], xy[1], zBase]);
-      }
-      drawPolyline3D(basePts, P.gridStrong, 0.9, true, null, [3, 4]);
-      drawPolyline3D(wavePts, M.HPrime ? P.gold : P.cyan, 2.0, false);
-
-      // Vertical harmonic pillars connecting Lobe (+1) & Seam (-1) to crown
-      const pillarStride = Math.max(1, Math.floor(H / 18));
-      for (let j = 0; j < 2 * H; j += pillarStride) {
-        const th = (Math.PI * j) / H;
-        const isLobe = (j % 2 === 0);
-        const xy = clockXY(R, th);
-        const zTop = zBase + (isLobe ? amp : -amp);
-        drawLine3D([xy[0], xy[1], 0.02], [xy[0], xy[1], zTop], isLobe ? P.cyanSoft : P.goldSoft, 1.0);
-        drawPearlSphere3D([xy[0], xy[1], zTop], 0.026, isLobe ? P.cyan : P.gold);
-      }
-
-      // Animated phase pulse racing around the 3D harmonic crown
-      const pTh = ((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      const pZ = zBase + amp * Math.cos(H * pTh);
-      const pXY = clockXY(R, pTh);
-      drawLine3D([pXY[0], pXY[1], 0.02], [pXY[0], pXY[1], pZ], P.violet, 1.7);
-      drawPearlSphere3D([pXY[0], pXY[1], pZ], 0.055, P.violet, P.violet);
-      drawLabel3D([0, 0, zBase + amp + 0.22], `T_${H}(θ) = cos(${H}θ) · Lobe +1 / Seam −1`, M.HPrime ? P.gold : P.cyan, 9.8);
-    }
-
-    // 8. Calibrated Rational Spokes: Asymptote (Emerald), Hole (White), Flagship Origin (Crimson), Probe (Violet)
-    const compactMode = activePane.vw < 450;
-    const drawRationalSpoke = (deg, len, col, lbl, withTangent, isHole, lblExtraR = 0.22, lblZ = 0.11) => {
-      const rad = deg * Math.PI / 180;
-      const tip = clockXY(len, rad);
-      drawLine3D([0, 0, 0.05], [tip[0], tip[1], 0.05], col, withTangent ? 2.8 : 2.0, isHole ? [4, 4] : null);
-      if (isHole) {
-        const p = project(tip[0], tip[1], 0.06);
-        if (p) {
-          ctx.save();
-          ctx.fillStyle = state.lightTheme ? '#ffffff' : '#050811';
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.restore();
-        }
-      } else {
-        drawPearlSphere3D([tip[0], tip[1], 0.06], 0.052, col, col);
-      }
-      // Orthogonal Bezel-Barrier Tangent (90 degrees to radial spoke!)
-      if (withTangent && state.showTangents) {
-        const tx = Math.cos(rad), ty = -Math.sin(rad); // exact 90° tangent to [sin, cos]
-        const tLen = compactMode ? 0.56 : 0.68;
-        drawLine3D(
-          [tip[0] - tx * tLen, tip[1] - ty * tLen, 0.06],
-          [tip[0] + tx * tLen, tip[1] + ty * tLen, 0.06],
-          col, 2.0, [6, 4]
-        );
-        if (!compactMode) {
-          drawLabel3D([tip[0] + tx * (tLen + 0.06), tip[1] + ty * (tLen + 0.06), 0.04], 'Bezel-Barrier Tan (90°)', col, 8.6);
-        }
-      }
-      if (!compactMode || withTangent) {
-        const lp = clockXY(len + lblExtraR, rad);
-        drawLabel3D([lp[0], lp[1], lblZ], lbl, col, compactMode ? 8.4 : 9.0);
+      // Underneath Hub Jewel (drawn before label so label stays unobstructed)
+      drawPearlSphere3D([0, 0, -0.08], 0.068, P.violet, isUnder ? P.violet : null);
+      if (isUnder) {
+        drawLabel3D([0, -0.34, uz - 0.16], `UNDERNEATH DIAL · CONJUGATE ū = e^{−iθ} · H = ${H}`, P.violet, 9.4);
       }
     };
 
-    if (!M.degenerate) {
-      drawRationalSpoke(M.asymDeg, R * 0.94, P.emerald, `Asym A=${fmtRat(M.asym)}`, false, false, 0.14, 0.28);
-      if (!M.holeHitsPole) {
-        drawRationalSpoke(M.holeDeg, R, P.text, `Hole (${M.r}, ${fmtRat(M.yHole)})`, false, true, 0.24, 0.16);
+    // Layer C: Primary Clock Body, 360° Master Bezel, Fine Ticks, Lobes & Rational Spokes (z = 0..+0.06)
+    const drawMainDialAndSpokes = () => {
+      // Translucent Pearlescent Clock Base Plate & Dual Rings (z = 0)
+      drawCircle3D(0, 0, -0.02, R * 1.07, 96, P.bezelStroke, 1.5, isUnder ? null : P.ringFace);
+      drawCircle3D(0, 0, 0.0, R, 120, P.cyan, 2.2);
+      drawCircle3D(0, 0, 0.01, RInner, 96, P.gold, 1.3, null, [4, 4]);
+
+      // 360-Degree Master Harmonic Bezel
+      if (state.showBezel360) {
+        const RB = R * 1.14;
+        drawCircle3D(0, 0, 0.0, RB, 180, P.bezelStroke, 1.1);
+        for (let deg = 0; deg < 360; deg += 1) {
+          const rad = deg * Math.PI / 180;
+          const isMajor = (deg % 30 === 0);
+          const isMid = (deg % 10 === 0);
+          const isFive = (deg % 5 === 0);
+          if (!isMajor && !isMid && !isFive && state.cam.dist > 6.8) continue;
+          const len = isMajor ? 0.11 : (isMid ? 0.07 : (isFive ? 0.045 : 0.022));
+          const pA = clockXY(RB - len * 0.35, rad);
+          const pB = clockXY(RB + len * 0.65, rad);
+          const col = isMajor ? P.cyan : (isMid ? P.gridStrong : P.grid);
+          drawLine3D([pA[0], pA[1], 0], [pB[0], pB[1], 0], col, isMajor ? 1.6 : 0.85);
+        }
+        drawLabel3D([0, RB + 0.22, 0.02], `0° / 360° (12:${12 * M.kMult})`, P.cyan, 9.5);
+        drawLabel3D([RB + 0.26, 0, 0.02], `90° (3:${3 * M.kMult})`, P.muted, 9.2);
+        drawLabel3D([0, -RB - 0.22, 0.02], `180° (6:${6 * M.kMult})`, P.muted, 9.2);
+        drawLabel3D([-RB - 0.28, 0, 0.02], `270° (9:${9 * M.kMult})`, P.muted, 9.2);
       }
-      drawRationalSpoke(M.originDeg, R, P.crimson, `Origin ${fmtRat(M.g0)}:${M.innerG0} (${M.originDeg.toFixed(1)}°)`, true, false, 0.26, 0.05);
-      if (Math.abs(M.x0) > 0.02 && !M.x0AtPole) {
-        drawRationalSpoke(M.probeDeg, R * 0.88, P.violet, `x₀=${M.x0.toFixed(2)} → ${M.gx0.toFixed(2)}`, true, false, 0.20, 0.34);
+
+      // Calibrated Rational Fine Rim Ticks (T = M * d_tick)
+      const ticks = Math.min(288, M.totalTicks);
+      for (let t = 0; t < ticks; t++) {
+        const th = (t / ticks) * Math.PI * 2;
+        const isHour = (t % M.dTick === 0);
+        const len = isHour ? 0.085 : 0.038;
+        const pA = clockXY(R - len, th), pB = clockXY(R, th);
+        drawLine3D([pA[0], pA[1], 0.01], [pB[0], pB[1], 0.01], isHour ? P.cyan : P.muted, isHour ? 1.6 : 0.8);
       }
+
+      // Recursive Circle Packing (Side Quests III Sec. 3 Generalized to Harmonic H!)
+      if (state.showLobes) {
+        const depthCap = H <= 10 ? state.depth : (H <= 36 ? Math.min(state.depth, 2) : 1);
+        const lobeSegs = H <= 18 ? 44 : (H <= 72 ? 22 : 12);
+
+        const drawPack = (cx, cy, rad, lv) => {
+          if (M.rCenter > 0.015 && rad * M.rCenter > 0.012) {
+            const cr = rad * M.rCenter;
+            drawCircle3D(cx, cy, 0.02 + (state.depth - lv) * 0.015, cr, Math.max(16, lobeSegs),
+              lv === depthCap ? P.violet : P.cyanSoft, lv === depthCap ? 1.5 : 0.85,
+              lv === depthCap ? P.violetSoft : null);
+            if (lv > 1 && H <= 12) drawPack(cx, cy, cr, lv - 1);
+          }
+          for (let j = 0; j < H; j++) {
+            const th = (j / H) * Math.PI * 2;
+            const off = rad * M.rhoLobe;
+            const lr = rad * M.rLobe;
+            const lx = cx + Math.sin(th) * off;
+            const ly = cy + Math.cos(th) * off;
+            const isCoprime = gcd(j === 0 ? H : j, H) === 1;
+            const isTopLv = (lv === depthCap);
+            const stroke = (isTopLv && state.showPrimes && (M.HPrime || isCoprime))
+              ? (M.HPrime ? P.gold : P.cyan)
+              : (isTopLv ? P.cyan : P.cyanSoft);
+            const fill = isTopLv ? ((state.showPrimes && M.HPrime) ? P.goldSoft : P.cyanSoft) : null;
+            if (H > 90 && isTopLv) {
+              drawPearlSphere3D([lx, ly, 0.03], Math.max(0.014, lr), isCoprime && state.showPrimes ? P.gold : P.cyan);
+            } else {
+              drawCircle3D(lx, ly, 0.02 + (depthCap - lv) * 0.015, lr, lobeSegs, stroke, isTopLv ? 1.35 : 0.75, fill);
+              if (lv > 1 && lr > 0.045) drawPack(lx, ly, lr, lv - 1);
+            }
+          }
+        };
+        drawPack(0, 0, R, depthCap);
+      }
+
+      // Lobe Rays L_H (solid) & Seam Rays S_H (dashed) + Prime Fraction Highlights
+      const rayStep = H <= 36 ? 1 : (H <= 120 ? Math.ceil(H / 36) : Math.ceil(H / 40));
+      for (let j = 0; j < 2 * H; j++) {
+        const isLobe = (j % 2 === 0);
+        const lobeIdx = j / 2;
+        const isSelected = ((j === 0 ? 2 * H : j) === M.spoke);
+        const isPrimeFrac = isLobe && gcd(lobeIdx === 0 ? H : lobeIdx, H) === 1;
+        if (!isSelected && (j % (rayStep * 2) !== 0) && !(isPrimeFrac && state.showPrimes && H <= 48)) continue;
+        const th = (Math.PI * j) / H;
+        const tip = clockXY(isLobe ? R : R * 0.96, th);
+        const col = isSelected ? P.crimson : (isLobe ? (isPrimeFrac && state.showPrimes ? P.gold : P.cyan) : P.gold);
+        drawLine3D([0, 0, 0.03], [tip[0], tip[1], 0.03], col, isSelected ? 2.6 : (isLobe ? 1.15 : 0.85), isLobe ? null : [4, 4]);
+        if (isLobe && isPrimeFrac && state.showPrimes && H <= 72) {
+          drawPearlSphere3D([tip[0], tip[1], 0.04], 0.032, P.gold, P.gold);
+        }
+        if (H <= 12 && j > 0 && j <= 2 * H) {
+          const lblPos = clockXY(R * 0.84, th);
+          const txt = isLobe ? `${lobeIdx}/${H}` : `${j}/${2 * H}`;
+          if (H <= 6 || isLobe) {
+            drawLabel3D([lblPos[0], lblPos[1], 0.06], txt, isLobe ? P.cyan : P.gold, 8.6);
+          }
+        }
+      }
+
+      // Calibrated Rational Spokes: Asymptote (Emerald), Hole (White), Flagship Origin (Crimson), Probe (Violet)
+      const drawRationalSpoke = (deg, len, col, lbl, withTangent, isHole, lblExtraR = 0.22, lblZ = 0.11) => {
+        const rad = deg * Math.PI / 180;
+        const tip = clockXY(len, rad);
+        const zSp = isUnder ? -0.035 : 0.05;
+        drawLine3D([0, 0, zSp], [tip[0], tip[1], zSp], col, withTangent ? 2.8 : 2.0, isHole ? [4, 4] : null);
+        if (isHole) {
+          const p = project(tip[0], tip[1], zSp);
+          if (p) {
+            ctx.save();
+            ctx.fillStyle = state.lightTheme ? '#ffffff' : '#050811';
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          }
+        } else {
+          drawPearlSphere3D([tip[0], tip[1], zSp], 0.052, col, col);
+        }
+        if (withTangent && state.showTangents) {
+          const tx = Math.cos(rad), ty = -Math.sin(rad);
+          const tLen = compactMode ? 0.56 : 0.68;
+          drawLine3D(
+            [tip[0] - tx * tLen, tip[1] - ty * tLen, zSp],
+            [tip[0] + tx * tLen, tip[1] + ty * tLen, zSp],
+            col, 2.0, [6, 4]
+          );
+          if (!compactMode) {
+            drawLabel3D([tip[0] + tx * (tLen + 0.06), tip[1] + ty * (tLen + 0.06), zSp], 'Bezel-Barrier Tan (90°)', col, 8.6);
+          }
+        }
+        if (!compactMode || withTangent) {
+          const lp = clockXY(len + lblExtraR, rad);
+          drawLabel3D([lp[0], lp[1], isUnder ? -lblZ : lblZ], lbl, col, compactMode ? 8.4 : 9.0);
+        }
+      };
+
+      if (!M.degenerate) {
+        drawRationalSpoke(M.asymDeg, R * 0.94, P.emerald, `Asym A=${fmtRat(M.asym)}`, false, false, 0.14, 0.28);
+        if (!M.holeHitsPole) {
+          drawRationalSpoke(M.holeDeg, R, P.text, `Hole (${M.r}, ${fmtRat(M.yHole)})`, false, true, 0.24, 0.16);
+        }
+        drawRationalSpoke(M.originDeg, R, P.crimson, `Origin ${fmtRat(M.g0)}:${M.innerG0} (${M.originDeg.toFixed(1)}°)`, true, false, 0.26, 0.05);
+        if (Math.abs(M.x0) > 0.02 && !M.x0AtPole) {
+          drawRationalSpoke(M.probeDeg, R * 0.88, P.violet, `x₀=${M.x0.toFixed(2)} → ${M.gx0.toFixed(2)}`, true, false, 0.20, 0.34);
+        }
+      }
+
+      // Top Hub Jewel
+      drawPearlSphere3D([0, 0, 0.07], 0.075, P.pearlEdge, isUnder ? null : P.cyan);
+    };
+
+    // Layer D: 3D Harmonic Cosine Wave Crown & Twin H× Geared Sub-Dials (z = +0.36..+0.80)
+    const drawWaveAndGears = () => {
+      if (state.showWave) {
+        const zBase = 0.56;
+        const amp = 0.24;
+        const samples = Math.min(720, Math.max(180, H * 6));
+        const wavePts = [];
+        const basePts = [];
+        for (let i = 0; i <= samples; i++) {
+          const th = (i / samples) * Math.PI * 2;
+          const val = Math.cos(H * th);
+          const z = zBase + amp * val;
+          const xy = clockXY(R, th);
+          wavePts.push([xy[0], xy[1], z]);
+          basePts.push([xy[0], xy[1], zBase]);
+        }
+        drawPolyline3D(basePts, P.gridStrong, 0.9, true, null, [3, 4]);
+        drawPolyline3D(wavePts, M.HPrime ? P.gold : P.cyan, 2.0, false);
+
+        const pillarStride = Math.max(1, Math.floor(H / 18));
+        for (let j = 0; j < 2 * H; j += pillarStride) {
+          const th = (Math.PI * j) / H;
+          const isLobe = (j % 2 === 0);
+          const xy = clockXY(R, th);
+          const zTop = zBase + (isLobe ? amp : -amp);
+          drawLine3D([xy[0], xy[1], 0.02], [xy[0], xy[1], zTop], isLobe ? P.cyanSoft : P.goldSoft, 1.0);
+          drawPearlSphere3D([xy[0], xy[1], zTop], 0.026, isLobe ? P.cyan : P.gold);
+        }
+
+        const pTh = ((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const pZ = zBase + amp * Math.cos(H * pTh);
+        const pXY = clockXY(R, pTh);
+        drawLine3D([pXY[0], pXY[1], 0.02], [pXY[0], pXY[1], pZ], P.violet, 1.7);
+        drawPearlSphere3D([pXY[0], pXY[1], pZ], 0.055, P.violet, P.violet);
+        if (!isUnder) {
+          drawLabel3D([0, 0, zBase + amp + 0.22], `T_${H}(θ) = cos(${H}θ) · Lobe +1 / Seam −1`, M.HPrime ? P.gold : P.cyan, 9.8);
+        }
+      }
+
+      if (state.showGears && !compactMode) {
+        const gR = 0.36;
+        const gZ = 0.36;
+        const lx = -R * 1.12, ly = 1.08;
+        drawCircle3D(lx, ly, gZ, gR, 48, P.cyan, 1.8, P.ringFace);
+        const gearTh = (phase * H) % (Math.PI * 2);
+        drawLine3D([lx, ly, gZ + 0.02], [lx, ly + gR * 0.88, gZ + 0.02], P.cyan, 2.8);
+        drawPearlSphere3D([lx, ly + gR * 0.88, gZ + 0.03], 0.044, P.cyan, P.cyan);
+        const spL = clockXY(gR * 0.65, gearTh);
+        drawLine3D([lx, ly, gZ + 0.01], [lx + spL[0], ly + spL[1], gZ + 0.01], P.violet, 1.2, [3, 3]);
+        drawLabel3D([lx, ly + gR + 0.16, gZ + 0.06], `LOBE ${H}× GEAR → +1 UP`, P.cyan, 8.6);
+
+        const rx = R * 1.12, ry = 1.08;
+        drawCircle3D(rx, ry, gZ, gR, 48, P.gold, 1.8, P.ringFace);
+        drawLine3D([rx, ry, gZ + 0.02], [rx, ry - gR * 0.88, gZ + 0.02], P.gold, 2.8);
+        drawPearlSphere3D([rx, ry - gR * 0.88, gZ + 0.03], 0.044, P.gold, P.gold);
+        const spS = clockXY(gR * 0.65, gearTh + Math.PI);
+        drawLine3D([rx, ry, gZ + 0.01], [rx + spS[0], ry + spS[1], gZ + 0.01], P.violet, 1.2, [3, 3]);
+        drawLabel3D([rx, ry + gR + 0.16, gZ + 0.06], `SEAM ${H}× GEAR → −1 DOWN`, P.gold, 8.6);
+      }
+    };
+
+    // Automatic Back-to-Front Painter's Ordering for True 360° Over-and-Under Viewing
+    if (!isUnder) {
+      drawPhiFloor();
+      drawUndersideDial();
+      drawMainDialAndSpokes();
+      drawWaveAndGears();
+    } else {
+      drawWaveAndGears();
+      drawMainDialAndSpokes();
+      drawUndersideDial();
+      drawPhiFloor();
     }
-
-    // 9. Twin Orbiting H-Times Geared Harmonic Sub-Dials (Side Quests III Figure 1)
-    if (state.showGears && !compactMode) {
-      const gR = 0.36;
-      const gZ = 0.36;
-      // Upper-left floating dial: Lobe H× Gear (collapses UP +1)
-      const lx = -R * 1.12, ly = 1.08;
-      drawCircle3D(lx, ly, gZ, gR, 48, P.cyan, 1.8, P.ringFace);
-      const gearTh = (phase * H) % (Math.PI * 2);
-      // Static collapsed Lobe needle UP (+1) + spinning gear hand
-      drawLine3D([lx, ly, gZ + 0.02], [lx, ly + gR * 0.88, gZ + 0.02], P.cyan, 2.8);
-      drawPearlSphere3D([lx, ly + gR * 0.88, gZ + 0.03], 0.044, P.cyan, P.cyan);
-      const spL = clockXY(gR * 0.65, gearTh);
-      drawLine3D([lx, ly, gZ + 0.01], [lx + spL[0], ly + spL[1], gZ + 0.01], P.violet, 1.2, [3, 3]);
-      drawLabel3D([lx, ly + gR + 0.16, gZ + 0.06], `LOBE ${H}× GEAR → +1 UP`, P.cyan, 8.6);
-
-      // Upper-right floating dial: Seam H× Gear (collapses DOWN -1)
-      const rx = R * 1.12, ry = 1.08;
-      drawCircle3D(rx, ry, gZ, gR, 48, P.gold, 1.8, P.ringFace);
-      drawLine3D([rx, ry, gZ + 0.02], [rx, ry - gR * 0.88, gZ + 0.02], P.gold, 2.8);
-      drawPearlSphere3D([rx, ry - gR * 0.88, gZ + 0.03], 0.044, P.gold, P.gold);
-      const spS = clockXY(gR * 0.65, gearTh + Math.PI);
-      drawLine3D([rx, ry, gZ + 0.01], [rx + spS[0], ry + spS[1], gZ + 0.01], P.violet, 1.2, [3, 3]);
-      drawLabel3D([rx, ry + gR + 0.16, gZ + 0.06], `SEAM ${H}× GEAR → −1 DOWN`, P.gold, 8.6);
-    }
-
-    // Center hub jewel
-    drawPearlSphere3D([0, 0, 0.07], 0.075, P.pearlEdge, P.cyan);
   }
 
   /* ==========================================================================
@@ -2266,6 +2332,10 @@
       if (state.autoOrbit) {
         state.cam.targetYaw += dt * 0.28 * (state.speed / 100);
       }
+      if (state.tumble360) {
+        state.cam.targetPitch += dt * 0.55 * (state.speed / 100);
+        state.cam.targetYaw += dt * 0.22 * (state.speed / 100);
+      }
       // Optional Harmonic Auto-Sweep across 1..360, Primes, or Divisors
       if (state.sweepMode !== 'off') {
         state.sweepAccum += dt * Math.max(0.25, Math.abs(state.speed) / 100);
@@ -2288,10 +2358,20 @@
       }
     }
 
-    // Smooth camera interpolation
+    // Smooth camera interpolation + live Top/Underneath attitude readout
     state.cam.yaw += (state.cam.targetYaw - state.cam.yaw) * 0.14;
     state.cam.pitch += (state.cam.targetPitch - state.cam.pitch) * 0.14;
     state.cam.dist += (state.cam.targetDist - state.cam.dist) * 0.14;
+
+    const pitchSin = Math.sin(state.cam.pitch);
+    const elevDeg = Math.round(Math.asin(Math.max(-1, Math.min(1, pitchSin))) * 180 / Math.PI);
+    const camBadge = document.getElementById('camViewBadge');
+    if (camBadge) {
+      const sideLbl = elevDeg > 12 ? 'Top' : (elevDeg < -12 ? 'Under' : 'Side');
+      const degStr = (elevDeg >= 0 ? '+' : '−') + Math.abs(elevDeg) + '°';
+      camBadge.textContent = `${sideLbl} ${degStr}`;
+      camBadge.style.color = elevDeg < -12 ? 'var(--violet)' : (elevDeg > 70 ? 'var(--accent)' : 'var(--text-primary)');
+    }
 
     // Render frame
     const P = pal();
@@ -2490,11 +2570,24 @@
     document.getElementById('valSpeed').textContent = (state.speed >= 0 ? '+' : '') + state.speed + '%';
   });
 
-  // Camera Presets
-  document.getElementById('btnCamIso').addEventListener('click', () => { state.cam.targetYaw = 0.48; state.cam.targetPitch = 0.62; state.cam.targetDist = 5.2; state.cam.panX = 0; state.cam.panY = 0; });
-  document.getElementById('btnCamTop').addEventListener('click', () => { state.cam.targetYaw = 0.0; state.cam.targetPitch = 1.54; state.cam.targetDist = 4.9; state.cam.panX = 0; state.cam.panY = 0; });
-  document.getElementById('btnCamSide').addEventListener('click', () => { state.cam.targetYaw = 0.22; state.cam.targetPitch = 0.16; state.cam.targetDist = 5.4; state.cam.panX = 0; state.cam.panY = 0; });
-  document.getElementById('btnCamReset').addEventListener('click', () => { state.cam.targetYaw = 0.48; state.cam.targetPitch = 0.62; state.cam.targetDist = 5.2; state.cam.panX = 0; state.cam.panY = 0; });
+  // Camera Presets (with shortest-arc 360° interpolation + Underneath Conjugate Dial)
+  const setCamPreset = (yaw, pitch, dist) => {
+    state.tumble360 = false;
+    document.getElementById('btnCamTumble').className = 'btn sm';
+    state.cam.targetYaw = nearestAngle(state.cam.yaw, yaw);
+    state.cam.targetPitch = nearestAngle(state.cam.pitch, pitch);
+    state.cam.targetDist = dist;
+    state.cam.panX = 0; state.cam.panY = 0;
+  };
+  document.getElementById('btnCamIso').addEventListener('click', () => setCamPreset(0.48, 0.62, 5.8));
+  document.getElementById('btnCamTop').addEventListener('click', () => setCamPreset(0.0, Math.PI / 2, 5.2));
+  document.getElementById('btnCamBottom').addEventListener('click', () => setCamPreset(0.0, -Math.PI / 2, 5.2));
+  document.getElementById('btnCamSide').addEventListener('click', () => setCamPreset(0.22, 0.08, 5.8));
+  document.getElementById('btnCamTumble').addEventListener('click', () => {
+    state.tumble360 = !state.tumble360;
+    document.getElementById('btnCamTumble').className = state.tumble360 ? 'btn sm gold' : 'btn sm';
+  });
+  document.getElementById('btnCamReset').addEventListener('click', () => setCamPreset(0.48, 0.62, 5.8));
 
   // Theme, HUD & Hi-Res PNG Snapshot
   document.getElementById('btnTheme').addEventListener('click', () => {
@@ -2512,10 +2605,14 @@
     link.click();
   });
 
-  // Pointer Orbit, Pan & Wheel Zoom
+  // Pointer Orbit (Unclamped Full 360° Over-and-Under Rotation), Pan & Wheel Zoom
   let dragging = false, dragShift = false, lastX = 0, lastY = 0;
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true; dragShift = e.shiftKey; lastX = e.clientX; lastY = e.clientY;
+    if (state.tumble360) {
+      state.tumble360 = false;
+      document.getElementById('btnCamTumble').className = 'btn sm';
+    }
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -2525,8 +2622,9 @@
     if (dragShift || e.shiftKey) {
       state.cam.panX += dx; state.cam.panY += dy;
     } else {
-      state.cam.targetYaw -= dx * 0.008;
-      state.cam.targetPitch = Math.max(0.05, Math.min(1.56, state.cam.targetPitch + dy * 0.008));
+      const yawDir = Math.cos(state.cam.pitch) >= 0 ? 1 : -1;
+      state.cam.targetYaw += dx * 0.0085 * yawDir;
+      state.cam.targetPitch += dy * 0.0085;
     }
   });
   canvas.addEventListener('pointerup', () => { dragging = false; });
@@ -2534,9 +2632,7 @@
     e.preventDefault();
     state.cam.targetDist = Math.max(2.6, Math.min(11.0, state.cam.targetDist * (1 + e.deltaY * 0.0011)));
   }, { passive: false });
-  canvas.addEventListener('dblclick', () => {
-    state.cam.targetYaw = 0.48; state.cam.targetPitch = 0.62; state.cam.targetDist = 5.2; state.cam.panX = 0; state.cam.panY = 0;
-  });
+  canvas.addEventListener('dblclick', () => setCamPreset(0.48, 0.62, 5.8));
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
@@ -2546,6 +2642,8 @@
     else if (e.key === 'h' || e.key === 'H') document.getElementById('btnHud').click();
     else if (e.key === 't' || e.key === 'T') document.getElementById('btnTheme').click();
     else if (e.key === 'r' || e.key === 'R') document.getElementById('btnCamReset').click();
+    else if (e.key === 'o' || e.key === 'O') document.getElementById('btnCamTop').click();
+    else if (e.key === 'u' || e.key === 'U') document.getElementById('btnCamBottom').click();
     else if (e.key === 'p' || e.key === 'P') document.getElementById('btnNextPrime').click();
     else if (e.key === ']') { state.syncHFromK = false; state.H = Math.min(360, state.H + 1); refreshAll(); }
     else if (e.key === '[') { state.syncHFromK = false; state.H = Math.max(1, state.H - 1); refreshAll(); }

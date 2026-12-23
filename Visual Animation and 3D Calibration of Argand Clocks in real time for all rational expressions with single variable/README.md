@@ -2,7 +2,10 @@
 
 **SVH ✧ Silver Horses — ⚜ The Philosophers**  
 **Interactive 3D Observatory:** [`SVH_3D_Argand_Clock_Harmonics_360.html`](SVH_3D_Argand_Clock_Harmonics_360.html)  
+**Illustrated User & Math Guidebook (With 6 Live 3D Studio Captures):** [`GUIDE_3D_Argand_Clock_Harmonics_360.md`](GUIDE_3D_Argand_Clock_Harmonics_360.md)  
 **Theoretical Foundations:** *Perplexity Side Quests III: The Sixth Harmonic of the Argand Clock* (generalized across all integer harmonics $H = 1, 2, \dots, 360$, including all 72 primes $p \le 360$ and all 24 divisors of 360) unified with the **SVH 4,444-Clock Rational Textbook** (`Ch01`, `Ch02`, `GUIDE_Reading_Argand_Clock_Tables.md`, `study_guides/`, and `SVH_4444_Rational_Argand_Clocks.csv`).
+
+![3D Harmonic Argand Clock — Top Dial and Underneath Conjugate Dial Studio Overview](screenshots/img_00_3d_isometric_harmonic_clock.png)
 
 ---
 
@@ -65,7 +68,8 @@ $$
 
 ## 3. Controls & Keyboard Shortcuts
 
-- **Orbit / Zoom / Pan:** Drag to orbit 3D camera, scroll wheel to zoom, `Shift + Drag` to pan, double-click to reset view.
+- **Full 360° Over-and-Under Orbit / Zoom / Pan:** Drag freely across all 360° horizontally and vertically (top, side, and underneath conjugate dial), scroll wheel to zoom, `Shift + Drag` to pan, double-click to reset view.
+- **Keys `O` / `U` and `360° Spin`:** Snap via shortest arc to **Top Dial** (`+90°`) or **Underneath Conjugate Dial** (`-90°`), or toggle continuous **360° Spin** around both faces.
 - **Keys `1`–`5`:** Switch between the five 3D Observatory modes.
 - **Keys `[` / `]` and `P`:** Step harmonic $H - 1$ / $H + 1$ or jump straight to the next Prime Harmonic $\le 360$.
 - **Keys `Space`, `H`, `T`, `R`:** Play/Pause animation, Hide/Show HUD drawers, Toggle Dark Obsidian / Light Porcelain theme, Reset camera.
