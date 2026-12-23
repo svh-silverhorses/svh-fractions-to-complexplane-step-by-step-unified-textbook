@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="Euler 0F0 exponential compared to Pade 1F0 rational clock and single-term 2F1 double pole collapse">
   <rect width="980" height="520" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">Figure 3.2 — Euler's ₀F₀ vs. Padé ₁F₀ (CLK-2021) &amp; Single-Term ₂F₁ Double-Pole Collapse</text>
-  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Padé (2+x)/(2−x) matches e^x through curvature x²/2, splitting first at x³ (1/4 vs 1/6). Right: Shifted pair (3/2; 1/2) builds (1+x)/(1−x)².</text>
+  <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Padé (2+x)/(2−x) matches eˣ through curvature x²/2, splitting first at x³ (1/4 vs 1/6). Right: Shifted pair (3/2; 1/2) builds (1+x)/(1−x)².</text>
 
   <!-- LEFT PANEL -->
   <rect x="24" y="72" width="444" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#059669">A. Euler e^x = ₀F₀(−; −; x) vs. Padé 1 + x · ₁F₀(1; −; x/2)</text>
+  <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#059669">A. Euler eˣ = ₀F₀(−; −; x) vs. Padé 1 + x · ₁F₀(1; −; x/2)</text>
 
   <rect x="64.00" y="114.00" width="382.00" height="312.00" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
   <line x1="233.78" y1="114.00" x2="233.78" y2="426.00" stroke="#64748b" stroke-width="1.3"/>
@@ -28,13 +28,13 @@
   <circle cx="233.78" cy="369.27" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
 
   <rect x="80" y="130" width="236" height="84" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="92" y="148" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#059669">e^x  = 1 + x + x²/2 + x³/6 + ...</text>
+  <text x="92" y="148" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#059669">eˣ   = 1 + x + x²/2 + x³/6 + ...</text>
   <text x="92" y="166" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#be123c">Padé = 1 + x + x²/2 + x³/4 + ...</text>
   <text x="92" y="185" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.6" fill="#334155">Identical y(0)=1, y′(0)=1, y″(0)=1</text>
   <text x="92" y="201" font-family="SF Mono, monospace" font-size="9.3" fill="#64748b">First gap at x³: 1/4 − 1/6 = 1/12</text>
 
   <rect x="44" y="448" width="406" height="36" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
-  <text x="247" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#047857">Index ratio: 1/(n+1) [entire e^x] vs. 1/2 [pole at x = 2]</text>
+  <text x="247" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#047857">Index ratio: 1/(n+1) [entire eˣ] vs. 1/2 [pole at x = 2]</text>
   <text x="247" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.4" fill="#475569">Replacing 1/(n+1) by constant 1/2 turns an infinite-radius series into a Cayley circle clock.</text>
 
   <!-- RIGHT PANEL -->
@@ -66,6 +66,6 @@
   <text x="568" y="203" font-family="SF Mono, monospace" font-size="9.4" fill="#0284c7">Dashed blue: simple pole 1/(1 − x)</text>
 
   <rect x="514" y="448" width="420" height="36" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-  <text x="724" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#6d28d9">(c + 1)_n / (c)_n = 1 + n/c  (same shift used in Side Quests II)</text>
-  <text x="724" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.4" fill="#475569">Any single-pole rational P(u)/(1−u)^m collapses into one {d+1}F_d series.</text>
+  <text x="724" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#6d28d9">(c + 1)ₙ / (c)ₙ = 1 + n/c  (same shift used in Side Quests II)</text>
+  <text x="724" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.4" fill="#475569">Any single-pole rational P(u)/(1−u)<tspan dy="-3" font-size="7.2">m</tspan><tspan dy="3"> collapses into one </tspan><tspan dy="2.5" font-size="7.2">d+1</tspan><tspan dy="-2.5">F</tspan><tspan dy="2.5" font-size="7.2">d</tspan><tspan dy="-2.5"> series.</tspan></text>
 </svg>

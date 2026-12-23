@@ -21,13 +21,13 @@ Now we open the hood completely and answer one crisp question: **how do you cons
 
 | Symbol | Spoken Name | Plain-English Meaning |
 | :--- | :--- | :--- |
-| `(a)ₙ` | "Pochhammer symbol / rising factorial" | `(a)₀ = 1` and `(a)ₙ = a(a + 1)...(a + n − 1)` for positive integers `n` |
-| `ₚF_q(a₁,...,a_p; b₁,...,b_q; z)` | "generalized hypergeometric series" | Power series `Σ cₙ zⁿ` whose consecutive term ratio `cₙ₊₁/cₙ` is a rational function of `n` |
-| `₁F₀(m; −; u)` | "binomial / pole hypergeometric series" | Exact expansion of `(1 − u)⁻ᵐ = Σ [(m)ₙ / n!] uⁿ` inside $\lvert u \rvert \lt 1$ |
-| `₂F₁(a, b; c; z)` | "Gauss hypergeometric series" | Two upper parameters, one lower parameter; absorbs single-pole polynomials, logs, and `arctan` |
-| `₀F₀(−; −; x)` | "exponential hypergeometric series" | Zero upper and zero lower parameters: `Σ xⁿ / n! = e^x` |
-| `G(t) = ₃F₂(2/3, 11/12, 17/12; 1, 1; t)` | "SVH rank-3 analytic factor" | Generalized hypergeometric series studied in *Perplexity Side Quests II & III* |
-| `L_F^(H)(t), S_F^(H)(t)` | "H-harmonic Lobe and Seam averages" | Roots-of-unity Argand clock averages selecting exponents `n ≡ H (mod 2H)` |
+| $(a)_n$ | "Pochhammer symbol / rising factorial" | $(a)_0 = 1$ and $(a)_n = a(a + 1)\cdots(a + n - 1)$ for positive integers $n$ |
+| ${}_pF_q(a_1, \dots, a_p;\; b_1, \dots, b_q;\; z)$ | "generalized hypergeometric series" | Power series $\sum c_n z^n$ whose consecutive term ratio $c_{n+1}/c_n$ is a rational function of $n$ |
+| ${}_1F_0(m;\; -;\; u)$ | "binomial / pole hypergeometric series" | Exact expansion of $(1 - u)^{-m} = \sum \frac{(m)_n}{n!} u^n$ inside $\lvert u \rvert \lt 1$ |
+| ${}_2F_1(a, b;\; c;\; z)$ | "Gauss hypergeometric series" | Two upper parameters, one lower parameter; absorbs single-pole polynomials, logs, and $\arctan$ |
+| ${}_0F_0(-;\; -;\; x)$ | "exponential hypergeometric series" | Zero upper and zero lower parameters: $\sum \frac{x^n}{n!} = e^x$ |
+| $G(t) = {}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\; 1, 1;\; t\right)$ | "SVH rank-3 analytic factor" | Generalized hypergeometric series studied in *Perplexity Side Quests II & III* |
+| $L_F^{(H)}(t),\; S_F^{(H)}(t)$ | "H-harmonic Lobe and Seam averages" | Roots-of-unity Argand clock averages selecting exponents $n \equiv H \pmod{2H}$ |
 
 ---
 
@@ -57,10 +57,10 @@ Before touching a single rational expression, master these four arithmetic facts
 
 | Pochhammer Pattern | Exact Formula | What It Builds in a Power Series |
 | :--- | :--- | :--- |
-| `(1)ₙ = n!` | Cancels `n!` in the denominator completely | Pure geometric pole `1/(1 − u) = ₁F₀(1; −; u)` |
-| `(m)ₙ / n! = C(n + m − 1, n)` | Positive integer `m ≥ 1` | Repeated pole of order `m`: `1/(1 − u)^m = ₁F₀(m; −; u) = ₂F₁(m, 1; 1; u)` |
-| `(c + 1)ₙ / (c)ₙ = 1 + n/c` | Consecutive shifted pair (upper = lower + 1) | Injects linear factor `(1 + n/c)` into `cₙ`, lifting `1/(1 − u)` to `(1 + γu)/(1 − u)²` |
-| `(−N)ₙ = 0` for all `n > N` | Negative integer upper parameter `−N` | Exact **terminating polynomial** of degree `N` (finite sum) |
+| $(1)_n = n!$ | Cancels $n!$ in the denominator completely | Pure geometric pole $\frac{1}{1 - u} = {}_1F_0(1;\; -;\; u)$ |
+| $\frac{(m)_n}{n!} = \binom{n + m - 1}{n}$ | Positive integer $m \ge 1$ | Repeated pole of order $m$: $\frac{1}{(1 - u)^m} = {}_1F_0(m;\; -;\; u) = {}_2F_1(m, 1;\; 1;\; u)$ |
+| $\frac{(c + 1)_n}{(c)_n} = 1 + \frac{n}{c}$ | Consecutive shifted pair (upper = lower + 1) | Injects linear factor $(1 + n/c)$ into $c_n$, lifting $\frac{1}{1 - u}$ to $\frac{1 + \gamma u}{(1 - u)^2}$ |
+| $(-N)_n = 0$ for all $n \gt N$ | Negative integer upper parameter $-N$ | Exact **terminating polynomial** of degree $N$ (finite sum) |
 
 Notice the third row: **$(c + 1)_n / (c)_n = (c + n)/c = 1 + n/c$**. Intermediate factors cancel identically from $(c + 1)(c + 2)\cdots(c + n)$ divided by $c(c + 1)\cdots(c + n - 1)$, leaving only the final numerator factor $(c + n)$ over the first denominator factor $c$. That single elementary cancellation drives both our single-term multi-pole rational theorem (Section 3.4) and the exact beta-weighted thermal representation of SVH ${}_3F_2$ (Section 3.6).
 
@@ -147,7 +147,7 @@ Because canceling $(x - r)$ removes the $0/0$ puncture before forming $g(x)$, th
 
 Apply the 6-Step Recipe across our flagship rational expressions and every classification from Chapter 2 (`CLK-0001` through `CLK-4444`).
 
-### Flagship Spotlight: Euler's $e^x = {}_0F_0$ vs. `CLK-2021` Padé `1 + x · ₁F₀(1; −; x/2)`
+### Flagship Spotlight: Euler's $e^x = {}_0F_0$ vs. `CLK-2021` Padé $1 + x \cdot {}_1F_0(1;\; -;\; x/2)$
 
 In Chapter 2 Section 2.7 (`Vol_06`), `CLK-2021` reduces to the `[1/1]` Padé approximant $g(x) = \frac{2 + x}{2 - x} = -1 - \frac{4}{x - 2}$ ($g(0) = 1$, $g'(0) = 1$, pole $p = 2$). Applying Step 2 gives:
 
@@ -165,20 +165,20 @@ Both series match **identically** at $x^0$, $x^1$, and $x^2/2$ — explaining at
 
 ### Master 11-Class Hypergeometric Translation Table (`C01`–`C11`)
 
-| Class | Sample Clock | Reduced Rational `g(x)` | Exact Inner Hypergeometric Series ($\lvert x \rvert \lt \lvert p \rvert$) | Radius $\lvert p \rvert$ | Outer Series ($\lvert x \rvert \gt \lvert p \rvert$) |
+| Class | Sample Clock | Reduced Rational $g(x)$ | Exact Inner Hypergeometric Series ($\lvert x \rvert \lt \lvert p \rvert$) | Radius $\lvert p \rvert$ | Outer Series ($\lvert x \rvert \gt \lvert p \rvert$) |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| **C01** | `CLK-0001` | `1 + 1/(x + 2)` | `3/2 − (1/4)x · ₁F₀(1; −; −x/2)` | `2` | `1 + (1/x) · ₁F₀(1; −; −2/x)` |
-| **C01** | `CLK-0002` | `1 + 2/(x + 1)` | `3 − 2x · ₁F₀(1; −; −x)` | `1` | `1 + (2/x) · ₁F₀(1; −; −1/x)` |
-| **C02** | `CLK-0405` | `x/(x + 1) = 1 − 1/(x + 1)` | `x · ₁F₀(1; −; −x)` *(single shifted term)* | `1` | `1 − (1/x) · ₁F₀(1; −; −1/x)` |
-| **C03** | `CLK-0809` | `2 + 1/(x + 1)` | `3 − x · ₁F₀(1; −; −x)` | `1` | `2 + (1/x) · ₁F₀(1; −; −1/x)` |
-| **C04** | `CLK-1233` | `2 − 3/(x + 1)` | `−1 + 3x · ₁F₀(1; −; −x)` | `1` | `2 − (3/x) · ₁F₀(1; −; −1/x)` |
-| **C05** | `CLK-1751` | `1 − 1/(x − 2)` | `3/2 + (1/4)x · ₁F₀(1; −; x/2)` *(all positive)* | `2` | `1 − (1/x) · ₁F₀(1; −; 2/x)` |
-| **C06** | `CLK-2021` | `(2 + x)/(2 − x)` | `1 + x · ₁F₀(1; −; x/2)` *(Padé `e^x`)* | `2` | `−1 − (4/x) · ₁F₀(1; −; 2/x)` |
-| **C07** | `CLK-2425` | `1/2 + 1/[2(2x + 1)]` | `1 − x · ₁F₀(1; −; −2x)` *(compressed disk)* | `1/2` | `1/2 + 1/(4x) · ₁F₀(1; −; −1/(2x))` |
-| **C08** | `CLK-2829` | `1/(x + 1)` | `₁F₀(1; −; −x)` *(pure single term)* | `1` | `(1/x) · ₁F₀(1; −; −1/x)` |
-| **C09** | `CLK-3233` | `−1 − 4/(x + 1)` | `−5 + 4x · ₁F₀(1; −; −x)` | `1` | `−1 − (4/x) · ₁F₀(1; −; −1/x)` |
-| **C10** | `CLK-3637` | `3 − 2/(x + 1)` | `1 + 2x · ₁F₀(1; −; −x)` *(Silver cobweb)* | `1` | `3 − (2/x) · ₁F₀(1; −; −1/x)` |
-| **C11** | `CLK-4041` | `1/2 + 3/[2(2x − 1)]` | `−1 − 3x · ₁F₀(1; −; 2x)` *(Period-2 mirror)* | `1/2` | `1/2 + 3/(4x) · ₁F₀(1; −; 1/(2x))` |
+| **C01** | `CLK-0001` | $1 + \frac{1}{x + 2}$ | $\frac{3}{2} - \frac{1}{4}x \cdot {}_1F_0\left(1;\; -;\; -\frac{x}{2}\right)$ | 2 | $1 + \frac{1}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{2}{x}\right)$ |
+| **C01** | `CLK-0002` | $1 + \frac{2}{x + 1}$ | $3 - 2x \cdot {}_1F_0(1;\; -;\; -x)$ | 1 | $1 + \frac{2}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{x}\right)$ |
+| **C02** | `CLK-0405` | $\frac{x}{x + 1} = 1 - \frac{1}{x + 1}$ | $x \cdot {}_1F_0(1;\; -;\; -x)$ (single shifted term) | 1 | $1 - \frac{1}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{x}\right)$ |
+| **C03** | `CLK-0809` | $2 + \frac{1}{x + 1}$ | $3 - x \cdot {}_1F_0(1;\; -;\; -x)$ | 1 | $2 + \frac{1}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{x}\right)$ |
+| **C04** | `CLK-1233` | $2 - \frac{3}{x + 1}$ | $-1 + 3x \cdot {}_1F_0(1;\; -;\; -x)$ | 1 | $2 - \frac{3}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{x}\right)$ |
+| **C05** | `CLK-1751` | $1 - \frac{1}{x - 2}$ | $\frac{3}{2} + \frac{1}{4}x \cdot {}_1F_0\left(1;\; -;\; \frac{x}{2}\right)$ (all positive) | 2 | $1 - \frac{1}{x} \cdot {}_1F_0\left(1;\; -;\; \frac{2}{x}\right)$ |
+| **C06** | `CLK-2021` | $\frac{2 + x}{2 - x}$ | $1 + x \cdot {}_1F_0\left(1;\; -;\; \frac{x}{2}\right)$ (Padé $e^x$) | 2 | $-1 - \frac{4}{x} \cdot {}_1F_0\left(1;\; -;\; \frac{2}{x}\right)$ |
+| **C07** | `CLK-2425` | $\frac{1}{2} + \frac{1}{2(2x + 1)}$ | $1 - x \cdot {}_1F_0(1;\; -;\; -2x)$ (compressed disk) | 1/2 | $\frac{1}{2} + \frac{1}{4x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{2x}\right)$ |
+| **C08** | `CLK-2829` | $\frac{1}{x + 1}$ | ${}_1F_0(1;\; -;\; -x)$ (pure single term) | 1 | $\frac{1}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{x}\right)$ |
+| **C09** | `CLK-3233` | $-1 - \frac{4}{x + 1}$ | $-5 + 4x \cdot {}_1F_0(1;\; -;\; -x)$ | 1 | $-1 - \frac{4}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{x}\right)$ |
+| **C10** | `CLK-3637` | $3 - \frac{2}{x + 1}$ | $1 + 2x \cdot {}_1F_0(1;\; -;\; -x)$ (Silver cobweb) | 1 | $3 - \frac{2}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{1}{x}\right)$ |
+| **C11** | `CLK-4041` | $\frac{1}{2} + \frac{3}{2(2x - 1)}$ | $-1 - 3x \cdot {}_1F_0(1;\; -;\; 2x)$ (Period-2 mirror) | 1/2 | $\frac{1}{2} + \frac{3}{4x} \cdot {}_1F_0\left(1;\; -;\; \frac{1}{2x}\right)$ |
 
 Look at **Class 07** (`CLK-2425`, $c = 2$) and **Class 11** (`CLK-4041`, $c = 2$): raising the denominator leading coefficient $c$ pulls the fractional pole $p = -d/c$ inward toward the origin ($\lvert p \rvert = 1/2$), tightening the convergence disk by $1/c$ and magnifying successive coefficients by factors of $c^n$ — directly matching the $c^2$ derivative gain documented in Chapter 2 Section 2.8.
 
@@ -304,7 +304,7 @@ Thus the $H$-harmonic Argand clock transforms a rank $p$ hypergeometric series i
 
 ![Figure 3.4 — H-Harmonic Argand Clock roots-of-unity sampling wheel and surviving stem spectrum comparing Geometric 1/(1-t) and SVH 3F2](../figures/fig_27_harmonic_clock_roots_of_unity_filter_360.svg)
 
-> **Figure 3.4 (Clock Filter Spectrum — *Perplexity Side Quests III* Table 2 Generalized):** Left — the $H = 6$ sampling circle contrasting cyan Lobes $t \cdot L_6$ against gold Seams $t \cdot S_6$; Right — stem heights for $n = 0 \dots 18$ showing how the identical clock filter selects the exact same exponent slots ($n = 6, 18, \dots$) on both $1/(1 - t)$ (`b₆ = 1`) and SVH ${}_3F_2$ (`b₆ ≈ 0.806988`), separating their half-differences (`0.015628816` vs. `0.012612225`).
+> **Figure 3.4 (Clock Filter Spectrum — *Perplexity Side Quests III* Table 2 Generalized):** Left — the $H = 6$ sampling circle contrasting cyan Lobes $t \cdot L_6$ against gold Seams $t \cdot S_6$; Right — stem heights for $n = 0 \dots 18$ showing how the identical clock filter selects the exact same exponent slots ($n = 6, 18, \dots$) on both $1/(1 - t)$ ($b_6 = 1$) and SVH ${}_3F_2$ ($b_6 \approx 0.806988$), separating their half-differences (`0.015628816` vs. `0.012612225`).
 
 ---
 
@@ -312,13 +312,13 @@ Thus the $H$-harmonic Argand clock transforms a rank $p$ hypergeometric series i
 
 Everything in Sections 3.2–3.4 started with a **rational function of the variable $x$** and produced sums of ${}_1F_0(k;\; -;\; x/p)$ and ${}_{d+1}F_d$ series. Now flip the mirror and look at the **reverse direction** — the heart of *Perplexity Side Quests II & III*: **pick ANY rational function of the index $m = n + 1$ as the term ratio $r(m) = c_m / c_{m-1}$, factor its numerator and denominator over $\mathbb{C}$, and read off the resulting generalized hypergeometric series ${}_pF_q$ immediately.**
 
-| Rational Index Ratio `r(m) = c_m / c_{m−1}` | Factored Pochhammer Form | Resulting Hypergeometric Function | Closed Form / Physical & Arithmetic Meaning |
+| Rational Index Ratio $r(m) = \frac{c_m}{c_{m-1}}$ | Factored Pochhammer Form | Resulting Hypergeometric Function | Closed Form / Physical & Arithmetic Meaning |
 | :--- | :--- | :--- | :--- |
-| `r(m) = 1` | `m / m` | `₁F₀(1; −; t)` | `1/(1 − t)`: Geometric series & single-mode thermal partition function `Z(q)` |
-| `r(m) = 1/m` | `1 / m` | `₀F₀(−; −; t)` | `e^t`: Euler's entire exponential function (infinite radius) |
-| `r(m) = m/(m + 1)` | `(m · m) / ((m + 1) · m)` | `₂F₁(1, 1; 2; t)` | `−ln(1 − t) / t`: Integral of a degree-1 rational pole |
-| `r(m) = (2m + 1)/(2m − 1)` | `m(m + 1/2) / [m(m − 1/2)]` | `₂F₁(1, 3/2; 1/2; t)` | `(1 + t)/(1 − t)²`: Single-term double-pole rational function |
-| `r(m) = 1 − 7/(48m²) + 5/(432m³)` | `(m − 1/3)(m − 1/12)(m + 5/12) / m³` | `₃F₂(2/3, 11/12, 17/12; 1, 1; t)` | **SVH Rank-3 Analytic Factor `G(t)`** from the `(3, 4, p)` Beal study |
+| $r(m) = 1$ | $\frac{m}{m}$ | ${}_1F_0(1;\; -;\; t)$ | $\frac{1}{1 - t}$: Geometric series & single-mode thermal partition function $Z(q)$ |
+| $r(m) = \frac{1}{m}$ | $\frac{1}{m}$ | ${}_0F_0(-;\; -;\; t)$ | $e^t$: Euler's entire exponential function (infinite radius) |
+| $r(m) = \frac{m}{m + 1}$ | $\frac{m \cdot m}{(m + 1) \cdot m}$ | ${}_2F_1(1, 1;\; 2;\; t)$ | $-\frac{\ln(1 - t)}{t}$: Integral of a degree-1 rational pole |
+| $r(m) = \frac{2m + 1}{2m - 1}$ | $\frac{m(m + 1/2)}{m(m - 1/2)}$ | ${}_2F_1\left(1, \tfrac{3}{2};\; \tfrac{1}{2};\; t\right)$ | $\frac{1 + t}{(1 - t)^2}$: Single-term double-pole rational function |
+| $r(m) = 1 - \frac{7}{48m^2} + \frac{5}{432m^3}$ | $\frac{(m - 1/3)(m - 1/12)(m + 5/12)}{m^3}$ | ${}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\; 1, 1;\; t\right)$ | **SVH Rank-3 Analytic Factor $G(t)$** from the $(3, 4, p)$ Beal study |
 
 ### Exact Verification of the SVH Rank-3 Factor $G(t) = {}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\; 1, 1;\; t\right)$
 
@@ -343,7 +343,7 @@ $$
 0.7892164650 \approx K \;\lt\; \frac{G(t) - 1}{\mu(t)} \;\lt\; \frac{187}{216} \approx 0.8657407407.
 $$
 
-![Figure 3.5 — Index-ratio fingerprint r(m) = c_m/c_{m-1} on the left and Side Quests II Theorem 2 sharp Planck ratio bounds for SVH 3F2 on the right](../figures/fig_28_index_ratio_bridge_to_3F2_and_planck_bounds.svg)
+![Figure 3.5 — Index-ratio fingerprint r(m) on the left and Side Quests II Theorem 2 sharp Planck ratio bounds for SVH 3F2 on the right](../figures/fig_28_index_ratio_bridge_to_3F2_and_planck_bounds.svg)
 
 > **Figure 3.5 (The Reverse Bridge & Sharp Bounds):** Left — four rational functions of the index $m$ uniquely fingerprint Geometric ${}_1F_0$, SVH ${}_3F_2$, logarithmic ${}_2F_1$, and Euler ${}_0F_0$; Right — exact numerical plot of $(G(t) - 1)/\mu(t)$ descending smoothly across $(0, 1)$ strictly inside the green corridor $[K,\; 187/216]$.
 
@@ -361,35 +361,35 @@ $$
 ### Chapter 3 Self-Check Diagnostic Quiz
 
 <details>
-<summary><strong>Q1.</strong> Why can Class 08 proper fractions g(x) = b/(cx + d) be written as ONE unshifted ₁F₀ term, while Class 01 clocks like g(x) = (x + 3)/(x + 2) require g(0) + g′(0)x · ₁F₀?</summary>
+<summary><strong>Q1.</strong> Why can Class 08 proper fractions <em>g</em>(<em>x</em>) = <em>b</em>/(<em>cx</em> + <em>d</em>) be written as ONE unshifted <sub>1</sub><em>F</em><sub>0</sub> term, while Class 01 clocks like <em>g</em>(<em>x</em>) = (<em>x</em> + 3)/(<em>x</em> + 2) require <em>g</em>(0) + <em>g</em>′(0)<em>x</em> · <sub>1</sub><em>F</em><sub>0</sub>?</summary>
 
 - **Answer:** In $g(x) = \frac{b}{cx + d} = \frac{b}{d} \sum_{n=0}^{\infty} (-cx/d)^n$, the consecutive coefficient ratio $c_{n+1}/c_n = -c/d$ holds for **every** $n \ge 0$, including $n = 0 \to 1$. Whenever $a \neq 0$ and $b \neq 0$, the ratio at $n = 0 \to 1$ equals $\frac{ad - bc}{bd} \neq -\frac{c}{d}$, creating a one-step jump that no rational function of $n$ can reproduce while staying constant for all $n \ge 1$ (Theorem 3.1). Separating $g(0)$ removes that jump cleanly.
 
 </details>
 
 <details>
-<summary><strong>Q2.</strong> Write the exact Gauss hypergeometric form of (1 + 3x)/(1 − x)² and verify its first four coefficients.</summary>
+<summary><strong>Q2.</strong> Write the exact Gauss hypergeometric form of (1 + 3<em>x</em>)/(1 − <em>x</em>)<sup>2</sup> and verify its first four coefficients.</summary>
 
 - **Answer:** Expanding $\frac{1 + 3x}{(1 - x)^2} = \frac{1}{1 - x} + \frac{4x}{(1 - x)^2} = \sum_{n=0}^{\infty} (1 + 4n)x^n$ gives $Q(n) = 1 + \frac{n}{1/4}$, so $\alpha_1 = 1/4$ and $\alpha_1 + 1 = 5/4$. Thus $\frac{1 + 3x}{(1 - x)^2} = {}_2F_1\left(1,\; \tfrac{5}{4};\; \tfrac{1}{4};\; x\right) = 1 + 5x + 9x^2 + 13x^3 + \cdots$ for $\lvert x \rvert \lt 1$.
 
 </details>
 
 <details>
-<summary><strong>Q3.</strong> For CLK-0001 g(x) = 1 + 1/(x + 2), why does its inner hypergeometric series fail at the removable hole x = 3, and how do we still evaluate the hole limit with a hypergeometric series?</summary>
+<summary><strong>Q3.</strong> For CLK-0001 <em>g</em>(<em>x</em>) = 1 + 1/(<em>x</em> + 2), why does its inner hypergeometric series fail at the removable hole <em>x</em> = 3, and how do we still evaluate the hole limit with a hypergeometric series?</summary>
 
 - **Answer:** The vertical pole sits at $p = -2$, capping the inner origin series ${}_1F_0(1;\; -;\; -x/2)$ at $\lvert x \rvert \lt 2$. Because $r = 3$ lies outside that disk ($\lvert 3 \rvert \gt 2$), we switch to the **twin outer infinity series** $g(x) = 1 + \frac{1}{x} \cdot {}_1F_0\left(1;\; -;\; -\frac{2}{x}\right)$, where $\lvert -2/3 \rvert = 2/3 \lt 1$, converging cleanly to $1 + \frac{1/3}{1 + 2/3} = \frac{6}{5}$.
 
 </details>
 
 <details>
-<summary><strong>Q4.</strong> Which exponents survive when the Prime H = 11 Argand Clock Filter (L_F^(11) − S_F^(11))/2 acts on any convergent series F(t) = Σ bₙ tⁿ?</summary>
+<summary><strong>Q4.</strong> Which exponents survive when the Prime <em>H</em> = 11 Argand Clock Filter (<em>L</em><sub><em>F</em></sub><sup>(11)</sup> − <em>S</em><sub><em>F</em></sub><sup>(11)</sup>)/2 acts on any convergent series <em>F</em>(<em>t</em>) = ∑ <em>b</em><sub><em>n</em></sub><em>t</em><sup><em>n</em></sup>?</summary>
 
 - **Answer:** Exactly the odd multiples of $11$, i.e. $n \equiv 11 \pmod{22}$: **$n = 11, 33, 55, 77, 99, \dots$**. All multiples of $22$ ($0, 22, 44, \dots$) agree on Lobes and Seams and cancel in the difference, while all non-multiples of $11$ vanish on both averages individually.
 
 </details>
 
 <details>
-<summary><strong>Q5.</strong> What is the exact closed form of the index ratio r(m) = b_m / b_{m−1} for SVH G(t) = ₃F₂(2/3, 11/12, 17/12; 1, 1; t), and why is its 1/m term zero?</summary>
+<summary><strong>Q5.</strong> What is the exact closed form of the index ratio <em>r</em>(<em>m</em>) = <em>b</em><sub><em>m</em></sub> / <em>b</em><sub><em>m</em>−1</sub> for SVH <em>G</em>(<em>t</em>) = <sub>3</sub><em>F</em><sub>2</sub>(2/3, 11/12, 17/12; 1, 1; <em>t</em>), and why is its 1/<em>m</em> term zero?</summary>
 
 - **Answer:** Factoring the three upper shifts gives $r(m) = \frac{(m - 1/3)(m - 1/12)(m + 5/12)}{m^3} = 1 - \frac{7}{48m^2} + \frac{5}{432m^3}$. The $1/m$ term vanishes identically because the three upper parameters sum to $\frac{2}{3} + \frac{11}{12} + \frac{17}{12} = 3$, matching the three denominator parameters $(1 + 1 + 1 = 3)$ so the shift sum $-\frac{1}{3} - \frac{1}{12} + \frac{5}{12} = 0$.
 

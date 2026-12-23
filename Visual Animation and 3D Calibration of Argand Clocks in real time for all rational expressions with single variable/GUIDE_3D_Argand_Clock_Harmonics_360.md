@@ -1,6 +1,6 @@
 # Illustrated User & Mathematical Guidebook — 3D Real-Time Argand Clock Harmonics (`1/1` to `1/360`) & Rational Calibration Studio
 
-> **Guidebook Scope:** Complete visual tour, step-by-step operating manual, and exact mathematical reference for [`SVH_3D_Argand_Clock_Harmonics_360.html`](SVH_3D_Argand_Clock_Harmonics_360.html) — unifying *Perplexity Side Quests III: The Sixth Harmonic of the Argand Clock* (generalized across every integer harmonic $H = 1 \dots 360$ and all 72 primes $p \le 360$) with the **SVH 4,444-Clock Unified Textbook** and bridging directly into the upcoming Chapter **"How to Build Hypergeometric Series for Every Rational Expression."**
+> **Guidebook Scope:** Complete visual tour, step-by-step operating manual, and exact mathematical reference for [`SVH_3D_Argand_Clock_Harmonics_360.html`](SVH_3D_Argand_Clock_Harmonics_360.html) — unifying *Perplexity Side Quests III: The Sixth Harmonic of the Argand Clock* (generalized across every integer harmonic $H = 1 \dots 360$ and all 72 primes $p \le 360$) with the **SVH 4,444-Clock Unified Textbook** and bridging directly into [**Chapter 3 — How to Build Hypergeometric Series for Every Rational Expression**](../chapters/Ch03_How_to_Build_Hypergeometric_Series_for_Every_Rational_Expression.md).
 
 > **Series:** SVH ✧ Silver Horses — ⚜ The Philosophers  
 > **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
@@ -25,7 +25,7 @@ Every complex number inside this observatory is framed geometrically as a **frac
 | **Top Bar** | Mode Switching & Live Status | Switch **Modes 1–5** (`Keys 1–5`), monitor live Harmonic pill (`H = 6 · 360°` or gold `PRIME`), SVH Class (`C01`–`C11`), Clock Scale (`12:72 · 48T`), **Porcelain** light theme (`T`), **HUD** cinema hide (`H`), and Hi-Res **PNG** snapshot. |
 | **Left Drawer** | Algebraic & Harmonic Sliders | **Rational Terms** tab (`a, b, c, d, r`, live probe `x₀`, Julia perturbation `ε`, 8 layer toggles) · **1..360 Harmonics** tab (`H`, spoke index `p / 2H`, packing depth `d`, squeeze `q`, prime/divisor sweeps) · **4,444 Atlas** tab (20 verified flagship presets across all 11 classes). |
 | **Center 3D Stage** | Full 360° Interactive Canvas | Drag to orbit across all 360° horizontally and vertically (over top and underneath), scroll wheel to zoom, `Shift + Drag` to pan, double-click to reset view. |
-| **Right Drawer** | Exact Mathematical Telemetry | **Calibration** tab (Universal 7-Step Protocol + `F* / z*` + `Re(w)` + fixed points) · **Side Quest III** tab (generalized Prop. 1, 2, 3 & quadratic orbit test) · **Hypergeometric** tab (`₁F₀`, `₂F₁`, `₃F₂` filter bridge). |
+| **Right Drawer** | Exact Mathematical Telemetry | **Calibration** tab (Universal 7-Step Protocol + $F^{\ast} / z^{\ast}$ + $\mathrm{Re}(w)$ + fixed points) · **Side Quest III** tab (generalized Prop. 1, 2, 3 & quadratic orbit test) · **Hypergeometric** tab (${}_1F_0$, ${}_2F_1$, ${}_3F_2$ filter bridge). |
 | **Bottom Bar** | Playback & Full-360° Camera | **Play/Pause** (`Space`), **Speed Lever** (`-100%` reverse to `+300%`), **3D Iso**, **Top Dial** (`O`), **Underneath** (`U`), **Side Wave**, **360° Spin**, **Reset** (`R`), and live attitude pill (`Top +90°` / `Side 0°` / `Under −90°`). |
 
 ---
@@ -66,12 +66,12 @@ $$
 
 ![Figure 3 — Underneath Conjugate Dial View at −90° Showing Mirror Orientation and Back-Face Seam Engraving](screenshots/img_02_underneath_conjugate_dial.png)
 
-> **Figure 3 (Underneath Conjugate Dial — `Under −90°`):** Pitching seamlessly beneath the equator to $-90^\circ$ reveals the violet-gold **Underneath Conjugate Dial**. Viewed from below, clockwise top-dial rotations appear counterclockwise — geometrically embodying complex conjugation $\bar{u} = e^{-i\theta}$ and the negative-asymptote counterclockwise mirror wraps of Class 09 (`Vol_09`). The top harmonic wave crown glows behind the translucent crystal face while Plane $\Phi$ (`R_iso = 1.00`) sits cleanly in the foreground.
+> **Figure 3 (Underneath Conjugate Dial — `Under −90°`):** Pitching seamlessly beneath the equator to $-90^\circ$ reveals the violet-gold **Underneath Conjugate Dial**. Viewed from below, clockwise top-dial rotations appear counterclockwise — geometrically embodying complex conjugation $\bar{u} = e^{-i\theta}$ and the negative-asymptote counterclockwise mirror wraps of Class 09 (`Vol_09`). The top harmonic wave crown glows behind the translucent crystal face while Plane $\Phi$ ($R_{\text{iso}} = 1.00$) sits cleanly in the foreground.
 
 When $\sin(\text{pitch}) \lt 0$, the rendering engine automatically reverses its 3D layer order and illuminates:
 - The **3D Bezel Wall & Vertical Center Axle Spindle**, linking the top cyan pearl hub ($z = +0.07$) to the underneath violet pearl hub ($z = -0.08$).
 - **Back-Face Conjugate Engraving** ($z = -0.055$): iridescent violet outer rim, dashed gold inner proportional ring, golden underside seam contact pearls, and a conjugate mirror reflection of the harmonic wave.
-- **Unobstructed Conjugate Orientation Badge:** `UNDERNEATH DIAL · CONJUGATE ū = e^{−iθ} · H = 6` alongside the violet `Under −90°` attitude pill in the bottom bar.
+- **Unobstructed Conjugate Orientation Badge:** Displays the live underneath conjugate readout ($\bar{u} = e^{-i\theta}$, $H = 6$) alongside the violet `Under −90°` attitude pill in the bottom bar.
 
 ---
 

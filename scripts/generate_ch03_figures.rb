@@ -249,11 +249,11 @@ def build_fig_25
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="Euler 0F0 exponential compared to Pade 1F0 rational clock and single-term 2F1 double pole collapse">
       <rect width="980" height="520" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">Figure 3.2 — Euler's ₀F₀ vs. Padé ₁F₀ (CLK-2021) &amp; Single-Term ₂F₁ Double-Pole Collapse</text>
-      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Padé (2+x)/(2−x) matches e^x through curvature x²/2, splitting first at x³ (1/4 vs 1/6). Right: Shifted pair (3/2; 1/2) builds (1+x)/(1−x)².</text>
+      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Padé (2+x)/(2−x) matches eˣ through curvature x²/2, splitting first at x³ (1/4 vs 1/6). Right: Shifted pair (3/2; 1/2) builds (1+x)/(1−x)².</text>
 
       <!-- LEFT PANEL -->
       <rect x="24" y="72" width="444" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-      <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#059669">A. Euler e^x = ₀F₀(−; −; x) vs. Padé 1 + x · ₁F₀(1; −; x/2)</text>
+      <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#059669">A. Euler eˣ = ₀F₀(−; −; x) vs. Padé 1 + x · ₁F₀(1; −; x/2)</text>
 
       <rect x="#{fmt(lx0)}" y="#{fmt(ly0)}" width="#{fmt(lx1 - lx0)}" height="#{fmt(ly1 - ly0)}" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
       <line x1="#{fmt(sx.call(0.0))}" y1="#{fmt(ly0)}" x2="#{fmt(sx.call(0.0))}" y2="#{fmt(ly1)}" stroke="#64748b" stroke-width="1.3"/>
@@ -266,13 +266,13 @@ def build_fig_25
       <circle cx="#{fmt(sx.call(0.0))}" cy="#{fmt(sy.call(1.0))}" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
 
       <rect x="80" y="130" width="236" height="84" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
-      <text x="92" y="148" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#059669">e^x  = 1 + x + x²/2 + x³/6 + ...</text>
+      <text x="92" y="148" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#059669">eˣ   = 1 + x + x²/2 + x³/6 + ...</text>
       <text x="92" y="166" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#be123c">Padé = 1 + x + x²/2 + x³/4 + ...</text>
       <text x="92" y="185" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.6" fill="#334155">Identical y(0)=1, y′(0)=1, y″(0)=1</text>
       <text x="92" y="201" font-family="SF Mono, monospace" font-size="9.3" fill="#64748b">First gap at x³: 1/4 − 1/6 = 1/12</text>
 
       <rect x="44" y="448" width="406" height="36" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
-      <text x="247" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#047857">Index ratio: 1/(n+1) [entire e^x] vs. 1/2 [pole at x = 2]</text>
+      <text x="247" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#047857">Index ratio: 1/(n+1) [entire eˣ] vs. 1/2 [pole at x = 2]</text>
       <text x="247" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.4" fill="#475569">Replacing 1/(n+1) by constant 1/2 turns an infinite-radius series into a Cayley circle clock.</text>
 
       <!-- RIGHT PANEL -->
@@ -296,8 +296,8 @@ def build_fig_25
       <text x="568" y="203" font-family="SF Mono, monospace" font-size="9.4" fill="#0284c7">Dashed blue: simple pole 1/(1 − x)</text>
 
       <rect x="514" y="448" width="420" height="36" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-      <text x="724" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#6d28d9">(c + 1)_n / (c)_n = 1 + n/c  (same shift used in Side Quests II)</text>
-      <text x="724" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.4" fill="#475569">Any single-pole rational P(u)/(1−u)^m collapses into one {d+1}F_d series.</text>
+      <text x="724" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.6" font-weight="700" fill="#6d28d9">(c + 1)ₙ / (c)ₙ = 1 + n/c  (same shift used in Side Quests II)</text>
+      <text x="724" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.4" fill="#475569">Any single-pole rational P(u)/(1−u)<tspan dy="-3" font-size="7.2">m</tspan><tspan dy="3"> collapses into one </tspan><tspan dy="2.5" font-size="7.2">d+1</tspan><tspan dy="-2.5">F</tspan><tspan dy="2.5" font-size="7.2">d</tspan><tspan dy="-2.5"> series.</tspan></text>
     </svg>
   SVG
   File.write(File.join(FIG_DIR, "fig_25_euler_pade_vs_0F0_and_double_pole_2F1.svg"), svg)
@@ -446,7 +446,7 @@ def build_fig_27
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="H-Harmonic Argand Clock roots-of-unity filter selecting exponents congruent to H mod 2H">
       <rect width="980" height="520" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">Figure 3.4 — The H-Harmonic Argand Clock as a Hypergeometric Roots-of-Unity Filter</text>
-      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Averaging F(tu) across Lobes L_H minus Seams S_H cancels every non-harmonic power. Right: Exact surviving positions n = 6, 18, 30, ... for H = 6.</text>
+      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Left: Averaging F(tu) across Lobes L<tspan dy="2.5" font-size="8.2">H</tspan><tspan dy="-2.5"> minus Seams S</tspan><tspan dy="2.5" font-size="8.2">H</tspan><tspan dy="-2.5"> cancels non-harmonic powers. Right: Surviving slots n = 6, 18, 30, ... for H = 6.</tspan></text>
 
       <!-- LEFT PANEL -->
       <rect x="24" y="72" width="444" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
@@ -463,7 +463,7 @@ def build_fig_27
       <text x="#{fmt(cx - r_w - 10)}" y="#{fmt(cy + 4)}" text-anchor="end" font-family="SF Mono, monospace" font-size="9.2" font-weight="700" fill="#d97706">Seam 9h (−1)</text>
 
       <rect x="44" y="438" width="406" height="46" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-      <text x="247" y="455" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.8" font-weight="700" fill="#6d28d9">(L_F(t) − S_F(t))/2 = b_H t^H + b_{3H} t^{3H} + ...</text>
+      <text x="247" y="455" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.8" font-weight="700" fill="#6d28d9">(L<tspan dy="2.5" font-size="7.2">F</tspan><tspan dy="-2.5">(t) − S</tspan><tspan dy="2.5" font-size="7.2">F</tspan><tspan dy="-2.5">(t))/2 = b</tspan><tspan dy="2.5" font-size="7.2">H</tspan><tspan dy="-2.5">t</tspan><tspan dy="-3" font-size="7.2">H</tspan><tspan dy="3"> + b</tspan><tspan dy="2.5" font-size="7.2">3H</tspan><tspan dy="-2.5">t</tspan><tspan dy="-3" font-size="7.2">3H</tspan><tspan dy="3"> + ...</tspan></text>
       <text x="247" y="472" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.4" fill="#475569">Generalizes cleanly to every H = 1..360 and every prime harmonic p ≤ 359.</text>
 
       <!-- RIGHT PANEL -->
@@ -524,11 +524,11 @@ def build_fig_28
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="Rational index ratio diagnostic r(m) = c_m/c_{m-1} and sharp Planck occupation bounds for SVH 3F2">
       <rect width="980" height="520" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <text x="28" y="34" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">Figure 3.5 — The Reverse Bridge: Rational Functions of Index m → SVH ₃F₂ &amp; Planck Bounds</text>
-      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.0" fill="#475569">Left: Each hypergeometric family is fingerprinted by its rational index ratio c_m / c_{m−1}. Right: Side Quests II Theorem 2 bounds on (0, 1).</text>
+      <text x="28" y="54" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="11.0" fill="#475569">Left: Each hypergeometric family is fingerprinted by its rational index ratio c<tspan dy="2.5" font-size="8.2">m</tspan><tspan dy="-2.5"> / c</tspan><tspan dy="2.5" font-size="8.2">m−1</tspan><tspan dy="-2.5">. Right: Side Quests II Theorem 2 bounds on (0, 1).</tspan></text>
 
       <!-- LEFT PANEL -->
       <rect x="24" y="72" width="444" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-      <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0369a1">A. Index Ratio Fingerprint r(m) = c_m / c_{m−1} (m = 1..12)</text>
+      <text x="42" y="96" font-family="Avenir Next, Helvetica, sans-serif" font-size="12.6" font-weight="700" fill="#0369a1">A. Index Ratio Fingerprint r(m) = c<tspan dy="2.5" font-size="9.0">m</tspan><tspan dy="-2.5"> / c</tspan><tspan dy="2.5" font-size="9.0">m−1</tspan><tspan dy="-2.5"> (m = 1..12)</tspan></text>
 
       <rect x="#{fmt(lx0)}" y="#{fmt(ly0)}" width="#{fmt(lx1 - lx0)}" height="#{fmt(ly1 - ly0)}" fill="#fafcff" stroke="#e2e8f0" stroke-width="1"/>
       #{[1, 3, 6, 9, 12].map { |mv| "<text x='#{fmt(sx.call(mv))}' y='#{fmt(ly1 + 15)}' text-anchor='middle' font-family='SF Mono, monospace' font-size='9.4' fill='#475569'>m=#{mv}</text>" }.join("\n      ")}
@@ -543,7 +543,7 @@ def build_fig_28
       <text x="#{fmt(sx.call(7))}" y="#{fmt(sy.call(1.0) - 8)}" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#0284c7">1 (Geometric ₁F₀)</text>
       <text x="#{fmt(sx.call(5.2))}" y="#{fmt(sy.call(0.92))}" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#be123c">SVH ₃F₂: 1 − 7/(48m²) + 5/(432m³)</text>
       <text x="#{fmt(sx.call(4.5))}" y="#{fmt(sy.call(0.76))}" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">m/(m+1) [−ln(1−t)/t]</text>
-      <text x="#{fmt(sx.call(4.5))}" y="#{fmt(sy.call(0.27))}" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#059669">1/m [Euler e^t = ₀F₀]</text>
+      <text x="#{fmt(sx.call(4.5))}" y="#{fmt(sy.call(0.27))}" font-family="SF Mono, monospace" font-size="9.4" font-weight="700" fill="#059669">1/m [Euler e<tspan dy="-3" font-size="7.2">t</tspan><tspan dy="3"> = ₀F₀]</tspan></text>
 
       <rect x="44" y="448" width="406" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
       <text x="247" y="464" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">SVH ₃F₂ climbs rapidly to 1 from below (m=1: 187/216 ≈ 0.8657)</text>
@@ -570,7 +570,7 @@ def build_fig_28
       <text x="#{fmt(tx.call(0.55))}" y="#{fmt(ty.call(0.842))}" font-family="SF Mono, monospace" font-size="9.8" font-weight="700" fill="#0369a1">(G(t) − 1) / μ(t)</text>
 
       <rect x="514" y="448" width="420" height="36" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
-      <text x="724" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">G(t) = 1 + E[μ(tU)] + (12/5)·E[V(tU)],  U = X_{2/3}·X_{11/12}·X_{5/12}</text>
+      <text x="724" y="464" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">G(t) = 1 + E[μ(tU)] + (12/5)·E[V(tU)],  U = X<tspan dy="2.5" font-size="7.2">2/3</tspan><tspan dy="-2.5">·X</tspan><tspan dy="2.5" font-size="7.2">11/12</tspan><tspan dy="-2.5">·X</tspan><tspan dy="2.5" font-size="7.2">5/12</tspan></text>
       <text x="724" y="478" text-anchor="middle" font-family="Avenir Next, Helvetica, sans-serif" font-size="9.3" fill="#475569">Exact Beta-weighted identity on (0, 1) with mean μ(q) = q/(1−q) and variance V(q) = q/(1−q)².</text>
     </svg>
   SVG
