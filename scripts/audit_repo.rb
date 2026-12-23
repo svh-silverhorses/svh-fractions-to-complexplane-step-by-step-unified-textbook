@@ -116,7 +116,12 @@ def audit_markdown(path)
       if in_disp
         [line]
       else
-        no_code = line.gsub(/`[^`]*`/, "")
+        bt_found = []
+        without_bt = line.gsub(/\$`([^`]+)`\$/) do |m|
+          bt_found << Regexp.last_match(1)
+          " BTMATH "
+        end
+        no_code = without_bt.gsub(/`[^`]*`/, "")
         if no_code.scan(/(?<!\\)\$/).length.odd?
           odd_dollars += 1
           details << "L#{ln}: odd number of $"
@@ -142,7 +147,13 @@ def audit_markdown(path)
           italic_math += 1
           details << "L#{ln}: $ inside *...* italics"
         end
-        found = no_code.scan(/\$([^\$]+)\$/).flatten
+        # CommonMark underscore emphasis stealing across/inside plain $...$ (left-flanking }_ or )_ paired with right-flanking _{)
+        if no_code =~ /[\}\)\]\(,]_[^\s].*?[^\s]_[\{\}\)\]\(,\\]/ && no_code =~ /(?<!\\)\$/
+          italic_math += 1
+          details << "L#{ln}: CommonMark _ emphasis trap in inline math (wrap with $`...`$)"
+        end
+        plain_found = no_code.scan(/\$([^\$]+)\$/).flatten
+        found = bt_found + plain_found
         math_count += found.length
         found
       end

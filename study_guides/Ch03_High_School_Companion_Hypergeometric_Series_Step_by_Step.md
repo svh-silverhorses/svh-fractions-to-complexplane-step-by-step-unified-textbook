@@ -64,10 +64,10 @@ Look at how clean the four main hypergeometric functions in Chapter 3 become onc
 
 | Notation | Box 1 (Upstairs) | Box 2 (Downstairs) | What the Sum $\sum \frac{\text{Box 1}}{\text{Box 2}} \cdot \frac{(\text{Box 3})^n}{n!}$ Produces |
 | :--- | :--- | :--- | :--- |
-| ${}_0F_0(-;\, -;\, x)$ | Empty (`−`) | Empty (`−`) | $\sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = e^x$ |
-| ${}_1F_0(1;\, -;\, u)$ | One number: $1$ | Empty (`−`) | Since $(1)_n = n!$ cancels $n!$, this is $\sum_{n=0}^{\infty} u^n = \frac{1}{1 - u}$ |
-| ${}_1F_0(2;\, -;\, u)$ | One number: $2$ | Empty (`−`) | Since $(2)_n / n! = n + 1$, this is $1 + 2u + 3u^2 + 4u^3 + \cdots = \frac{1}{(1 - u)^2}$ |
-| ${}_2F_1(a, b;\, c;\, z)$ | Two numbers: $a, b$ | One number: $c$ | $\sum_{n=0}^{\infty} \frac{(a)_n (b)_n}{(c)_n} \cdot \frac{z^n}{n!}$ (Gauss's famous series for double poles, $\ln$, and $\arctan$) |
+| $`{}_0F_0(-;\, -;\, x)`$ | Empty (`−`) | Empty (`−`) | $`\sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = e^x`$ |
+| $`{}_1F_0(1;\, -;\, u)`$ | One number: $1$ | Empty (`−`) | Since $`(1)_n = n!`$ cancels $n!$, this is $`\sum_{n=0}^{\infty} u^n = \frac{1}{1 - u}`$ |
+| $`{}_1F_0(2;\, -;\, u)`$ | One number: $2$ | Empty (`−`) | Since $`(2)_n / n! = n + 1`$, this is $1 + 2u + 3u^2 + 4u^3 + \cdots = \frac{1}{(1 - u)^2}$ |
+| $`{}_2F_1(a, b;\, c;\, z)`$ | Two numbers: $a, b$ | One number: $c$ | $`\sum_{n=0}^{\infty} \frac{(a)_n (b)_n}{(c)_n} \cdot \frac{z^n}{n!}`$ (Gauss's famous series for double poles, $\ln$, and $\arctan$) |
 
 ### 1C. The One-Line Test for Whether Any Series Is Hypergeometric
 

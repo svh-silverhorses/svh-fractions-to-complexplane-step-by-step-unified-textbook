@@ -1,6 +1,6 @@
 # Chapter 3 — How to Build Hypergeometric Series for Every Rational Expression
 
-> **Chapter Scope:** A complete, step-by-step algebraic, analytic, and geometric manual showing how **every single-variable rational expression** $R(x) = P(x)/Q(x)$ transforms into exact hypergeometric series (${}_1F_0$, ${}_2F_1$, and ${}_{d+1}F_d$) across both disks of the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$, how the **$H$-Harmonic Argand Clock** (`H = 1..360` and all 72 primes $p \le 360$) acts as a lacunary hypergeometric filter, and how reversing the lens — letting a rational function act on the **index $n$** — builds Euler's $e^x$, logarithms, Planck thermal sums, and the SVH rank-3 Beal analytic factor ${}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\, 1, 1;\, t\right)$.
+> **Chapter Scope:** A complete, step-by-step algebraic, analytic, and geometric manual showing how **every single-variable rational expression** $R(x) = P(x)/Q(x)$ transforms into exact hypergeometric series ($`{}_1F_0`$, $`{}_2F_1`$, and $`{}_{d+1}F_d`$) across both disks of the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$, how the **$H$-Harmonic Argand Clock** (`H = 1..360` and all 72 primes $p \le 360$) acts as a lacunary hypergeometric filter, and how reversing the lens — letting a rational function act on the **index $n$** — builds Euler's $e^x$, logarithms, Planck thermal sums, and the SVH rank-3 Beal analytic factor $`{}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\, 1, 1;\, t\right)`$.
 
 > **Series:** SVH ✧ Silver Horses — ⚜ The Philosophers  
 > **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
@@ -23,7 +23,7 @@ Now we open the hood completely and answer one crisp question: **how do you cons
 | Symbol | Spoken Name | Plain-English Meaning |
 | :--- | :--- | :--- |
 | $(a)_n$ | "Pochhammer symbol / rising factorial" | $(a)_0 = 1$ and $(a)_n = a(a + 1)\cdots(a + n - 1)$ for positive integers $n$ |
-| ${}_pF_q(a_1, \dots, a_p;\, b_1, \dots, b_q;\, z)$ | "generalized hypergeometric series" | Power series $\sum c_n z^n$ whose consecutive term ratio $c_{n+1}/c_n$ is a rational function of $n$ |
+| $`{}_pF_q(a_1, \dots, a_p;\, b_1, \dots, b_q;\, z)`$ | "generalized hypergeometric series" | Power series $\sum c_n z^n$ whose consecutive term ratio $`c_{n+1}/c_n`$ is a rational function of $n$ |
 | ${}_1F_0(m;\, -;\, u)$ | "binomial / pole hypergeometric series" | Exact expansion of $(1 - u)^{-m} = \sum \frac{(m)_n}{n!} u^n$ inside $\lvert u \rvert \lt 1$ |
 | ${}_2F_1(a, b;\, c;\, z)$ | "Gauss hypergeometric series" | Two upper parameters, one lower parameter; absorbs single-pole polynomials, logs, and $\arctan$ |
 | ${}_0F_0(-;\, -;\, x)$ | "exponential hypergeometric series" | Zero upper and zero lower parameters: $\sum \frac{x^n}{n!} = e^x$ |
@@ -138,7 +138,7 @@ Now the argument is $p/z$ with $\lvert p/z \rvert \lt 1$. As $z \to \infty$, eve
 
 Because canceling $(x - r)$ removes the $0/0$ puncture before forming $g(x)$, the limit $\lim_{x \to r} R(x) = g(r)$ is evaluated automatically by whichever twin disk contains $r$:
 - If $\lvert r \rvert \lt \lvert p \rvert$: plug $x = r$ directly into the inner ${}_1F_0(1;\, -;\, r/p)$ series.
-- If $\lvert r \rvert \gt \lvert p \rvert$: plug $x = r$ directly into the outer ${}_1F_0(1;\, -;\, p/r)$ series (for `CLK-0001`, $r = 3 \gt 2$, so $1 + \frac{1}{3}\sum_{n=0}^{\infty} (-2/3)^n = 1 + \frac{1/3}{5/3} = \frac{6}{5}$ exactly).
+- If $\lvert r \rvert \gt \lvert p \rvert$: plug $x = r$ directly into the outer $`{}_1F_0(1;\, -;\, p/r)`$ series (for `CLK-0001`, $r = 3 \gt 2$, so $`1 + \frac{1}{3}\sum_{n=0}^{\infty} (-2/3)^n = 1 + \frac{1/3}{5/3} = \frac{6}{5}`$ exactly).
 
 ![Figure 3.1 — Partial sums of CLK-0001 converging inside |x| < 2 alongside Twin Hypergeometric Disk Duality on extended plane Phi](../figures/fig_24_rational_to_hypergeometric_pipeline.svg)
 
@@ -158,7 +158,7 @@ $$
 \frac{2 + x}{2 - x} = 1 + x \cdot {}_1F_0\left(1;\, -;\, \frac{x}{2}\right) = 1 + x + \frac{x^2}{2} + \frac{x^3}{4} + \frac{x^4}{8} + \frac{x^5}{16} + \cdots \qquad (\lvert x \rvert \lt 2).
 $$
 
-Place that side by side with Euler's exponential series $e^x = {}_0F_0(-;\, -;\, x) = \sum_{n=0}^{\infty} \frac{x^n}{n!}$:
+Place that side by side with Euler's exponential series $`e^x = {}_0F_0(-;\, -;\, x) = \sum_{n=0}^{\infty} \frac{x^n}{n!}`$:
 
 $$
 e^x = {}_0F_0(-;\, -;\, x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \frac{x^5}{120} + \cdots \qquad (\lvert x \rvert \lt \infty).
@@ -206,8 +206,8 @@ $$
 \frac{K_{j,k}}{(x - p_j)^k} = \frac{K_{j,k}}{(-p_j)^k} \cdot \frac{1}{(1 - x/p_j)^k} = \frac{K_{j,k}}{(-p_j)^k} \cdot {}_1F_0\left(k;\, -;\, \frac{x}{p_j}\right) = \frac{K_{j,k}}{(-p_j)^k} \cdot {}_2F_1\left(k, 1;\, 1;\, \frac{x}{p_j}\right),
 $$
 
-converging on $\lvert x \rvert \lt \lvert p_j \rvert$ with exact coefficient $\binom{n + k - 1}{n} p_j^{-n} = \frac{(k)_n}{n!} p_j^{-n}$. Summing across all nonzero poles gives a closed-form finite linear combination of hypergeometric series valid inside the **nearest-pole disk** $\lvert x \rvert \lt R_{\text{conv}} = \min_j \lvert p_j \rvert$.
-4. **Stage 4 — Single-Pole Collapse Theorem (When One Single ${}_{d+1}F_d$ Captures Everything):** Whenever all poles coincide at a single point $p \neq 0$, so $R(u) = \frac{P(u)}{(1 - u)^m}$ with $u = x/p$, $\deg P \lt m$, and $P(0) \neq 0$, its power-series coefficients form a polynomial $Q(n)$ of degree $d \le m - 1$ in the index $n$. Factoring $Q(n) = Q(0) \prod_{j=1}^{d} \left(1 + \frac{n}{\alpha_j}\right)$ (with $\alpha_j \notin \mathbb{Z}_{\le 0}$) collapses the entire rational expression into **ONE SINGLE generalized hypergeometric function**:
+converging on $\lvert x \rvert \lt \lvert p_j \rvert$ with exact coefficient $`\binom{n + k - 1}{n} p_j^{-n} = \frac{(k)_n}{n!} p_j^{-n}`$. Summing across all nonzero poles gives a closed-form finite linear combination of hypergeometric series valid inside the **nearest-pole disk** $`\lvert x \rvert \lt R_{\text{conv}} = \min_j \lvert p_j \rvert`$.
+4. **Stage 4 — Single-Pole Collapse Theorem (When One Single $`{}_{d+1}F_d`$ Captures Everything):** Whenever all poles coincide at a single point $p \neq 0$, so $R(u) = \frac{P(u)}{(1 - u)^m}$ with $u = x/p$, $\deg P \lt m$, and $P(0) \neq 0$, its power-series coefficients form a polynomial $Q(n)$ of degree $d \le m - 1$ in the index $n$. Factoring $`Q(n) = Q(0) \prod_{j=1}^{d} \left(1 + \frac{n}{\alpha_j}\right)`$ (with $`\alpha_j \notin \mathbb{Z}_{\le 0}`$) collapses the entire rational expression into **ONE SINGLE generalized hypergeometric function**:
 
 $$
 \frac{P(u)}{(1 - u)^m} = \sum_{n=0}^{\infty} Q(n)\,u^n = Q(0) \cdot {}_{d+1}F_d\left(1,\; \alpha_1 + 1, \dots, \alpha_d + 1;\, \alpha_1, \dots, \alpha_d;\, u\right) \qquad (\lvert u \rvert \lt 1).
@@ -270,7 +270,7 @@ $$
 
 ## 3.5 The $H$-Harmonic Argand Clock Filter (`H = 1 .. 360` & Prime Harmonics) as a Hypergeometric Operator
 
-Now connect our **3D Real-Time Argand Clock Harmonics Studio** (`H = 1..360`) and *Perplexity Side Quests III* directly to hypergeometric series. For any integer harmonic $H \in \{1, 2, \dots, 360\}$, put $\zeta_H = e^{i 2\pi / H}$ and $\eta_H = e^{i\pi / H}$, defining the $H$ Lobe directions $L_H = \{\zeta_H^j\}_{j=0}^{H-1}$ and $H$ Seam directions $S_H = \{\eta_H \zeta_H^j\}_{j=0}^{H-1}$.
+Now connect our **3D Real-Time Argand Clock Harmonics Studio** (`H = 1..360`) and *Perplexity Side Quests III* directly to hypergeometric series. For any integer harmonic $H \in \{1, 2, \dots, 360\}$, put $\zeta_H = e^{i 2\pi / H}$ and $\eta_H = e^{i\pi / H}$, defining the $H$ Lobe directions $`L_H = \{\zeta_H^j\}_{j=0}^{H-1}`$ and $H$ Seam directions $`S_H = \{\eta_H \zeta_H^j\}_{j=0}^{H-1}`$.
 
 For any convergent power series $F(t) = \sum_{n=0}^{\infty} b_n t^n$, take the Lobe average $L_F^{(H)}(t) = \frac{1}{H}\sum_{j=0}^{H-1} F(t \zeta_H^j)$ and the Seam average $S_F^{(H)}(t) = \frac{1}{H}\sum_{j=0}^{H-1} F(t \eta_H \zeta_H^j)$. By the classical **roots-of-unity orthogonality identity**:
 
@@ -313,7 +313,7 @@ Thus the $H$-harmonic Argand clock transforms a rank $p$ hypergeometric series i
 
 ## 3.6 The Reverse Bridge: From Rational Functions of the Index $m$ to Thermal Photons & SVH ${}_3F_2$
 
-Everything in Sections 3.2–3.4 started with a **rational function of the variable $x$** and produced sums of ${}_1F_0(k;\, -;\, x/p)$ and ${}_{d+1}F_d$ series. Now flip the mirror and look at the **reverse direction** — the heart of *Perplexity Side Quests II & III*: **pick ANY rational function of the index $m = n + 1$ as the term ratio $r(m) = c_m / c_{m-1}$, factor its numerator and denominator over $\mathbb{C}$, and read off the resulting generalized hypergeometric series ${}_pF_q$ immediately.**
+Everything in Sections 3.2–3.4 started with a **rational function of the variable $x$** and produced sums of $`{}_1F_0(k;\, -;\, x/p)`$ and $`{}_{d+1}F_d`$ series. Now flip the mirror and look at the **reverse direction** — the heart of *Perplexity Side Quests II & III*: **pick ANY rational function of the index $m = n + 1$ as the term ratio $r(m) = c_m / c_{m-1}$, factor its numerator and denominator over $\mathbb{C}$, and read off the resulting generalized hypergeometric series $`{}_pF_q`$ immediately.**
 
 | Rational Index Ratio $r(m) = \frac{c_m}{c_{m-1}}$ | Factored Pochhammer Form | Resulting Hypergeometric Function | Closed Form / Physical & Arithmetic Meaning |
 | :--- | :--- | :--- | :--- |
@@ -332,7 +332,7 @@ Expanding the cubic numerator $(m - \tfrac{1}{3})(m - \tfrac{1}{12})(m + \tfrac{
 
 Therefore $b_0 = 1$, $b_1 = 1 - \frac{7}{48} + \frac{5}{432} = \frac{187}{216} \approx 0.865740741$, and $b_m / b_{m-1} = 1 - \frac{7}{48m^2} + \frac{5}{432m^3}$ for every $m \ge 1$. Because every ratio obeys $0 \lt r(m) \lt 1$ strictly and rises toward $1$ from below, the coefficients decrease smoothly ($b_6 \approx 0.806988174$) and $G(t)$ satisfies the two exact theorems established in *Perplexity Side Quests II* (Figure 3.5):
 
-1. **Exact Beta-Weighted Thermal Representation (Side Quests II, Theorem 1):** Using the shifted-pair identity $\frac{(17/12)_n}{(5/12)_n} = 1 + \frac{12}{5}n$ alongside three independent Beta variables $X_a \sim \mathrm{Beta}(a, 1 - a)$ with $U = X_{2/3} X_{11/12} X_{5/12}$:
+1. **Exact Beta-Weighted Thermal Representation (Side Quests II, Theorem 1):** Using the shifted-pair identity $`\frac{(17/12)_n}{(5/12)_n} = 1 + \frac{12}{5}n`$ alongside three independent Beta variables $X_a \sim \mathrm{Beta}(a, 1 - a)$ with $`U = X_{2/3} X_{11/12} X_{5/12}`$:
 
 $$
 G(t) = 1 + \mathbb{E}[\mu(tU)] + \frac{12}{5}\,\mathbb{E}[V(tU)] \qquad (0 \lt t \lt 1),
