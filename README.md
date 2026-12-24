@@ -1,5 +1,8 @@
 # SVH Unified Textbook — From Basic Fractions to Calibrated Argand Clocks on $\Phi$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25586302.svg)](https://doi.org/10.5281/zenodo.25586302)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
+
 **SVH ✧ Silver Horses — ⚜ The Philosophers**  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 
