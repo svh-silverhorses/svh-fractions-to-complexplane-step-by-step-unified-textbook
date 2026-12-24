@@ -6,7 +6,7 @@
 **Date:** December 23, 2026  
 **MSC (2020):** Primary `11N37`, `11M06`; Secondary `30C20`, `03E10`, `68V15`  
 **Open-Access Repository Archival (Zenodo — CERN / OpenAIRE General-Purpose Repository):**  
-Unified Textbook [`10.5281/zenodo.25586302`](https://doi.org/10.5281/zenodo.25586302) &nbsp;|&nbsp; Hypergeometric & Mathlib4 Synthesis [`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205) *(v2026.12.23.1)* &nbsp;|&nbsp; Comparative Atlas [`10.5281/zenodo.25586298`](https://doi.org/10.5281/zenodo.25586298) &nbsp;|&nbsp; Foundations Edition [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123)  
+Unified Textbook [`10.5281/zenodo.25589062`](https://doi.org/10.5281/zenodo.25589062) *(v2026.12.23.1)* &nbsp;|&nbsp; Hypergeometric & Mathlib4 Synthesis [`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205) *(v2026.12.23.1)* &nbsp;|&nbsp; Comparative Atlas [`10.5281/zenodo.25589549`](https://doi.org/10.5281/zenodo.25589549) *(v2026.12.23.1)* &nbsp;|&nbsp; Foundations Edition [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123)  
 **Lean 4 Kernel Verification:** [`AtlasAndTextbookLaws.lean`](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/blob/main/lean4/SvhUnified/AtlasAndTextbookLaws.lean) & [`AXIOM_AUDIT_LOG.txt`](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/blob/main/lean4/SvhUnified/AXIOM_AUDIT_LOG.txt) (`0` errors, `0` warnings, `0 sorryAx`, `#print axioms` audited)
 
 ---
@@ -198,9 +198,9 @@ All four public SVH repositories are archived on **Zenodo** (`https://zenodo.org
 
 | Repository | Permanent Zenodo DOI (Open-Access Archive) | Role & Verification Standard |
 | :--- | :--- | :--- |
-| **SVH Unified Textbook & 4,444-Clock Atlas** | [`10.5281/zenodo.25586302`](https://doi.org/10.5281/zenodo.25586302) | `4,444` clocks (`CLK-0001`–`4444`), Ch. 1–3, 3D Studio, Pattern Study Guide & this Research Paper |
+| **SVH Unified Textbook & 4,444-Clock Atlas** | [`10.5281/zenodo.25589062`](https://doi.org/10.5281/zenodo.25589062) *(v2026.12.23.1; prior `25586302`)* | `4,444` clocks (`CLK-0001`–`4444`), Ch. 1–3, 3D Studio, Pattern Study Guide & this Research Paper |
 | **SVH Unified Hypergeometric & Mathlib4 Synthesis** | [`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205) *(v2026.12.23.1; prior `25586220`)* | `A03_Halberstadt_Symplectic_PR.lean` + `AtlasAndTextbookLaws.lean` (`0 sorryAx`), `19/19` PWZ/DLMF, DigiCert RFC 3161 (`Dec 24 04:10:28 2026 GMT`, Serial `0xD2147B2C5B2B583CCE2E6D57B9EE0798`) |
-| **SVH Comparative Theorem Benchmark Atlas** | [`10.5281/zenodo.25586298`](https://doi.org/10.5281/zenodo.25586298) | 20-framework $\mathcal{P}/\mathcal{R}/\mathcal{T}$ benchmark & Theorems `M.1`–`S.3` |
+| **SVH Comparative Theorem Benchmark Atlas** | [`10.5281/zenodo.25589549`](https://doi.org/10.5281/zenodo.25589549) *(v2026.12.23.1; prior `25586298`)* | 20-framework $\mathcal{P}/\mathcal{R}/\mathcal{T}$ benchmark (`theorem-benchmark-comparisons/`) & Theorems `M.1`–`S.3` |
 | **SVH Beal Conjecture Program (Foundations)** | [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123) | `65` Lean 4 theorems, `482T+` Gen-8 ARM64 NEON mesh, Monographs I–XI & AMS Editions |
 
 ---
