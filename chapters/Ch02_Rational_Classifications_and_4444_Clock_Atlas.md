@@ -41,8 +41,8 @@ Before diving into the 11 classifications and 4,444 clocks below, use this two-m
 
 | Bucket | Classes | Algebraic Signature | Geometric Behavior on Graph & Argand Circle |
 | :--- | :---: | :--- | :--- |
-| **Positive Floors & Ceilings** | **C01–C04** | $A \in \{1..7\}$, $z_p \lt 0$, $K \gt 0$ or $K \lt 0$ | Standard descending floors (C01, C03) vs. concave-down Newsvendor & saturation ceilings (C02, C04) |
-| **Mirror, Euler $e$ & Non-Monic** | **C05–C07** | $z_p \gt 0$, Padé $(b+ax)/(d-cx)$, or $c \in \{2..6\}$ | Reversed origin concavity (C05), $[1/1]$ Padé $e^x$ / unit-circle Cayley maps (C06), and high-tick fractional poles (C07) |
+| **Positive Floors & Ceilings** | **C01–C04** | $A \in \lbrace1..7\rbrace$, $z_p \lt 0$, $K \gt 0$ or $K \lt 0$ | Standard descending floors (C01, C03) vs. concave-down Newsvendor & saturation ceilings (C02, C04) |
+| **Mirror, Euler $e$ & Non-Monic** | **C05–C07** | $z_p \gt 0$, Padé $(b+ax)/(d-cx)$, or $c \in \lbrace2..6\rbrace$ | Reversed origin concavity (C05), $[1/1]$ Padé $e^x$ / unit-circle Cayley maps (C06), and high-tick fractional poles (C07) |
 | **Zero & Negative Asymptotes** | **C08–C09** | $A = 0$ (proper) or $A \lt 0$ (inverted) | Pure reciprocal hyperbolas with constant-area tangent triangles (C08) and counterclockwise negative dial wraps (C09) |
 | **Orbits & Fractal Threshold** | **C10–C11** | Metallic/root fixed points or trace $a + d = 0$ | Cobweb staircases into Golden $\varphi$ & $\sqrt{N}$ (C10) and exact period-2 involutions $g(g(z)) = z$ bordering Julia fractals (C11) |
 
@@ -215,7 +215,7 @@ In this chapter, we sprinkle **fourteen custom vector graphics** and **rotating 
 ## 2.8 Class 07 — Fractional-Pole Non-Monic Clocks (c = 2..6)
 
 > **Teaching Commentary — Fractional Poles & Why Clock Tick Counts Jump to 72, 96, or 144:**  
-> In Class 07, the leading denominator coefficient $c \in \{2, 3, 4, 5, 6\}$ forces the pole itself to become a genuine non-integer fraction ($z_{\text{pole}} = -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}, \dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand boundary border into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks.
+> In Class 07, the leading denominator coefficient $c \in \lbrace2, 3, 4, 5, 6\rbrace$ forces the pole itself to become a genuine non-integer fraction ($z_{\text{pole}} = -\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}, \dots$). Watch what happens to the derivative: because $(cx + d)^2$ sits in the denominator, $g'(x) = \frac{ad - bc}{(cx + d)^2}$ gains an extra factor of $c^2$ sensitivity near the pole. Simultaneously, our 7-Step Clock Calibration computes $\mathrm{lcm}$ across fractional asymptotes $a/c$ and fractional hole limits, automatically subdividing the Argand boundary border into 72, 96, 120, or 144 crisp ticks so no fraction ever falls between marks.
 
 ![Class 07 — Fractional-Pole Non-Monic Clocks (c = 2..6)](../figures/fig_17_class07_fractional_pole_high_ticks.svg)
 

@@ -160,12 +160,12 @@ The rigorous answer lives on a **Four-Rung Cardinality Ladder** (Figure 23) — 
 ### Rung 1 — Fixing One Physical Clock Face (Finite Boundary Border, Infinite Fiber)
 
 Suppose you freeze a single physical dial — say our Chapter 1 flagship `12 : 60` clock with `72` fine ticks. Along the boundary border itself there are only **72 discrete tick positions** (`0°, 5°, 10°, ..., 355°`). Yet by the Pigeonhole Principle, **infinitely many** distinct rational functions collapse onto every single tick mark:
-- Keep $g(x) = 1 + \frac{2}{x + 1}$ fixed and slide the removable hole across every integer $r \in \mathbb{Z} \setminus \{0, -1\}$ — an **infinite sequence of quadratic expressions** all landing on the exact same `3 : 15 (90°)` spoke.
+- Keep $g(x) = 1 + \frac{2}{x + 1}$ fixed and slide the removable hole across every integer $r \in \mathbb{Z} \setminus \lbrace0, -1\rbrace$ — an **infinite sequence of quadratic expressions** all landing on the exact same `3 : 15 (90°)` spoke.
 - Even among reduced curves without holes, scaling residue $K \mapsto mK$ and pole $p \mapsto mp$ simultaneously keeps $g(0) = A - \frac{mK}{mp} = A - \frac{K}{p}$ strictly locked on the exact same spoke while changing the tangent slope $g'(0) = -\frac{K}{m p^2}$ across infinitely many values.
 
 ### Rung 2 — Bounded Integer Coefficients & Holes `[-B, B]` (Exact Finite Maximum via Euler's $\zeta(4) = \pi^4/90$)
 
-Now impose a strict finite ceiling $B$: allow all primitive integer tuples $(a, b, c, d)$ with $\lvert a \rvert, \lvert b \rvert, \lvert d \rvert \le B$, $1 \le c \le B$, $d \neq 0$, $ad - bc \neq 0$, and $\gcd(a, b, c, d) = 1$, paired with any valid integer hole $r \in [-B, B] \setminus \{0, -d/c\}$.
+Now impose a strict finite ceiling $B$: allow all primitive integer tuples $(a, b, c, d)$ with $\lvert a \rvert, \lvert b \rvert, \lvert d \rvert \le B$, $1 \le c \le B$, $d \neq 0$, $ad - bc \neq 0$, and $\gcd(a, b, c, d) = 1$, paired with any valid integer hole $r \in [-B, B] \setminus \lbrace0, -d/c\rbrace$.
 
 How many distinct clocks fit inside that box? A classic theorem of analytic number theory (Euler 1748; Dirichlet / Mertens) states that the probability that **four independent random integers** share $\gcd(a, b, c, d) = 1$ equals the reciprocal of the Riemann zeta function at $s = 4$:
 
@@ -176,7 +176,7 @@ $$
 Multiplying the lattice volume $(2B + 1)^2 (2B) B$ by $\frac{90}{\pi^4}$ gives the refined reduced-curve count — and multiplying by the $\approx 2R$ valid hole choices gives the total unreduced clock count:
 
 $$
-N_{\text{red}}(B) \sim \frac{720}{\pi^4} B^4 \approx 7.3915\, B^4, \qquad N_{\text{clocks}}(B, R) \sim \frac{1440}{\pi^4} B^4 R \approx 14.7830\, B^4 R.
+N_{\text{red}}(B) \sim \frac{720}{\pi^4} B^4 \approx 7.3915\thinspace B^4, \qquad N_{\text{clocks}}(B, R) \sim \frac{1440}{\pi^4} B^4 R \approx 14.7830\thinspace B^4 R.
 $$
 
 Compare that exact analytic prediction against **exhaustive computer enumeration** for $B = 1$ through $B = 6$ (setting $R = B$):
@@ -219,7 +219,7 @@ By Cantor's theorem (1874, 1891), both $\mathrm{PGL}_2(\mathbb{C})$ and $\mathrm
 <details>
 <summary><strong>Puzzle 1 (Sequence Detective):</strong> Without factoring, predict the exact 13th unreduced rational fraction following CLK-0014 in the g(x) = 1 + 1/(x + 1) hole-sliding sequence (hole r = 13), its hole height, and its 12 : kM clock scale.</summary>
 
-- **Answer:** Since $a = 1, b = 2, c = 1, d = 1$, plugging $r = 13$ into $R_r(x) = \frac{ax^2 + (b - ar)x - br}{cx^2 + (d - cr)x - dr}$ gives **$R_{13}(x) = \frac{x^2 - 11x - 26}{x^2 - 12x - 13}$**. Its removable hole sits at **$(13,\; \frac{15}{14})$** (next step on the harmonic staircase), its tangent line remains frozen at **$T_0(x) = 2 - x$**, and because $\lvert d_0 \rvert = 13 \gt 12$, the calibration rule falls back cleanly to multiplier $k = 4$ (`12:48`, spoke `2 : 8` at 60°).
+- **Answer:** Since $a = 1, b = 2, c = 1, d = 1$, plugging $r = 13$ into $R_r(x) = \frac{ax^2 + (b - ar)x - br}{cx^2 + (d - cr)x - dr}$ gives **$R_{13}(x) = \frac{x^2 - 11x - 26}{x^2 - 12x - 13}$**. Its removable hole sits at **$(13,\enspace \frac{15}{14})$** (next step on the harmonic staircase), its tangent line remains frozen at **$T_0(x) = 2 - x$**, and because $\lvert d_0 \rvert = 13 \gt 12$, the calibration rule falls back cleanly to multiplier $k = 4$ (`12:48`, spoke `2 : 8` at 60°).
 
 </details>
 

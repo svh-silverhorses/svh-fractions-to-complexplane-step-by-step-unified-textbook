@@ -258,7 +258,7 @@ See the complete illustrated manual and 11-class categorization compass in [`GUI
 ## Block 3 (`CLK-2223` – `CLK-2323`)
 
 > **Teaching Commentary — Derivative & Local Circle Scaling:**  
-> The derivative $g'(x) = -\frac{K}{(x - z_{\text{pole}})^2}$ is far more than a flat Cartesian slope. On the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$, its magnitude $\lvert g'(z) \rvert = \frac{\lvert K \rvert}{\lvert z - z_{\text{pole}} \rvert^2}$ is the **exact zoom factor** applied to microscopic circles centered at $z$. Outside the Isometric Ring ($\lvert z - z_{\text{pole}} \rvert \gt \sqrt{\lvert K \rvert}$), circles shrink cleanly; inside the ring, they stretch toward $\infty$ as you approach the pole.
+> The derivative $g'(x) = -\frac{K}{(x - z_{\text{pole}})^2}$ is far more than a flat Cartesian slope. On the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$, its magnitude $\lvert g'(z) \rvert = \frac{\lvert K \rvert}{\lvert z - z_{\text{pole}} \rvert^2}$ is the **exact zoom factor** applied to microscopic circles centered at $z$. Outside the Isometric Ring ($\lvert z - z_{\text{pole}} \rvert \gt \sqrt{\lvert K \rvert}$), circles shrink cleanly; inside the ring, they stretch toward $\infty$ as you approach the pole.
 
 | ID | Rational Expression $R(x)$ | Reduced Form $g(x)$ | Hole $(r, y)$ | Pole | Origin Tangent $T_0(x)$ | Clock ($M:kM$) | Ticks | Spoke | $F^{\ast} / z^{\ast}$ | Line $\mathrm{Re}(w)$ | Fixed Points |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

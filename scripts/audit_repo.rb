@@ -16,6 +16,7 @@
 #  12. Every relative Markdown image path resolves to an existing file on disk
 #  13. Strict REXML XML parse validity on every SVG figure
 #  14. Required 17 U.S.C. § 102(b) originality & primary sources blocks in chapters
+#  15. Zero CommonMark-stripped punctuation escapes (\!, \,, \;, \:, \{, \}) inside math
 
 require "rexml/document"
 
@@ -57,6 +58,7 @@ def audit_markdown(path)
   link_math = 0
   paren_bug = 0
   dash_bug = 0
+  cm_escape_bug = 0
   math_count = 0
   details = []
 
@@ -167,6 +169,10 @@ def audit_markdown(path)
         caret_stars += 1
         details << "L#{ln}: raw ^* inside math (use ^{\\ast})"
       end
+      if m.match?(/\\[!,;:\{\}]/)
+        cm_escape_bug += 1
+        details << "L#{ln}: CommonMark-stripped escape (\\!, \\,, \\;, \\:, \\{, \\}) in math"
+      end
       unbalanced_braces += 1 if m.count("{") != m.count("}")
       m_no_text = m.gsub(/\\text\{[^}]*\}/, "").gsub(/\\mathrm\{[^}]*\}/, "")
       unescaped_kw += 1 if m_no_text =~ SUSPECT_UNESCAPED
@@ -194,11 +200,11 @@ def audit_markdown(path)
   total = bangs + forbidden_chat + disallowed + (unclosed_display ? 1 : 0) +
           ctrl_chars + raw_angles + unescaped_kw + unbalanced_braces +
           tbl_mismatches + odd_dollars + caret_stars + bad_disp_fmt +
-          italic_math + link_math + paren_bug + dash_bug + quota_exceeded +
-          missing_imgs.length + chapter_issues
+          italic_math + link_math + paren_bug + dash_bug + cm_escape_bug +
+          quota_exceeded + missing_imgs.length + chapter_issues
 
   status = total.zero? ? "PASS" : "FAIL (#{total})"
-  puts "[#{status}] #{rel} | math=#{math_count} | bangs=#{bangs} | dis=#{disallowed} | ^*=#{caret_stars} | $$fmt=#{bad_disp_fmt} | *$*=#{italic_math} | )$=#{paren_bug} | tbl_bad=#{tbl_mismatches} | imgs_bad=#{missing_imgs.length}"
+  puts "[#{status}] #{rel} | math=#{math_count} | bangs=#{bangs} | dis=#{disallowed} | ^*=#{caret_stars} | cm_esc=#{cm_escape_bug} | $$fmt=#{bad_disp_fmt} | *$*=#{italic_math} | )$=#{paren_bug} | tbl_bad=#{tbl_mismatches} | imgs_bad=#{missing_imgs.length}"
   details.first(8).each { |d| puts "    DETAIL: #{d}" }
   missing_imgs.each { |m| puts "    MISSING IMAGE: #{m}" }
   total

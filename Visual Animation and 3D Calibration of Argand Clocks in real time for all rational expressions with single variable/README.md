@@ -19,8 +19,8 @@
 | :---: | :--- | :--- |
 | **1** | **3D Harmonic Argand Clock ($1/1 \dots 1/360$)** | Full 360° Master Harmonic Bezel, dual-scale `M : kM` rings, recursive tangential circle packing ($r_H = \frac{\sin(\pi/H)}{1 + \sin(\pi/H)}$), Lobe $L_H$ vs. Seam $S_H$ rays, coprime/prime fraction highlights, floating 3D cosine wave crown $T_H(\theta) = \cos(H\theta)$, twin $H\times$ geared harmonic sub-dials, and orthogonal **Bezel-Barrier Tangents** at 90°. |
 | **2** | **360° Circle of Harmonies Tower** | Vertical cylindrical spectrum stacking all 360 integer harmonics $H = 1 \dots 360$, highlighting all **24 divisors of 360** as exact cyan resonance rings and all **72 prime harmonics $p \le 360$** along a golden prime-fraction helix. |
-| **3** | **Extended Plane $\Phi$ & Möbius / Apollonius** | Two-tier 3D lift of $g(z) = \frac{az + b}{cz + d}$ on $\Phi = \mathbb{C} \cup \{\infty\}$, mapping concentric circles $\lvert z \rvert = R$ onto $w$-plane Möbius circles, unrolling $\lvert z \rvert = \lvert p \rvert$ into the exact vertical line $\mathrm{Re}(w) = A - \frac{K}{2p}$, spinning the $-2\theta$ derivative vector along the Isometric Ring $R_{\text{iso}} = \sqrt{\lvert K \rvert}$, and triggering degree-2 rational Julia clouds whenever $\varepsilon \neq 0$. |
-| **4** | **Hypergeometric Series & Roots-of-Unity Filter** | Live bridge into the upcoming Chapter **"How to build hypergeometric series for every rational expression"**: expands $g(x) = g(0) + g'(0)x \cdot {}_1F_0\left(1;\; -;\; \frac{x}{p}\right)$, applies the $H$-harmonic roots-of-unity filter keeping strictly $n \equiv H \pmod{2H}$, compares against SVH ${}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\; 1, 1;\; t\right)$, and gauges the quantum optical entanglement witness $W_H = \pm q^{-H/2}$. |
+| **3** | **Extended Plane $\Phi$ & Möbius / Apollonius** | Two-tier 3D lift of $g(z) = \frac{az + b}{cz + d}$ on $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$, mapping concentric circles $\lvert z \rvert = R$ onto $w$-plane Möbius circles, unrolling $\lvert z \rvert = \lvert p \rvert$ into the exact vertical line $\mathrm{Re}(w) = A - \frac{K}{2p}$, spinning the $-2\theta$ derivative vector along the Isometric Ring $R_{\text{iso}} = \sqrt{\lvert K \rvert}$, and triggering degree-2 rational Julia clouds whenever $\varepsilon \neq 0$. |
+| **4** | **Hypergeometric Series & Roots-of-Unity Filter** | Live bridge into the upcoming Chapter **"How to build hypergeometric series for every rational expression"**: expands $g(x) = g(0) + g'(0)x \cdot {}_1F_0\left(1;\enspace -;\enspace \frac{x}{p}\right)$, applies the $H$-harmonic roots-of-unity filter keeping strictly $n \equiv H \pmod{2H}$, compares against SVH ${}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\enspace 1, 1;\enspace t\right)$, and gauges the quantum optical entanglement witness $W_H = \pm q^{-H/2}$. |
 | **5** | **Split Calibration Deck** | Side-by-side 3D Harmonic Argand Clock paired with the live Cartesian hyperbola, exact tangent lines $T_0(x)$ and $T_{x_0}(x)$, cobweb staircase, Standard Normal bell curve $\Phi_{\text{norm}}$ ($F^{\ast} / z^{\ast}$), and harmonic moment bar chart $M_L(m)$ vs. $M_S(m)$. |
 
 ---
@@ -32,14 +32,14 @@
 Sliding integer terms $(a, b, c, d, r)$ constructs the unreduced rational function and its reduced canonical mixed form instantaneously:
 
 $$
-R_{\varepsilon}(x) = \frac{(x - r)(ax + b) + \varepsilon}{(x - r)(cx + d)} \;\xrightarrow{\;\varepsilon = 0\;}\; g(x) = \frac{ax + b}{cx + d} = A + \frac{K}{x - p},
+R_{\varepsilon}(x) = \frac{(x - r)(ax + b) + \varepsilon}{(x - r)(cx + d)} \enspace\xrightarrow{\enspace\varepsilon = 0\enspace}\enspace g(x) = \frac{ax + b}{cx + d} = A + \frac{K}{x - p},
 $$
 
 with exact asymptote $A = a/c$, pole $p = -d/c$, residue $K = (bc - ad)/c^2$, removable hole $(r, g(r))$, origin tangent $T_0(x) = g(0) + g'(0)x$, Isometric Ring $R_{\text{iso}} = \sqrt{\lvert K \rvert}$, unrolling line $\mathrm{Re}(w) = A - \frac{K}{2p}$, fixed-point discriminant $\Delta = (d - a)^2 + 4bc$, automatic **SVH Class `C01`–`C11`** detection, and live `M : kM` tick calibration.
 
 ### B. Generalized *Perplexity Side Quests III* Across $H = 1 \dots 360$
 
-For every harmonic integer $H \in \{1, 2, \dots, 360\}$ (reproducing the exact $H = 6$ flagship values $r_6 = 1/3$, $\mathbb{E}\lvert Z_d \rvert^2 \to 3/7$, $\mathbb{E}[Z_d^6] \to 48/637$, and $W_6 = \pm 8$ at $q = 1/2$):
+For every harmonic integer $H \in \lbrace1, 2, \dots, 360\rbrace$ (reproducing the exact $H = 6$ flagship values $r_6 = 1/3$, $\mathbb{E}\lvert Z_d \rvert^2 \to 3/7$, $\mathbb{E}[Z_d^6] \to 48/637$, and $W_6 = \pm 8$ at $q = 1/2$):
 
 - **First Separating Angular Moment:** All moments $1 \le m \lt H$ vanish identically on both equally weighted Lobe ($L_H$) and Seam ($S_H$) directions; at $m = H$, $M_{L_H}(H) = +1$ and $M_{S_H}(H) = -1$, scored per spoke by $T_H(\theta) = \cos(H\theta)$.
 - **Exact Tangential $H$-Lobe Packing ($H \ge 3$):** Setting $s = \sin(\pi / H)$, outer lobe radius is $r_H = \frac{s}{1 + s}$, lobe-center radius is $\rho_H = \frac{1}{1 + s}$, central disk radius is $r_{\text{center}} = \frac{1 - s}{1 + s}$, and recursive moments at depth $d$ obey:
@@ -55,13 +55,13 @@ $$
 Every reduced single-variable rational term admits an exact hypergeometric expansion inside its disk of convergence $\lvert x \rvert \lt \lvert p \rvert$:
 
 $$
-g(x) = g(0) + g'(0)\, x \cdot {}_1F_0\left(1;\; -;\; \frac{x}{p}\right) = g(0) + g'(0)\, x \cdot {}_2F_1\left(1, 1;\; 1;\; \frac{x}{p}\right),
+g(x) = g(0) + g'(0)\thinspace x \cdot {}_1F_0\left(1;\enspace -;\enspace \frac{x}{p}\right) = g(0) + g'(0)\thinspace x \cdot {}_2F_1\left(1, 1;\enspace 1;\enspace \frac{x}{p}\right),
 $$
 
 and passing $g(x)$ through the $H$-harmonic roots-of-unity clock filter extracts the exact lacunary hypergeometric sub-series:
 
 $$
-\frac{L_g^{(H)}(x) - S_g^{(H)}(x)}{2} = -\frac{K}{p}\left(\frac{x}{p}\right)^H {}_1F_0\left(1;\; -;\; \left(\frac{x}{p}\right)^{2H}\right).
+\frac{L_g^{(H)}(x) - S_g^{(H)}(x)}{2} = -\frac{K}{p}\left(\frac{x}{p}\right)^H {}_1F_0\left(1;\enspace -;\enspace \left(\frac{x}{p}\right)^{2H}\right).
 $$
 
 ---

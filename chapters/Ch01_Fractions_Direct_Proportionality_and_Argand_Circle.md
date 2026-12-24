@@ -21,7 +21,7 @@ $$
 Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5},
 $$
 
-and carrying it all the way from basic fraction rules through quadratic factoring, Euclidean GCD locks, hole and pole limits, first and second derivatives, **explicit tangent lines on both Cartesian graphs and circle boundary borders**, to constructing its own custom-adjusted **12 : 60 Argand clock** (with 72 outer sixth-hour ticks and 60 inner 1:5 units). We then compare that clock directly against the classic **12 : 72 (48-tick)** reference fraction $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ and the **Newsvendor critical fractile** $\phi(x) = \frac{x}{x + 1}$, proving why **every** rational fraction automatically builds directly proportional Argand circles inside the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$ — where every complex number is viewed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin**.
+and carrying it all the way from basic fraction rules through quadratic factoring, Euclidean GCD locks, hole and pole limits, first and second derivatives, **explicit tangent lines on both Cartesian graphs and circle boundary borders**, to constructing its own custom-adjusted **12 : 60 Argand clock** (with 72 outer sixth-hour ticks and 60 inner 1:5 units). We then compare that clock directly against the classic **12 : 72 (48-tick)** reference fraction $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ and the **Newsvendor critical fractile** $\phi(x) = \frac{x}{x + 1}$, proving why **every** rational fraction automatically builds directly proportional Argand circles inside the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ — where every complex number is viewed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin**.
 
 ---
 
@@ -34,9 +34,9 @@ and carrying it all the way from basic fraction rules through quadratic factorin
 | $g(x) = \frac{x + 3}{x + 1} = 1 + \frac{2}{x + 1}$ | "reduced Möbius map g of x" | Mixed-fraction form of $Q(x)$ exposing asymptote 1, residue $K = 2$, and pole $x = -1$ |
 | $f(x) = \frac{x + 3}{x + 2} = 1 + \frac{1}{x + 2}$ | "classic Möbius map f of x" | Original Dual-Scale guide fraction building the 12 : 72 wheel (48 quarter-ticks) |
 | $\phi(x) = \frac{x}{x + 1} = 1 - \frac{1}{x + 1}$ | "Newsvendor critical fractile phi of x" | Optimal service-level fraction for cost ratio $x = c_u / c_o$, feeding Normal $z^{\ast} = \Phi_{\text{norm}}^{-1}(\phi(x))$ |
-| $g'(x),\; g''(x)$ | "first and second derivatives" | Instantaneous tangent slope ($g'$) and curvature/concavity ($g''$) |
+| $g'(x),\enspace g''(x)$ | "first and second derivatives" | Instantaneous tangent slope ($g'$) and curvature/concavity ($g''$) |
 | $T_{x_0}(x)$ | "tangent line at $x_0$" | Straight line $y = g(x_0) + g'(x_0)(x - x_0)$ kissing the curve at $(x_0, g(x_0))$ |
-| $\mathbb{C} \; / \; \Phi$ | "complex plane" / "extended complex plane (capital Phi)" | 2D rotation-vector endpoints $z = a + bi$, extended with ∞ to form $\Phi = \mathbb{C} \cup \{\infty\}$ |
+| $\mathbb{C} \enspace / \enspace \Phi$ | "complex plane" / "extended complex plane (capital Phi)" | 2D rotation-vector endpoints $z = a + bi$, extended with ∞ to form $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ |
 
 ---
 
@@ -132,7 +132,7 @@ $$
 (x^2 - 2x - 15) - (x^2 - 4x - 5) = 2x - 10 = 2(x - 5).
 $$
 
-This certifies $\gcd(x^2 - 2x - 15,\; x^2 - 4x - 5) = (x - 5)$, locking the exact **removable hole at $x = 5$**.
+This certifies $\gcd(x^2 - 2x - 15,\enspace x^2 - 4x - 5) = (x - 5)$, locking the exact **removable hole at $x = 5$**.
 
 **Lock 2 — Pole Lock (Auxiliary Difference-of-Squares Check):** Compare the denominator against the elementary difference of squares $y_{\text{aux}}(x) = x^2 - 1 = (x - 1)(x + 1)$:
 
@@ -149,7 +149,7 @@ All three curves — $y_{\text{den}}$, $y_{\text{aux}}$, and the crimson line $4
 Cancel $(x - 5)$ for $x \neq 5$ and perform the Rule 3 mixed-number split:
 
 $$
-Q(x) = \frac{(x - 5)(x + 3)}{(x - 5)(x + 1)} \;\Longrightarrow\; g(x) = \frac{x + 3}{x + 1} = 1 + \frac{2}{x + 1} \qquad (x \neq 5,\; x \neq -1).
+Q(x) = \frac{(x - 5)(x + 3)}{(x - 5)(x + 1)} \enspace\Longrightarrow\enspace g(x) = \frac{x + 3}{x + 1} = 1 + \frac{2}{x + 1} \qquad (x \neq 5,\enspace x \neq -1).
 $$
 
 Now compute **every required limit** directly:
@@ -160,7 +160,7 @@ $$
 \lim_{x \to 5} Q(x) = \lim_{x \to 5} \frac{x + 3}{x + 1} = \frac{5 + 3}{5 + 1} = \frac{8}{6} = \frac{4}{3} \approx 1.3333.
 $$
 
-Thus the hollow removable hole sits at **$\left(5,\; \tfrac{4}{3}\right)$**.
+Thus the hollow removable hole sits at **$\left(5,\enspace \tfrac{4}{3}\right)$**.
 
 **Limit 2 — One-Sided Infinite Pole Limits at $x = -1$:** Because $(x + 1)$ survives in the denominator with positive numerator residue +2:
 
@@ -168,7 +168,7 @@ $$
 \lim_{x \to -1^+} g(x) = \lim_{x \to -1^+} \left(1 + \frac{2}{x + 1}\right) = +\infty, \qquad \lim_{x \to -1^-} g(x) = -\infty.
 $$
 
-On the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$, both sides join seamlessly at $g(-1) = \infty$.
+On the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$, both sides join seamlessly at $g(-1) = \infty$.
 
 **Limit 3 — Horizontal Asymptote Limits ($x \to \pm\infty$):** Divide numerator and denominator by $x$ (or read straight off the mixed form):
 
@@ -200,7 +200,7 @@ $$
 g'(x) = \lim_{h \to 0} \frac{g(x + h) - g(x)}{h} = \lim_{h \to 0} \frac{-2h}{h(x + 1)(x + h + 1)} = \lim_{h \to 0} \frac{-2}{(x + 1)(x + h + 1)} = -\frac{2}{(x + 1)^2} \qquad (x \neq -1).
 $$
 
-Watch the secant slope anchored at the origin $(0,\; 3)$ converge onto the exact tangent slope $g'(0) = -2$ as $h \to 0$:
+Watch the secant slope anchored at the origin $(0,\enspace 3)$ converge onto the exact tangent slope $g'(0) = -2$ as $h \to 0$:
 
 | Step Size $h$ | Endpoint $g(0 + h)$ | Drop $\Delta g = g(h) - 3$ | Secant Slope $\frac{g(h) - g(0)}{h}$ | Geometric Motion on Figure 1.1 (Right) |
 | :---: | :---: | :---: | :---: | :--- |
@@ -232,7 +232,7 @@ $$
 
 Setting $T_{x_0}(x) = 1$ reveals the universal **asymptote-piercing midpoint law**: $x_{\text{hit}} - x_0 = x_0 - (-1) \implies x_{\text{hit}} = 2x_0 + 1$.
 
-| Base Point $x_0$ | Curve Point $(x_0,\; g(x_0))$ | Exact Slope $g'(x_0)$ | Explicit Tangent Line $y = T_{x_0}(x)$ | Hits $y = 1$ At | Hits $x$-Axis At | Derivative Zone |
+| Base Point $x_0$ | Curve Point $(x_0,\enspace g(x_0))$ | Exact Slope $g'(x_0)$ | Explicit Tangent Line $y = T_{x_0}(x)$ | Hits $y = 1$ At | Hits $x$-Axis At | Derivative Zone |
 | :---: | :---: | :---: | :--- | :---: | :---: | :--- |
 | **−3** (zero) | (−3, 0) | −0.5000 | $y = -0.5x - 1.5$ | x = −5.0 | x = −3.0 | Zone 1 Compression |
 | **−0.5** | (−0.5, 5.00) | −8.0000 | $y = -8x + 1$ | x = 0.0 | x = 0.125 | Zone 3 (8× Blow-Up) |
@@ -292,13 +292,13 @@ Notice the dramatic **Derivative Zone Shift** caused by $K$ doubling from 1 to 2
 
 ![Figure 1.2: Calibrated 12:60 Argand clock for Q(x) displaying 72 outer sixth-hour ticks, 60 inner 1:5 units, explicit Bezel-Barrier Tangent lines, and the sqrt(2) isometric ring](../figures/fig_02_qx_adjusted_12_60_argand_clock.svg)
 
-> **Figure 1.2:** Completed adjusted 12 : 60 Argand clock for $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ — every landmark spoke carries $(x,\; g(x),\; 5g(x),\; g'(x))$, dashed lines along the circumference show exact orthogonal Bezel-Barrier Tangent lines at 40°, 60°, and the flagship crimson 90° (`3/15`) vector, and the far-right cards track the expanded $\sqrt{2}$ isometric boundary.
+> **Figure 1.2:** Completed adjusted 12 : 60 Argand clock for $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ — every landmark spoke carries $(x,\enspace g(x),\enspace 5g(x),\enspace g'(x))$, dashed lines along the circumference show exact orthogonal Bezel-Barrier Tangent lines at 40°, 60°, and the flagship crimson 90° (`3/15`) vector, and the far-right cards track the expanded $\sqrt{2}$ isometric boundary.
 
 ---
 
 ### Step 5 — Lift $g(z) = 1 + \frac{2}{z + 1}$ to $\Phi$: Concentric Circles, Apollonius Circles, and Circle Tangent Lines
 
-Promote $x \to z = a + bi \in \Phi = \mathbb{C} \cup \{\infty\}$ (each finite $z$ representing a rotation vector anchored at the origin). Because $g(z) = 1 + \frac{2}{z + 1}$ is a conformal Möbius transformation (shift $z \mapsto z + 1$, invert & double $u \mapsto 2/u$, shift $v \mapsto 1 + v$), it preserves tangent angles everywhere and sends every concentric circle $\lvert z \rvert = R$ onto an exact circle or straight line in the $w$-plane:
+Promote $x \to z = a + bi \in \Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ (each finite $z$ representing a rotation vector anchored at the origin). Because $g(z) = 1 + \frac{2}{z + 1}$ is a conformal Möbius transformation (shift $z \mapsto z + 1$, invert & double $u \mapsto 2/u$, shift $v \mapsto 1 + v$), it preserves tangent angles everywhere and sends every concentric circle $\lvert z \rvert = R$ onto an exact circle or straight line in the $w$-plane:
 
 | Input Circle $\lvert z \rvert = R$ | Exact $w$-Plane Image Under $g(z) = 1 + \frac{2}{z + 1}$ | Center & Radius (or Line) | Real-Axis Diameter |
 | :---: | :--- | :---: | :---: |
@@ -342,20 +342,20 @@ Use the exact checklist below whenever you are handed **any** new single-variabl
 
 | Step | Action | Exact Formula / Rule |
 | :---: | :--- | :--- |
-| **1** | **Factor & Lock Singularities** | Factor $P(x)$ and $Q(x)$; verify common roots by subtracting polynomials ($\gcd$). Cancel shared $(x - r)$ to locate each hole $\left(r,\; \lim_{x \to r} R(x)\right)$; mark the surviving pole $z_{\text{pole}}$. |
+| **1** | **Factor & Lock Singularities** | Factor $P(x)$ and $Q(x)$; verify common roots by subtracting polynomials ($\gcd$). Cancel shared $(x - r)$ to locate each hole $\left(r,\enspace \lim_{x \to r} R(x)\right)$; mark the surviving pole $z_{\text{pole}}$. |
 | **2** | **Split to Mixed-Fraction Form** | Divide numerator by denominator to obtain $g(x) = A + \frac{K}{x - z_{\text{pole}}}$, reading off asymptote $A = \lim_{x\to\pm\infty} g(x)$, residue $K$, zero $z_{\text{zero}} = z_{\text{pole}} - \frac{K}{A}$, and origin height $g(0) = A - \frac{K}{z_{\text{pole}}}$. |
 | **3** | **Compute Limit Derivative & Concavity** | Clear the second $0/0$ hole via $\lim_{h \to 0} \frac{g(x+h)-g(x)}{h}$ to get $g'(x) = -\frac{K}{(x - z_{\text{pole}})^2}$ and $g''(x) = \frac{2K}{(x - z_{\text{pole}})^3}$. Locate the **Isometric Ring** at radius $R_{\text{iso}} = \sqrt{\lvert K \rvert}$. |
 | **4** | **Graph Curve & Explicit Tangent Lines** | Plot asymptotes, hole, fixed points ($g(z) = z$), and tangent lines $T_{x_0}(x) = g(x_0) + g'(x_0)(x - x_0)$ at the origin, isometric ring, and integer landmarks; verify the midpoint hit law $x_{\text{hit}} = 2x_0 - z_{\text{pole}}$. |
 | **5** | **Calibrate Multiplier $k$ & Wheel $M : kM$** | Set $k = \lvert c_{\text{den}} \rvert$ (unreduced denominator constant, or natural scale ratio) so $n_{\text{inner}} = k \cdot h_{\text{outer}}$ and $k \cdot g(0)$ reproduces the unreduced numerator constant. Choose outer ring $M$ (typically 12, giving $\theta(x) = \frac{360^\circ}{M} g(x)$ in degrees). |
 | **6** | **Adjust Tick Resolution ($T = M \cdot d$)** | Take $d = \mathrm{lcm}$ of denominators of key landmark outputs $g(x)$ (hole, origin slope $g'(0)$, and integer landmarks). Carve $d$ ticks per outer hour ($\Delta h = \frac{1}{d}$, angle $\frac{360^\circ}{Md}$) alongside $kM$ inner units ($\frac{360^\circ}{kM}$). |
-| **7** | **Lay Out $(x, g, kg, g')$ & Lift to $\Phi$** | Plot every spoke with $(x,\; g(x),\; kg(x),\; g'(x))$ plus orthogonal Bezel-Barrier Tangent lines; map concentric circles $\lvert z \rvert = R$ (noting $\lvert z \rvert = \lvert z_{\text{pole}} \rvert$ unrolls into a straight line) and Apollonius circles $\lvert g(z) \rvert = k$. |
+| **7** | **Lay Out $(x, g, kg, g')$ & Lift to $\Phi$** | Plot every spoke with $(x,\enspace g(x),\enspace kg(x),\enspace g'(x))$ plus orthogonal Bezel-Barrier Tangent lines; map concentric circles $\lvert z \rvert = R$ (noting $\lvert z \rvert = \lvert z_{\text{pole}} \rvert$ unrolls into a straight line) and Apollonius circles $\lvert g(z) \rvert = k$. |
 
 ### Master Calibration Matrix: Three Rational Functions Side by Side
 
 | Property | New Flagship $Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5}$ | Classic Reference $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ | Newsvendor Fractile $\phi(x) = \frac{x}{x + 1}$ |
 | :--- | :---: | :---: | :---: |
 | **Mixed Canonical Form** | $g(x) = 1 + \frac{2}{x + 1}$ | $f(x) = 1 + \frac{1}{x + 2}$ | $\phi(x) = 1 - \frac{1}{x + 1}$ |
-| **Asymptote $A$, Residue $K$, Pole** | $A = 1,\; K = +2,\; z_p = -1$ | $A = 1,\; K = +1,\; z_p = -2$ | $A = 1,\; K = -1,\; z_p = -1$ |
+| **Asymptote $A$, Residue $K$, Pole** | $A = 1,\enspace K = +2,\enspace z_p = -1$ | $A = 1,\enspace K = +1,\enspace z_p = -2$ | $A = 1,\enspace K = -1,\enspace z_p = -1$ |
 | **Removable Hole** | (5, 4/3) | (3, 1.2) | None (pure degree 1) |
 | **Exact Derivative & Concavity** | $g'(x) = -\frac{2}{(x+1)^2}$ | $f'(x) = -\frac{1}{(x+2)^2}$ | $\phi'(x) = +\frac{1}{(x+1)^2}$ |
 | **Isometric Radius $R_{\text{iso}} = \sqrt{\lvert K \rvert}$** | $\sqrt{2} \approx 1.414$ (x = 0 in Zone 3) | 1.000 (x = 0 in Zone 1) | 1.000 (x = 0 on Isometric Ring) |
@@ -372,7 +372,7 @@ Use the exact checklist below whenever you are handed **any** new single-variabl
 To see the universal protocol adapt effortlessly to different constants, compare our new 12 : 60 clock directly against the original *Dual-Scale Clock* study-guide fraction:
 
 $$
-R(x) = \frac{x^2 - 9}{x^2 - x - 6} = \frac{(x - 3)(x + 3)}{(x - 3)(x + 2)} \;\Longrightarrow\; f(x) = \frac{x + 3}{x + 2} = 1 + \frac{1}{x + 2} \qquad (x \neq 3,\; x \neq -2).
+R(x) = \frac{x^2 - 9}{x^2 - x - 6} = \frac{(x - 3)(x + 3)}{(x - 3)(x + 2)} \enspace\Longrightarrow\enspace f(x) = \frac{x + 3}{x + 2} = 1 + \frac{1}{x + 2} \qquad (x \neq 3,\enspace x \neq -2).
 $$
 
 **Auxiliary Quadratic Pole Lock:** Subtracting $y_1 = x^2 - 5x - 14 = (x - 7)(x + 2)$ from $y_2 = x^2 - x - 6 = (x - 3)(x + 2)$ yields $(x^2 - x - 6) - (x^2 - 5x - 14) = 4(x + 2)$, locking the pole $x = -2$.
@@ -405,7 +405,7 @@ $$
 F^{\ast} = \frac{c_u}{c_u + c_o}, \qquad z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast}), \qquad Q^{\ast} = \mu + \sigma z^{\ast}.
 $$
 
-> **Notation Note:** Plain $\Phi = \mathbb{C} \cup \{\infty\}$ denotes the extended complex plane, while subscripted $\Phi_{\text{norm}}$ denotes the standard Normal CDF.
+> **Notation Note:** Plain $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ denotes the extended complex plane, while subscripted $\Phi_{\text{norm}}$ denotes the standard Normal CDF.
 
 ### Scale-Invariance & Exact Algebraic Unification With BOTH $Q(x)$ and $R(x)$
 
@@ -425,7 +425,7 @@ Because $\phi(x)$ and our new flagship $g(x) = 1 + \frac{2}{x + 1}$ share the **
 
 ### Complete Newsvendor Tangent-Line & 12 : 72 Argand Wheel Layout
 
-Wrapping $\theta(x) = 360^\circ \cdot \phi(x)$ around the 12 : 72 wheel ($h = 12\phi(x),\; n = 72\phi(x) = 6h$) maps every operating state onto a single proportional spoke with orthogonal Bezel-Barrier Tangent lines:
+Wrapping $\theta(x) = 360^\circ \cdot \phi(x)$ around the 12 : 72 wheel ($h = 12\phi(x),\enspace n = 72\phi(x) = 6h$) maps every operating state onto a single proportional spoke with orthogonal Bezel-Barrier Tangent lines:
 
 | Cost Ratio $x = c_u / c_o$ | Fractile $\phi(x) = F^{\ast}$ | Normal $z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})$ | Tangent Slope $\phi'(x) = \frac{1}{(x+1)^2}$ | Wheel Angle $\theta$ | 12 : 72 Spoke | Exact Tangent Line $T_{x_0}(x)$ |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |

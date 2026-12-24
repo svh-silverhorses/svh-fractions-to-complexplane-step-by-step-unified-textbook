@@ -19,7 +19,7 @@
 
 ## Part 1 — Decoding the Symbols Before Doing Any Algebra (Explaining Section 3.1)
 
-Chapter 3 opens with two symbols that look intimidating at first glance: **$(a)_n$** and **${}_pF_q(\dots;\, \dots;\, z)$**. Both are actually simple shorthand built from basic multiplication.
+Chapter 3 opens with two symbols that look intimidating at first glance: **$(a)_n$** and **${}_pF_q(\dots;\thinspace \dots;\thinspace z)$**. Both are actually simple shorthand built from basic multiplication.
 
 ### 1A. What Is the Rising Factorial $(a)_n$?
 
@@ -48,9 +48,9 @@ Two tiny arithmetic tricks with $(a)_n$ power almost the entire chapter:
 
 ---
 
-### 1B. How to Read ${}_pF_q(\text{Slot 1};\, \text{Slot 2};\, \text{Slot 3})$ — The Three-Box Decoder
+### 1B. How to Read ${}_pF_q(\text{Slot 1};\thinspace \text{Slot 2};\thinspace \text{Slot 3})$ — The Three-Box Decoder
 
-Whenever you see something like ${}_1F_0(1;\, -;\, u)$ or ${}_0F_0(-;\, -;\, x)$, do not let the semicolons or dashes throw you off. The **two semicolons split the parentheses into three labeled boxes**:
+Whenever you see something like ${}_1F_0(1;\thinspace -;\thinspace u)$ or ${}_0F_0(-;\thinspace -;\thinspace x)$, do not let the semicolons or dashes throw you off. The **two semicolons split the parentheses into three labeled boxes**:
 
 | Box | Position Inside `( ... )` | What Goes Inside |
 | :--- | :--- | :--- |
@@ -64,10 +64,10 @@ Look at how clean the four main hypergeometric functions in Chapter 3 become onc
 
 | Notation | Box 1 (Upstairs) | Box 2 (Downstairs) | What the Sum $\sum \frac{\text{Box 1}}{\text{Box 2}} \cdot \frac{(\text{Box 3})^n}{n!}$ Produces |
 | :--- | :--- | :--- | :--- |
-| $`{}_0F_0(-;\, -;\, x)`$ | Empty (`−`) | Empty (`−`) | $`\sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = e^x`$ |
-| $`{}_1F_0(1;\, -;\, u)`$ | One number: $1$ | Empty (`−`) | Since $`(1)_n = n!`$ cancels $n!$, this is $`\sum_{n=0}^{\infty} u^n = \frac{1}{1 - u}`$ |
-| $`{}_1F_0(2;\, -;\, u)`$ | One number: $2$ | Empty (`−`) | Since $`(2)_n / n! = n + 1`$, this is $1 + 2u + 3u^2 + 4u^3 + \cdots = \frac{1}{(1 - u)^2}$ |
-| $`{}_2F_1(a, b;\, c;\, z)`$ | Two numbers: $a, b$ | One number: $c$ | $`\sum_{n=0}^{\infty} \frac{(a)_n (b)_n}{(c)_n} \cdot \frac{z^n}{n!}`$ (Gauss's famous series for double poles, $\ln$, and $\arctan$) |
+| $`{}_0F_0(-;\thinspace -;\thinspace x)`$ | Empty (`−`) | Empty (`−`) | $`\sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = e^x`$ |
+| $`{}_1F_0(1;\thinspace -;\thinspace u)`$ | One number: $1$ | Empty (`−`) | Since $`(1)_n = n!`$ cancels $n!$, this is $`\sum_{n=0}^{\infty} u^n = \frac{1}{1 - u}`$ |
+| $`{}_1F_0(2;\thinspace -;\thinspace u)`$ | One number: $2$ | Empty (`−`) | Since $`(2)_n / n! = n + 1`$, this is $1 + 2u + 3u^2 + 4u^3 + \cdots = \frac{1}{(1 - u)^2}$ |
+| $`{}_2F_1(a, b;\thinspace c;\thinspace z)`$ | Two numbers: $a, b$ | One number: $c$ | $`\sum_{n=0}^{\infty} \frac{(a)_n (b)_n}{(c)_n} \cdot \frac{z^n}{n!}`$ (Gauss's famous series for double poles, $\ln$, and $\arctan$) |
 
 ### 1C. The One-Line Test for Whether Any Series Is Hypergeometric
 
@@ -109,10 +109,10 @@ $$
 \frac{1}{x + 2} = \frac{1}{2\left(1 + \frac{x}{2}\right)} = \frac{1}{2} \cdot \frac{1}{1 - \left(-\frac{x}{2}\right)}.
 $$
 
-Now set $u = -\frac{x}{2}$ and drop it straight into $\frac{1}{1 - u} = {}_1F_0(1;\, -;\, u)$:
+Now set $u = -\frac{x}{2}$ and drop it straight into $\frac{1}{1 - u} = {}_1F_0(1;\thinspace -;\thinspace u)$:
 
 $$
-g(x) = 1 + \frac{1}{2} \cdot {}_1F_0\left(1;\, -;\, -\frac{x}{2}\right) = 1 + \frac{1}{2}\left(1 - \frac{x}{2} + \frac{x^2}{4} - \frac{x^3}{8} + \frac{x^4}{16} - \cdots\right).
+g(x) = 1 + \frac{1}{2} \cdot {}_1F_0\left(1;\thinspace -;\thinspace -\frac{x}{2}\right) = 1 + \frac{1}{2}\left(1 - \frac{x}{2} + \frac{x^2}{4} - \frac{x^3}{8} + \frac{x^4}{16} - \cdots\right).
 $$
 
 ---
@@ -128,7 +128,7 @@ $$
 Look at the first two terms: $\frac{3}{2} - \frac{1}{4}x$ is literally the **Calculus 1 tangent line** at $x = 0$ ($g(0) = \frac{3}{2}$ and slope $g'(0) = -\frac{1}{4}$). Factor $-\frac{1}{4}x$ out of everything after $\frac{3}{2}$ to get Chapter 3's **Calculus-Anchored Formula**:
 
 $$
-g(x) = \frac{3}{2} - \frac{1}{4}x \cdot {}_1F_0\left(1;\, -;\, -\frac{x}{2}\right).
+g(x) = \frac{3}{2} - \frac{1}{4}x \cdot {}_1F_0\left(1;\thinspace -;\thinspace -\frac{x}{2}\right).
 $$
 
 **Plug in $x = 1$ to watch it lock onto the exact answer $g(1) = \frac{4}{3} \approx 1.33333$:**
@@ -150,7 +150,7 @@ Notice how the error cuts **exactly in half** every single term (because $\lvert
 
 Students often ask: "Why couldn't we squish $\frac{3}{2} - \frac{1}{4}x + \frac{1}{8}x^2 - \frac{1}{16}x^3 + \cdots$ into ONE single hypergeometric symbol without $\frac{3}{2} + \cdots$ out front?"
 
-Check the **step-by-step multiplier** $c_{n+1} / c_n$ of that list of coefficients ($\frac{3}{2},\; -\frac{1}{4},\; +\frac{1}{8},\; -\frac{1}{16},\; +\frac{1}{32},\; \dots$):
+Check the **step-by-step multiplier** $c_{n+1} / c_n$ of that list of coefficients ($\frac{3}{2},\enspace -\frac{1}{4},\enspace +\frac{1}{8},\enspace -\frac{1}{16},\enspace +\frac{1}{32},\enspace \dots$):
 - From $n = 0$ to $n = 1$: $\frac{-1/4}{3/2} = -\frac{1}{6}$.
 - From $n = 1$ to $n = 2$: $\frac{+1/8}{-1/4} = -\frac{1}{2}$.
 - From $n = 2$ to $n = 3$: $\frac{-1/16}{+1/8} = -\frac{1}{2}$.
@@ -173,7 +173,7 @@ $$
 \left\lvert -\frac{x}{2} \right\rvert \lt 1 \iff \lvert x \rvert \lt 2.
 $$
 
-Think of the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$ (where every complex number is a rotation vector anchored at the origin) as a flat floor with a vertical pole wall planted at $z = -2$. Stand at the origin $z = 0$ and blow up a circular bubble around yourself until it touches that pole:
+Think of the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ (where every complex number is a rotation vector anchored at the origin) as a flat floor with a vertical pole wall planted at $z = -2$. Stand at the origin $z = 0$ and blow up a circular bubble around yourself until it touches that pole:
 - **Strictly inside the bubble ($\lvert z \rvert \lt 2$):** Every term shrinks geometrically toward zero — the series converges smoothly.
 - **Right on the boundary border ($\lvert z \rvert = 2$):** The bubble hits the pole wall at $z = -2$, so the series diverges along the entire boundary edge.
 
@@ -186,7 +186,7 @@ What if you need to evaluate $g(x) = 1 + \frac{1}{x + 2}$ at $x = 3$ or $x = 10$
 Go back to $\frac{1}{x + 2}$. In Step 1 we factored out $2$ because $2$ was bigger than $\lvert x \rvert$. Outside the bubble, **$\lvert x \rvert$ is bigger than $2$** — so **factor out $x$ instead of $2$**:
 
 $$
-g(x) = 1 + \frac{1}{x + 2} = 1 + \frac{1}{x\left(1 + \frac{2}{x}\right)} = 1 + \frac{1}{x} \cdot \frac{1}{1 - \left(-\frac{2}{x}\right)} = 1 + \frac{1}{x} \cdot {}_1F_0\left(1;\, -;\, -\frac{2}{x}\right).
+g(x) = 1 + \frac{1}{x + 2} = 1 + \frac{1}{x\left(1 + \frac{2}{x}\right)} = 1 + \frac{1}{x} \cdot \frac{1}{1 - \left(-\frac{2}{x}\right)} = 1 + \frac{1}{x} \cdot {}_1F_0\left(1;\thinspace -;\thinspace -\frac{2}{x}\right).
 $$
 
 Now the input is $u = -\frac{2}{x}$, which obeys $\lvert u \rvert \lt 1$ whenever **$\lvert x \rvert \gt 2$** — covering the entire outside of the bubble all the way out to $\infty$.
@@ -211,9 +211,9 @@ The hole limit $\lim_{x \to 3} \frac{x^2 - 9}{x^2 - x - 6} = \frac{6}{5}$ drops 
 
 ### Why $\frac{2 + x}{2 - x}$ Imitates $e^x$ So Closely Near Zero
 
-Compare the series for Euler's exponential $e^x$ (`CLK-2021`'s target) against the simple rational fraction $\frac{2 + x}{2 - x} = 1 + x \cdot {}_1F_0(1;\, -;\, x/2)$ term by term:
+Compare the series for Euler's exponential $e^x$ (`CLK-2021`'s target) against the simple rational fraction $\frac{2 + x}{2 - x} = 1 + x \cdot {}_1F_0(1;\thinspace -;\thinspace x/2)$ term by term:
 
-| Power of $x$ | Euler's $e^x = {}_0F_0(-;\, -;\, x)$ | Rational Padé $\frac{2 + x}{2 - x}$ | Match or Gap? |
+| Power of $x$ | Euler's $e^x = {}_0F_0(-;\thinspace -;\thinspace x)$ | Rational Padé $\frac{2 + x}{2 - x}$ | Match or Gap? |
 | :---: | :---: | :---: | :--- |
 | $x^0$ (height) | $1$ | $1$ | **Exact tie** ($y(0) = 1$) |
 | $x^1$ (slope) | $+1x$ | $+1x$ | **Exact tie** (same tangent $y = 1 + x$) |
@@ -226,9 +226,9 @@ Look how clear that is: **$e^x$ keeps dividing by larger and larger integers ($1
 ### Five-Second Pocket Compass for All 11 Clock Families (`C01`–`C11`)
 
 Every single one of the 4,444 clocks in Chapter 2 falls into one of four simple hypergeometric shapes:
-1. **Pure Single Term (No Constant Outside):** **Class 08** (`Vol_08`, $A = 0$) — e.g. $\frac{1}{x + 1} = {}_1F_0(1;\, -;\, -x)$.
-2. **Shifted Single Term ($x \cdot {}_1F_0$):** **Class 02** Newsvendor (`Vol_02`, $g(0) = 0$) — e.g. $\frac{x}{x + 1} = x \cdot {}_1F_0(1;\, -;\, -x)$.
-3. **Standard Split ($g(0) + g'(0)x \cdot {}_1F_0$):** **Classes 01, 03, 04, 05, 06, 09, 10** — constant height $g(0)$ plus origin slope $g'(0)x$ times ${}_1F_0(1;\, -;\, x/p)$.
+1. **Pure Single Term (No Constant Outside):** **Class 08** (`Vol_08`, $A = 0$) — e.g. $\frac{1}{x + 1} = {}_1F_0(1;\thinspace -;\thinspace -x)$.
+2. **Shifted Single Term ($x \cdot {}_1F_0$):** **Class 02** Newsvendor (`Vol_02`, $g(0) = 0$) — e.g. $\frac{x}{x + 1} = x \cdot {}_1F_0(1;\thinspace -;\thinspace -x)$.
+3. **Standard Split ($g(0) + g'(0)x \cdot {}_1F_0$):** **Classes 01, 03, 04, 05, 06, 09, 10** — constant height $g(0)$ plus origin slope $g'(0)x$ times ${}_1F_0(1;\thinspace -;\thinspace x/p)$.
 4. **Compressed-Bubble Clocks ($\lvert p \rvert \lt 1$):** **Class 07** (`Vol_07`) and **Class 11** (`Vol_11`) where $c \ge 2$ pulls the fractional pole $p = -d/c$ inside the unit circle, shrinking the convergence bubble to radius $\lvert d/c \rvert$.
 
 ---
@@ -250,8 +250,8 @@ $$
    - To find $K_1$, **cover $(x + 2)$ with your finger** and plug $x = -2$ into what's left: $K_1 = \frac{-2 - 2}{-2 - 3} = \frac{-4}{-5} = \frac{4}{5}$.
    - To find $K_2$, **cover $(x - 3)$ with your finger** and plug $x = 3$ into what's left: $K_2 = \frac{3 - 2}{3 + 2} = \frac{1}{5}$.
 3. **Turn each piece into its own ${}_1F_0$ (Stage 3):**
-   - $\frac{4/5}{x + 2} = \frac{4/5}{2(1 + x/2)} = \frac{2}{5}\,{}_1F_0\left(1;\, -;\, -\frac{x}{2}\right)$ (safe inside $\lvert x \rvert \lt 2$).
-   - $\frac{1/5}{x - 3} = \frac{1/5}{-3(1 - x/3)} = -\frac{1}{15}\,{}_1F_0\left(1;\, -;\, \frac{x}{3}\right)$ (safe inside $\lvert x \rvert \lt 3$).
+   - $\frac{4/5}{x + 2} = \frac{4/5}{2(1 + x/2)} = \frac{2}{5}\thinspace{}_1F_0\left(1;\thinspace -;\thinspace -\frac{x}{2}\right)$ (safe inside $\lvert x \rvert \lt 2$).
+   - $\frac{1/5}{x - 3} = \frac{1/5}{-3(1 - x/3)} = -\frac{1}{15}\thinspace{}_1F_0\left(1;\thinspace -;\thinspace \frac{x}{3}\right)$ (safe inside $\lvert x \rvert \lt 3$).
 
 **Which radius wins?** Your convergence bubble around $x = 0$ pops on **whichever pole wall it hits FIRST**. Since $2 \lt 3$, the combined series converges strictly on **$\lvert x \rvert \lt 2$**.
 
@@ -272,7 +272,7 @@ $$
 Drop that straight into the 3-Box hypergeometric machine (putting $1$ and $\frac{3}{2}$ in Box 1, and $\frac{1}{2}$ in Box 2):
 
 $$
-\frac{1 + x}{(1 - x)^2} = \sum_{n=0}^{\infty} \frac{(1)_n (3/2)_n}{(1/2)_n} \cdot \frac{x^n}{n!} = {}_2F_1\left(1,\; \frac{3}{2};\, \frac{1}{2};\, x\right).
+\frac{1 + x}{(1 - x)^2} = \sum_{n=0}^{\infty} \frac{(1)_n (3/2)_n}{(1/2)_n} \cdot \frac{x^n}{n!} = {}_2F_1\left(1,\enspace \frac{3}{2};\thinspace \frac{1}{2};\thinspace x\right).
 $$
 
 ![Figure 3.2 — Euler 0F0 vs Pade 1F0 on the left and Single-Term 2F1 Double-Pole Collapse on the right](../figures/fig_25_euler_pade_vs_0F0_and_double_pole_2F1.svg)
@@ -282,18 +282,18 @@ $$
 Look at the smooth bell curve $y = \frac{1}{1 + x^2}$ on a high-school graphing calculator. It has **zero vertical asymptotes** anywhere on the real x-axis. Plug $u = -x^2$ into $\frac{1}{1 - u}$:
 
 $$
-\frac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + x^8 - \cdots = {}_1F_0(1;\, -;\, -x^2).
+\frac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + x^8 - \cdots = {}_1F_0(1;\thinspace -;\thinspace -x^2).
 $$
 
 Why does that series suddenly fail at $x = 1$ ($1 - 1 + 1 - 1 + \cdots$ never settles) even though $\frac{1}{1 + 1^2} = \frac{1}{2}$ is completely smooth? **Because $1 + x^2 = 0$ DOES have two poles — they are sitting invisibly off the real line at $z = +i$ and $z = -i$ on the complex plane $\Phi$.** Both invisible poles sit at distance $1$ from the origin, so your circular convergence bubble hits them at radius $1$ and caps the real-line series at $\lvert x \rvert \lt 1$.
 
-Now take the AP Calculus antiderivative term by term ($\int t^{2n}\,dt = \frac{x^{2n+1}}{2n+1}$):
+Now take the AP Calculus antiderivative term by term ($\int t^{2n}\thinspace dt = \frac{x^{2n+1}}{2n+1}$):
 
 $$
 \arctan x = \int_0^x \frac{dt}{1 + t^2} = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + \cdots.
 $$
 
-Because dividing by $2n + 1$ puts the Domino Trick **upside down** ($\frac{1}{2n + 1} = \frac{(1/2)_n}{(3/2)_n}$), integrating turns ${}_1F_0$ directly into the famous Gauss hypergeometric series $x \cdot {}_2F_1\left(\frac{1}{2}, 1;\, \frac{3}{2};\, -x^2\right)$.
+Because dividing by $2n + 1$ puts the Domino Trick **upside down** ($\frac{1}{2n + 1} = \frac{(1/2)_n}{(3/2)_n}$), integrating turns ${}_1F_0$ directly into the famous Gauss hypergeometric series $x \cdot {}_2F_1\left(\frac{1}{2}, 1;\thinspace \frac{3}{2};\thinspace -x^2\right)$.
 
 ![Figure 3.3 — Perturbed degree-2 two-pole interference and complex conjugate poles at ±i capping arctan(x)](../figures/fig_26_perturbed_degree2_two_pole_interference.svg)
 
@@ -330,9 +330,9 @@ For the **Sixth Harmonic Clock ($H = 6$)**, the surviving slots are **$n = 6, 18
 
 In Parts 2–4, we started with a rational function of **$x$** and found its series. Section 3.6 flips the mirror: **start by inventing a simple fraction rule $r(m) = c_m / c_{m-1}$ for how to build each new coefficient from the previous one** (starting at $c_0 = 1$), and watch classic functions appear automatically:
 
-- **Rule `r(m) = 1`:** $1 \to 1 \to 1 \to 1 \to \cdots$ builds $\frac{1}{1 - t} = {}_1F_0(1;\, -;\, t)$ (also the single-mode **thermal photon partition function** $Z(q)$ in physics).
-- **Rule `r(m) = 1/m`:** $1 \to 1 \to \frac{1}{2} \to \frac{1}{6} \to \frac{1}{24} \to \cdots$ builds **Euler's $e^t = {}_0F_0(-;\, -;\, t)$**.
-- **Rule `r(m) = m/(m + 1)`:** $1 \to \frac{1}{2} \to \frac{1}{3} \to \frac{1}{4} \to \cdots$ builds **$-\frac{\ln(1 - t)}{t} = {}_2F_1(1, 1;\, 2;\, t)$**.
+- **Rule `r(m) = 1`:** $1 \to 1 \to 1 \to 1 \to \cdots$ builds $\frac{1}{1 - t} = {}_1F_0(1;\thinspace -;\thinspace t)$ (also the single-mode **thermal photon partition function** $Z(q)$ in physics).
+- **Rule `r(m) = 1/m`:** $1 \to 1 \to \frac{1}{2} \to \frac{1}{6} \to \frac{1}{24} \to \cdots$ builds **Euler's $e^t = {}_0F_0(-;\thinspace -;\thinspace t)$**.
+- **Rule `r(m) = m/(m + 1)`:** $1 \to \frac{1}{2} \to \frac{1}{3} \to \frac{1}{4} \to \cdots$ builds **$-\frac{\ln(1 - t)}{t} = {}_2F_1(1, 1;\thinspace 2;\thinspace t)$**.
 - **SVH's Rank-3 Rule:** Multiply three shifted fractions over $m^3$: $r(m) = \frac{(m - 1/3)(m - 1/12)(m + 5/12)}{m^3} = 1 - \frac{7}{48m^2} + \frac{5}{432m^3}$.
 
 ### Check the Very First Number `187/216` by Hand in 10 Seconds
@@ -343,7 +343,7 @@ $$
 b_1 = \left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{12}\right)\left(1 + \frac{5}{12}\right) = \frac{2}{3} \times \frac{11}{12} \times \frac{17}{12} = \frac{374}{432} = \frac{187}{216} \approx 0.86574.
 $$
 
-Look at the three fractions we just multiplied: **$\frac{2}{3}$, $\frac{11}{12}$, and $\frac{17}{12}$**. Those three exact numbers are **literally the three parameters inside Box 1** of SVH's ${}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)$.
+Look at the three fractions we just multiplied: **$\frac{2}{3}$, $\frac{11}{12}$, and $\frac{17}{12}$**. Those three exact numbers are **literally the three parameters inside Box 1** of SVH's ${}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\thinspace 1, 1;\thinspace t\right)$.
 
 And what is the green shaded corridor in Figure 3.5 telling us? Compare the non-constant part of SVH's series ($G(t) - 1$) against a pure geometric photon counter ($\mu(t) = \frac{t}{1 - t} = t + t^2 + t^3 + \cdots$). Because every coefficient $b_m$ gently glides downward from $b_1 = \frac{187}{216} \approx 0.8657$ toward $K \approx 0.7892$, the ratio $\frac{G(t) - 1}{\mu(t)}$ stays **trapped inside the narrow corridor between `78.92%` and `86.57%`** for every single number $t$ between $0$ and $1$.
 
@@ -364,7 +364,7 @@ And what is the green shaded corridor in Figure 3.5 telling us? Compare the non-
 <details>
 <summary><strong>Warmup 2.</strong> Rewrite <em>g</em>(<em>x</em>) = 1 / (3 − <em>x</em>) in <sub>1</sub><em>F</em><sub>0</sub> hypergeometric form, find its safe-zone radius, and verify the first 4 terms at <em>x</em> = 1.</summary>
 
-- **Step 1:** Factor $3$ out of $(3 - x)$ to put $1$ in front: $\frac{1}{3 - x} = \frac{1}{3(1 - x/3)} = \frac{1}{3} \cdot {}_1F_0\left(1;\, -;\, \frac{x}{3}\right)$.
+- **Step 1:** Factor $3$ out of $(3 - x)$ to put $1$ in front: $\frac{1}{3 - x} = \frac{1}{3(1 - x/3)} = \frac{1}{3} \cdot {}_1F_0\left(1;\thinspace -;\thinspace \frac{x}{3}\right)$.
 - **Step 2:** Safe zone requires $\lvert x/3 \rvert \lt 1 \implies \lvert x \rvert \lt 3$ (vertical pole wall sits at $x = 3$).
 - **Step 3:** At $x = 1$, exact value is $\frac{1}{3 - 1} = 0.5$. First 4 terms: $\frac{1}{3}\left(1 + \frac{1}{3} + \frac{1}{9} + \frac{1}{27}\right) = \frac{40}{81} \approx 0.49383$, already within $0.0062$ of $0.5$.
 
@@ -374,7 +374,7 @@ And what is the green shaded corridor in Figure 3.5 telling us? Compare the non-
 <summary><strong>Warmup 3.</strong> Use the Heaviside finger cover-up trick to turn 5 / [(<em>x</em> − 1)(<em>x</em> + 4)] into two <sub>1</sub><em>F</em><sub>0</sub> blocks, and state which pole pops the convergence bubble first.</summary>
 
 - **Step 1 (Cover-up):** Cover $(x - 1)$ and plug in $x = 1 \implies K_1 = \frac{5}{1 + 4} = 1$. Cover $(x + 4)$ and plug in $x = -4 \implies K_2 = \frac{5}{-4 - 1} = -1$.
-- **Step 2 (Factor out each pole):** $\frac{1}{x - 1} - \frac{1}{x + 4} = -\frac{1}{1 - x} - \frac{1}{4(1 + x/4)} = -{}_1F_0(1;\, -;\, x) - \frac{1}{4}\,{}_1F_0\left(1;\, -;\, -\frac{x}{4}\right)$.
+- **Step 2 (Factor out each pole):** $\frac{1}{x - 1} - \frac{1}{x + 4} = -\frac{1}{1 - x} - \frac{1}{4(1 + x/4)} = -{}_1F_0(1;\thinspace -;\thinspace x) - \frac{1}{4}\thinspace{}_1F_0\left(1;\thinspace -;\thinspace -\frac{x}{4}\right)$.
 - **Step 3 (Bubble radius):** The two poles sit at $x = 1$ (distance $1$) and $x = -4$ (distance $4$). The bubble hits $x = 1$ first, so the combined series converges strictly on $\lvert x \rvert \lt 1$.
 
 </details>
@@ -393,9 +393,9 @@ And what is the green shaded corridor in Figure 3.5 telling us? Compare the non-
 | When You See... | Remember This Plain-English Translation |
 | :--- | :--- |
 | $(a)_n$ | Start at $a$ and multiply upward by $+1$ for $n$ steps (rising factorial) |
-| `;` and `−` inside ${}_pF_q(\dots;\, \dots;\, z)$ | Semicolons separate `[Upstairs ; Downstairs ; Variable]`; a dash `−` means "empty box" |
-| $\frac{1}{x - p}$ inside $\lvert x \rvert \lt \lvert p \rvert$ | Factor out $-p$ to get $-\frac{1}{p} \cdot {}_1F_0(1;\, -;\, x/p)$ (inner bubble series) |
-| $\frac{1}{x - p}$ outside $\lvert x \rvert \gt \lvert p \rvert$ | Factor out $x$ to get $\frac{1}{x} \cdot {}_1F_0(1;\, -;\, p/x)$ (outer infinity series) |
+| `;` and `−` inside ${}_pF_q(\dots;\thinspace \dots;\thinspace z)$ | Semicolons separate `[Upstairs ; Downstairs ; Variable]`; a dash `−` means "empty box" |
+| $\frac{1}{x - p}$ inside $\lvert x \rvert \lt \lvert p \rvert$ | Factor out $-p$ to get $-\frac{1}{p} \cdot {}_1F_0(1;\thinspace -;\thinspace x/p)$ (inner bubble series) |
+| $\frac{1}{x - p}$ outside $\lvert x \rvert \gt \lvert p \rvert$ | Factor out $x$ to get $\frac{1}{x} \cdot {}_1F_0(1;\thinspace -;\thinspace p/x)$ (outer infinity series) |
 | Multiple poles $(x - p_1)(x - p_2)$ | Use partial fractions; your convergence bubble stops at whichever pole is **closest to $0$** (including invisible complex poles like $\pm i$) |
 | $H$-Harmonic Clock Filter $\frac{L - S}{2}$ | Rotating around $H$ clock directions cancels everything except powers $H, 3H, 5H, \dots$ |
 | Ratio rule $r(m) = c_m / c_{m-1}$ | Any fraction of the step number $m$ builds a hypergeometric series backwards (giving $e^t$, $\ln$, and SVH ${}_3F_2$) |

@@ -14,9 +14,9 @@
 
 ![Figure 1 — 3D Isometric View of the SVH Real-Time Argand Clock Harmonics Studio at H = 6 (CLK-0001 Classic 12:72 Flagship)](screenshots/img_00_3d_isometric_harmonic_clock.png)
 
-> **Figure 1 (3D Isometric Overview — `Top +36°`):** The flagship classic rational expression $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ (`CLK-0001`, reduced $g(x) = 1 + \frac{1}{x + 2}$) calibrated live on its `12 : 72` Argand clock ($48$ outer ticks, $7.50^\circ$ step) with the floating 3D harmonic wave crown $T_6(\theta) = \cos(6\theta)$, twin $6\times$ geared harmonic sub-dials, the emerald asymptote spoke ($A = 1$), the hollow removable hole $(3,\; 6/5)$, the crimson flagship origin spoke (`3/2 : 9` at $45.0^\circ$), and its orthogonal 90° **Bezel-Barrier Tangent**.
+> **Figure 1 (3D Isometric Overview — `Top +36°`):** The flagship classic rational expression $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ (`CLK-0001`, reduced $g(x) = 1 + \frac{1}{x + 2}$) calibrated live on its `12 : 72` Argand clock ($48$ outer ticks, $7.50^\circ$ step) with the floating 3D harmonic wave crown $T_6(\theta) = \cos(6\theta)$, twin $6\times$ geared harmonic sub-dials, the emerald asymptote spoke ($A = 1$), the hollow removable hole $(3,\enspace 6/5)$, the crimson flagship origin spoke (`3/2 : 9` at $45.0^\circ$), and its orthogonal 90° **Bezel-Barrier Tangent**.
 
-Every complex number inside this observatory is framed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin** on the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$. Rather than viewing static textbook diagrams one fraction at a time, you can slide the algebraic terms of **any single-variable rational expression** and sweep across **all 360 integer harmonics** in real time at 60 FPS, inspecting both the top dial and the conjugate underneath dial through full unclamped 360° spherical rotation.
+Every complex number inside this observatory is framed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin** on the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$. Rather than viewing static textbook diagrams one fraction at a time, you can slide the algebraic terms of **any single-variable rational expression** and sweep across **all 360 integer harmonics** in real time at 60 FPS, inspecting both the top dial and the conjugate underneath dial through full unclamped 360° spherical rotation.
 
 ### Quick 30-Second Workspace Map
 
@@ -38,11 +38,11 @@ A defining feature of the 3D observatory is **unclamped 360° over-and-under sph
 
 ![Figure 2 — Top Dial View at +90° Paired With Live Generalized Side Quests III Telemetry](screenshots/img_01_top_dial_harmonic_clock.png)
 
-> **Figure 2 (Top Dial View — `Top +90°`):** Looking straight down along $-Z$ onto the `1/6` clock ($H = 6$). Solid cyan rays mark the six **Lobe directions** $L_6 = \{\zeta_6^j\}$ touching the outer boundary border; dashed gold rays pierce the six **Seam directions** $S_6 = \{\eta_6 \zeta_6^j\}$ where neighboring lobes kiss tangentially inside the boundary border. The right drawer reports exact 9-digit verification of *Perplexity Side Quests III* Tables 1 and 3: $\mathbb{E}\lvert Z_2 \rvert^2 = 0.423280423 \to 3/7$, $\mathbb{E}[Z_2^6] = 0.075353076 \to 48/637$, and optical entanglement witness $W_6 = \pm 8.00$.
+> **Figure 2 (Top Dial View — `Top +90°`):** Looking straight down along $-Z$ onto the `1/6` clock ($H = 6$). Solid cyan rays mark the six **Lobe directions** $L_6 = \lbrace\zeta_6^j\rbrace$ touching the outer boundary border; dashed gold rays pierce the six **Seam directions** $S_6 = \lbrace\eta_6 \zeta_6^j\rbrace$ where neighboring lobes kiss tangentially inside the boundary border. The right drawer reports exact 9-digit verification of *Perplexity Side Quests III* Tables 1 and 3: $\mathbb{E}\lvert Z_2 \rvert^2 = 0.423280423 \to 3/7$, $\mathbb{E}[Z_2^6] = 0.075353076 \to 48/637$, and optical entanglement witness $W_6 = \pm 8.00$.
 
-For **any integer harmonic $H \in \{1, 2, \dots, 360\}$**, the studio generalizes every proposition of *Perplexity Side Quests III*:
+For **any integer harmonic $H \in \lbrace1, 2, \dots, 360\rbrace$**, the studio generalizes every proposition of *Perplexity Side Quests III*:
 
-1. **First Separating Angular Moment (Proposition 1 Generalized):** Let $\zeta_H = e^{i 2\pi / H}$ and $\eta_H = e^{i\pi / H}$. With equal weights across the $H$ Lobe directions $L_H = \{\zeta_H^j\}$ and $H$ Seam directions $S_H = \{\eta_H \zeta_H^j\}$, all moments $1 \le m \lt H$ vanish identically:
+1. **First Separating Angular Moment (Proposition 1 Generalized):** Let $\zeta_H = e^{i 2\pi / H}$ and $\eta_H = e^{i\pi / H}$. With equal weights across the $H$ Lobe directions $L_H = \lbrace\zeta_H^j\rbrace$ and $H$ Seam directions $S_H = \lbrace\eta_H \zeta_H^j\rbrace$, all moments $1 \le m \lt H$ vanish identically:
 
 $$
 M_{L_H}(m) = \frac{1}{H}\sum_{j=0}^{H-1} \zeta_H^{jm} = 0, \qquad M_{S_H}(m) = \eta_H^m M_{L_H}(m) = 0 \qquad (1 \le m \lt H).
@@ -56,10 +56,10 @@ $$
 r_H = \frac{s}{1 + s}, \qquad \rho_H = \frac{1}{1 + s}, \qquad r_{\text{center}} = \frac{1 - s}{1 + s}.
 $$
 
-At $H = 6$, $\sin(\pi/6) = 1/2$ yields the unique hexagonal kissing equilibrium $r_6 = r_{\text{center}} = 1/3$ and $\rho_6 = 2/3$. Across every depth $d \in \{1, 2, 3, 4\}$, the exact radial second moment and $H$-th complex moment satisfy:
+At $H = 6$, $\sin(\pi/6) = 1/2$ yields the unique hexagonal kissing equilibrium $r_6 = r_{\text{center}} = 1/3$ and $\rho_6 = 2/3$. Across every depth $d \in \lbrace1, 2, 3, 4\rbrace$, the exact radial second moment and $H$-th complex moment satisfy:
 
 $$
-\mathbb{E}\lvert Z_d \rvert^2 = \frac{H}{H + 1}\,\rho_H^2\,\frac{1 - r_H^{2d}}{1 - r_H^2}, \qquad \mathbb{E}[Z_d^H] = \frac{H}{H + 1}\,\rho_H^H\,\frac{1 - r_H^{Hd}}{1 - r_H^H}.
+\mathbb{E}\lvert Z_d \rvert^2 = \frac{H}{H + 1}\thinspace\rho_H^2\thinspace\frac{1 - r_H^{2d}}{1 - r_H^2}, \qquad \mathbb{E}[Z_d^H] = \frac{H}{H + 1}\thinspace\rho_H^H\thinspace\frac{1 - r_H^{Hd}}{1 - r_H^H}.
 $$
 
 ### 2B. Underneath Conjugate Dial View (`Under −90°`)
@@ -95,14 +95,14 @@ When $\sin(\text{pitch}) \lt 0$, the rendering engine automatically reverses its
 
 ![Figure 5 — Mode 3: Extended Plane Phi Two-Tier Lift With Concentric Mobius Circles, Unrolling Line Re(w) = 5/4, Isometric Derivative Spin, and Verified 4,444 Atlas Drawer](screenshots/img_04_plane_phi_mobius_apollonius.png)
 
-> **Figure 5 (Mode 3 — Extended Plane $\Phi$ & Möbius / Apollonius Calibration):** Lifting $g(z) = \frac{az + b}{cz + d} = A + \frac{K}{z - p}$ from the lower input $z$-plane ($z_{\text{in}} = -0.55$) onto the upper output $w$-plane ($z_{\text{out}} = +0.55$) on $\Phi = \mathbb{C} \cup \{\infty\}$. The crimson input circle $\lvert z \rvert = \lvert p \rvert$ pierces the pole $p = -2$ and unrolls into the exact vertical straight line $\mathrm{Re}(w) = A - \frac{K}{2p} = 5/4$. Meanwhile, a golden orb orbits the pole-centered Isometric Ring ($R_{\text{iso}} = \sqrt{\lvert K \rvert}$) carrying the violet tangent derivative vector spinning backward at $-2\theta$. The left drawer gives one-click access to 20 flagship clocks spanning all 11 textbook classifications (`C01`–`C11`).
+> **Figure 5 (Mode 3 — Extended Plane $\Phi$ & Möbius / Apollonius Calibration):** Lifting $g(z) = \frac{az + b}{cz + d} = A + \frac{K}{z - p}$ from the lower input $z$-plane ($z_{\text{in}} = -0.55$) onto the upper output $w$-plane ($z_{\text{out}} = +0.55$) on $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$. The crimson input circle $\lvert z \rvert = \lvert p \rvert$ pierces the pole $p = -2$ and unrolls into the exact vertical straight line $\mathrm{Re}(w) = A - \frac{K}{2p} = 5/4$. Meanwhile, a golden orb orbits the pole-centered Isometric Ring ($R_{\text{iso}} = \sqrt{\lvert K \rvert}$) carrying the violet tangent derivative vector spinning backward at $-2\theta$. The left drawer gives one-click access to 20 flagship clocks spanning all 11 textbook classifications (`C01`–`C11`).
 
 ### Live Algebraic-to-Clock Coupling Rules
 
 As you drag the five rational-expression sliders (`a`, `b`, `c`, `d`, and removable hole `r`), the engine executes the exact **Universal 7-Step Calibration Protocol** from Chapter 1 and `scripts/generate_appendix_4444.rb` on every frame:
 
 $$
-R_{\varepsilon}(x) = \frac{(x - r)(ax + b) + \varepsilon}{(x - r)(cx + d)} = \frac{a x^2 + (b - ar)x - br + \varepsilon}{c x^2 + (d - cr)x - dr} \;\xrightarrow{\;\varepsilon = 0\;}\; g(x) = A + \frac{K}{x - p},
+R_{\varepsilon}(x) = \frac{(x - r)(ax + b) + \varepsilon}{(x - r)(cx + d)} = \frac{a x^2 + (b - ar)x - br + \varepsilon}{c x^2 + (d - cr)x - dr} \enspace\xrightarrow{\enspace\varepsilon = 0\enspace}\enspace g(x) = A + \frac{K}{x - p},
 $$
 
 where $A = a/c$, $p = -d/c$, $K = (bc - ad)/c^2$, $g(0) = b/d$, $g'(0) = (ad - bc)/d^2$, and $g''(0) = -2c(ad - bc)/d^3$:
@@ -118,7 +118,7 @@ where $A = a/c$, $p = -d/c$, $K = (bc - ad)/c^2$, $g(0) = b/d$, $g'(0) = (ad - b
 
 ![Figure 6 — Mode 4: 3D Hypergeometric Series and Roots-of-Unity Filter Lab Comparing Rational 1F0/2F1 Expansions With SVH 3F2 and Quantum Optical Witness W_6](screenshots/img_05_hypergeometric_roots_of_unity_filter.png)
 
-> **Figure 6 (Mode 4 — Hypergeometric Series & Roots-of-Unity Filter Lab at $H = 6$):** On the base complex disk, cyan Lobe evaluation roots ($t \zeta_6^j$) and gold Seam roots ($t \eta_6 \zeta_6^j$) filter the power series expansion of both the active rational expression $g(x)$ and the SVH analytic hypergeometric factor $G(t) = {}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\; 1, 1;\; t\right)$. Tall glowing violet stems mark the **exact surviving exponents $n \equiv 6 \pmod{12}$** ($n = 6, 18, 30, \dots$), green stems mark $L = S$ agreements ($n = 0, 12, \dots$), and the twin right-hand pillars gauge the quantum optical entanglement witness $W_6(L) = +8.00$ vs. $W_6(S) = -8.00$ against the Hillery–Zubairy separability bound $\lvert W \rvert \le 1$.
+> **Figure 6 (Mode 4 — Hypergeometric Series & Roots-of-Unity Filter Lab at $H = 6$):** On the base complex disk, cyan Lobe evaluation roots ($t \zeta_6^j$) and gold Seam roots ($t \eta_6 \zeta_6^j$) filter the power series expansion of both the active rational expression $g(x)$ and the SVH analytic hypergeometric factor $G(t) = {}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\enspace 1, 1;\enspace t\right)$. Tall glowing violet stems mark the **exact surviving exponents $n \equiv 6 \pmod{12}$** ($n = 6, 18, 30, \dots$), green stems mark $L = S$ agreements ($n = 0, 12, \dots$), and the twin right-hand pillars gauge the quantum optical entanglement witness $W_6(L) = +8.00$ vs. $W_6(S) = -8.00$ against the Hillery–Zubairy separability bound $\lvert W \rvert \le 1$.
 
 ### Leading Directly Into Chapter 3: *"How to Build Hypergeometric Series for Every Rational Expression"*
 
@@ -127,7 +127,7 @@ The right-hand **Hypergeometric** tab exposes the exact algebraic bridge connect
 1. **Degree-1 Rational Functions as Exact ${}_1F_0$ and ${}_2F_1$ Series:** Inside its disk of convergence $\lvert x \rvert \lt \lvert p \rvert$, every reduced rational map $g(x) = A + \frac{K}{x - p}$ expands with zero approximation error as:
 
 $$
-g(x) = g(0) + g'(0)\,x \cdot {}_1F_0\left(1;\; -;\; \frac{x}{p}\right) = g(0) + g'(0)\,x \cdot {}_2F_1\left(1, 1;\; 1;\; \frac{x}{p}\right) = \sum_{n=0}^{\infty} b_n x^n,
+g(x) = g(0) + g'(0)\thinspace x \cdot {}_1F_0\left(1;\enspace -;\enspace \frac{x}{p}\right) = g(0) + g'(0)\thinspace x \cdot {}_2F_1\left(1, 1;\enspace 1;\enspace \frac{x}{p}\right) = \sum_{n=0}^{\infty} b_n x^n,
 $$
 
 with $b_0 = g(0)$ and $b_n = -K / p^{n+1}$ for every $n \ge 1$.
@@ -135,16 +135,16 @@ with $b_0 = g(0)$ and $b_n = -K / p^{n+1}$ for every $n \ge 1$.
 2. **Higher-Degree Partial Fractions & Generalized Poles:** Any higher-degree rational function $P(x)/Q(x)$ decomposes into a polynomial plus pole terms $\frac{K_j}{(x - p_j)^{m_j}}$, and every pole of multiplicity $m$ is itself an exact hypergeometric series via rising Pochhammer symbols $(m)_n = m(m+1)\cdots(m+n-1)$:
 
 $$
-\frac{1}{(1 - x/p)^m} = \sum_{n=0}^{\infty} \frac{(m)_n}{n!}\left(\frac{x}{p}\right)^n = {}_1F_0\left(m;\; -;\; \frac{x}{p}\right) = {}_2F_1\left(m, 1;\; 1;\; \frac{x}{p}\right).
+\frac{1}{(1 - x/p)^m} = \sum_{n=0}^{\infty} \frac{(m)_n}{n!}\left(\frac{x}{p}\right)^n = {}_1F_0\left(m;\enspace -;\enspace \frac{x}{p}\right) = {}_2F_1\left(m, 1;\enspace 1;\enspace \frac{x}{p}\right).
 $$
 
 3. **$H$-Harmonic Clock Filtering Into Lacunary Hypergeometric Series:** Averaging any series $F(t) = \sum b_n t^n$ across the $H$ Lobe directions vs. $H$ Seam directions and taking half the difference extracts strictly the arithmetic progression $n \equiv H \pmod{2H}$:
 
 $$
-\frac{L_g^{(H)}(x) - S_g^{(H)}(x)}{2} = -\frac{K}{p}\left(\frac{x}{p}\right)^H {}_1F_0\left(1;\; -;\; \left(\frac{x}{p}\right)^{2H}\right).
+\frac{L_g^{(H)}(x) - S_g^{(H)}(x)}{2} = -\frac{K}{p}\left(\frac{x}{p}\right)^H {}_1F_0\left(1;\enspace -;\enspace \left(\frac{x}{p}\right)^{2H}\right).
 $$
 
-Evaluating the SVH analytic factor $G(t) = {}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\; 1, 1;\; t\right)$ at $t = 1/2$ and $H = 6$ reproduces all 9 digits of *Perplexity Side Quests III* Table 2 live in the studio (`L = 1.012807206`, `S = 0.987582755`, `Δ = 0.012612225`) — setting the stage for Chapter 3's systematic recipe for constructing hypergeometric representations of arbitrary rational expressions.
+Evaluating the SVH analytic factor $G(t) = {}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\enspace 1, 1;\enspace t\right)$ at $t = 1/2$ and $H = 6$ reproduces all 9 digits of *Perplexity Side Quests III* Table 2 live in the studio (`L = 1.012807206`, `S = 0.987582755`, `Δ = 0.012612225`) — setting the stage for Chapter 3's systematic recipe for constructing hypergeometric representations of arbitrary rational expressions.
 
 ---
 
