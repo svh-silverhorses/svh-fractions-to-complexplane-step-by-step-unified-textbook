@@ -73,7 +73,7 @@ $$
 N_{\text{red}}(B) = \frac{8}{\zeta(4)} B^4 + O(B^3) = \frac{720}{\pi^4} B^4 + O(B^3) \approx 7.3915068\thinspace B^4 + O(B^3).
 $$
 
-> **Contrast With Basic Fractions:** Ordinary 2-integer fractions $a/b$ have a primitive survival rate of only $1/\zeta(2) = 6/\pi^2 \approx 60.79\%$. Four independent integers are far less likely to be hit simultaneously by the same prime, so $92.39\%$ survive.
+> **Contrast With Basic Fractions:** Ordinary 2-integer fractions $a/b$ have a primitive survival rate of only $1/\zeta(2) = 6/\pi^2 \approx 0.6079$ (`60.79%`). Four independent integers are far less likely to be hit simultaneously by the same prime, so `92.39%` survive.
 
 ### 2.3 Theorem 2.4 — Fifth-Power Hole Augmentation & $\zeta(3)$ Integer-Pole Defect
 
@@ -114,8 +114,8 @@ Moreover, the relative error $`(\widehat{N}_{\text{red}}(B) - N_{\text{red}}(B))
 $$
 V\bigl(\lfloor B/2 \rfloor\bigr) - \frac{1}{16} V(B) =
 \begin{cases}
-+\frac{1}{2} B^3 + \frac{3}{8} B^2 & \text{if } B \text{ is even}, \\[6pt]
--\frac{3}{2} B^3 + \frac{3}{8} B^2 & \text{if } B \text{ is odd}.
++\dfrac{1}{2} B^3 + \dfrac{3}{8} B^2 & \text{if } B \text{ is even,} \cr
+-\dfrac{3}{2} B^3 + \dfrac{3}{8} B^2 & \text{if } B \text{ is odd.}
 \end{cases}
 $$
 
@@ -131,11 +131,11 @@ $$
 
 | Rational Map Tier | Coefficient Count | Governing Zeta Value | Exact Survival Density | Geometric Role |
 | :--- | :---: | :---: | :---: | :--- |
-| **Degree 0** ($a/b$, basic fractions) | `2` | $\zeta(2) = \pi^2/6$ | $6/\pi^2 \approx 60.79\%$ | Reduced rational fractions & coprime $(c, d)$ |
-| **Degree 1 Pole Defect** ($c \mid d$) | `3` | $\zeta(3) \approx 1.20206$ | $1/\zeta(3) \approx 83.19\%$ | Integer-pole exclusion $`P_{\text{int}} \sim \frac{8}{\zeta(3)} B^3 \log B`$ & $O(B^3)$ convergence |
-| **Degree 1 Argand Clocks** — $(ax+b)/(cx+d)$ | `4` (+ hole $r$) | $\zeta(4) = \pi^4/90$ | $90/\pi^4 \approx 92.39\%$ | Fourth-power $`\frac{720}{\pi^4} B^4`$ & fifth-power $`\frac{1440}{\pi^4} B^5`$ laws |
-| **Degree 2 Rational Julia Maps** | `6` | $\zeta(6) = \pi^6/945$ | $945/\pi^6 \approx 98.30\%$ | Degree-2 fractal clocks on $\mathrm{Rat}_2(\mathbb{C})$ |
-| **Degree 3 Rational Maps** | `8` | $\zeta(8) = \pi^8/9450$ | $9450/\pi^8 \approx 99.59\%$ | Approaches $1 - 2^{-(2d+2)}$ exponentially as $d \to \infty$ |
+| **Degree 0** ($a/b$, basic fractions) | `2` | $\zeta(2) = \pi^2/6$ | $6/\pi^2 \approx 0.6079$ (`60.79%`) | Reduced rational fractions & coprime $(c, d)$ |
+| **Degree 1 Pole Defect** ($c \mid d$) | `3` | $\zeta(3) \approx 1.20206$ | $1/\zeta(3) \approx 0.8319$ (`83.19%`) | Integer-pole exclusion $`P_{\text{int}} \sim \frac{8}{\zeta(3)} B^3 \log B`$ & $O(B^3)$ convergence |
+| **Degree 1 Argand Clocks** — $(ax+b)/(cx+d)$ | `4` (+ hole $r$) | $\zeta(4) = \pi^4/90$ | $90/\pi^4 \approx 0.9239$ (`92.39%`) | Fourth-power $`\frac{720}{\pi^4} B^4`$ & fifth-power $`\frac{1440}{\pi^4} B^5`$ laws |
+| **Degree 2 Rational Julia Maps** | `6` | $\zeta(6) = \pi^6/945$ | $945/\pi^6 \approx 0.9830$ (`98.30%`) | Degree-2 fractal clocks on $\mathrm{Rat}_2(\mathbb{C})$ |
+| **Degree 3 Rational Maps** | `8` | $\zeta(8) = \pi^8/9450$ | $9450/\pi^8 \approx 0.9959$ (`99.59%`) | Approaches $1 - 2^{-(2d+2)}$ exponentially as $d \to \infty$ |
 
 **Honest Analytic Boundary (Absolute Convergence vs. Critical Strip):** Every main term and unconditional error bound proved here evaluates $\zeta(s)$ strictly inside its half-plane of absolute convergence $\mathrm{Re}(s) \gt 1$, requiring zero unproven hypotheses. By contrast, pushing secondary Möbius-sum oscillations $M(X) = \sum_{k \le X} \mu(k)$ to square-root cancellation $O(X^{1/2 + \varepsilon})$ inside $0 \lt \mathrm{Re}(s) \lt 1$ is classically equivalent to the **Riemann Hypothesis**, which remains open.
 

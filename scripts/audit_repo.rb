@@ -169,9 +169,9 @@ def audit_markdown(path)
         caret_stars += 1
         details << "L#{ln}: raw ^* inside math (use ^{\\ast})"
       end
-      if m.match?(/\\[!,;:\{\}]/)
+      if m.match?(/\\[!,;:%\{\}]/) || m.include?("\\\\[")
         cm_escape_bug += 1
-        details << "L#{ln}: CommonMark-stripped escape (\\!, \\,, \\;, \\:, \\{, \\}) in math"
+        details << "L#{ln}: CommonMark-stripped escape (\\!, \\,, \\;, \\:, \\%, \\{, \\}, \\\\[) in math"
       end
       unbalanced_braces += 1 if m.count("{") != m.count("}")
       m_no_text = m.gsub(/\\text\{[^}]*\}/, "").gsub(/\\mathrm\{[^}]*\}/, "")

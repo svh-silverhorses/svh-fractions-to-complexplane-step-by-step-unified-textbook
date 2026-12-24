@@ -346,12 +346,12 @@ fig1_body = <<~BODY
   <line x1="#{fmt(bx0)}" y1="#{fmt(by0)}" x2="#{fmt(bx0)}" y2="#{fmt(by1)}" stroke="#0F172A" stroke-width="2.0"/>
   #{bars_b}
   <text x="836" y="484" text-anchor="middle" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">Box Ceiling B (Every Odd B ≥ 5 Negative · Every Even B Positive)</text>
-  <rect x="730" y="166" width="356" height="74" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
-  <rect x="744" y="178" width="12" height="12" rx="3" fill="#EA580C"/>
-  <text x="764" y="188" fill="#7C2D12" font-family="#{FONT_SANS}" font-size="10.4" font-weight="800">Even B: k = 2 floor exact → +0.5·B#{sup('3')} over-subtraction</text>
-  <rect x="744" y="198" width="12" height="12" rx="3" fill="#059669"/>
-  <text x="764" y="208" fill="#064E3B" font-family="#{FONT_SANS}" font-size="10.4" font-weight="800">Odd B: ⌊B/2⌋ = (B−1)/2 → −1.5·B#{sup('3')} under-subtraction</text>
-  <text x="744" y="229" fill="#334155" font-family="#{FONT_MONO}" font-size="9.6" font-weight="700">Envelope O(B#{sup('−1')}): +4.48% (B=3) → +0.076% (B=100)</text>
+  <rect x="752" y="156" width="336" height="72" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="764" y="168" width="11" height="11" rx="3" fill="#EA580C"/>
+  <text x="782" y="177" fill="#7C2D12" font-family="#{FONT_SANS}" font-size="9.8" font-weight="800">Even B: k = 2 floor exact → +0.5·B#{sup('3')} over-subtraction</text>
+  <rect x="764" y="187" width="11" height="11" rx="3" fill="#059669"/>
+  <text x="782" y="196" fill="#064E3B" font-family="#{FONT_SANS}" font-size="9.8" font-weight="800">Odd B: ⌊B/2⌋ = (B−1)/2 → −1.5·B#{sup('3')} under-subtraction</text>
+  <text x="764" y="216" fill="#334155" font-family="#{FONT_MONO}" font-size="9.2" font-weight="700">Envelope O(B#{sup('−1')}): +4.48% (B=3) → +0.076% (B=100)</text>
 
   <!-- Bottom Theorem Banner -->
   <rect x="20" y="532" width="1080" height="72" rx="11" fill="#0F172A" filter="url(#cardShadow)"/>
