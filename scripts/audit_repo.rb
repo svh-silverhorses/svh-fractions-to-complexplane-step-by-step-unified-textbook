@@ -34,7 +34,7 @@ def audit_markdown(path)
   cleaned = text.gsub(/!\[[^\]]*\]\([^)]+\)/, "")
                 .gsub(/<!--.*?-->/m, "")
                 .gsub(/\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/, "")
-                .gsub(/\b[a-zA-Z0-9]+!/, "")
+                .gsub(/(?:\b[a-zA-Z0-9]+|\))!/, "")
   bangs = cleaned.scan(/!/).length
 
   # 2. Forbidden notation & disallowed GitHub MathJax macros
@@ -234,7 +234,7 @@ end
 
 puts "=== SVH GITHUB TEXTBOOK AUDIT (GITHUB MATHJAX + REXML + TABLES) ==="
 md_files = Dir.glob(File.join(ROOT, "**", "*.md")).sort
-svg_files = Dir.glob(File.join(ROOT, "figures", "*.svg")).sort
+svg_files = (Dir.glob(File.join(ROOT, "figures", "*.svg")) + Dir.glob(File.join(ROOT, "research-paper", "figures", "*.svg"))).sort
 
 issues = 0
 md_files.each { |f| issues += audit_markdown(f) }

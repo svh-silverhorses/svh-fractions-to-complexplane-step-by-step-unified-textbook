@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 622" width="1120" height="622" role="img" aria-label="Euler zeta(4) fifth-power scaling and 2-adic parity oscillation across B=1 to 100">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.11"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="622" rx="14" fill="#F8FAFC"/>
+  <rect x="2" y="2" width="1116" height="618" rx="13" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="16" y="16" width="1088" height="84" rx="11" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="16" y="95" width="1088" height="5" rx="2.5" fill="url(#accentStripe)"/>
+<text x="36" y="49" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800">Figure 1. Euler's ζ(4) Fifth-Power Scaling (B = 1…100) &amp; 2-Adic Parity Oscillation</text>
+<text x="36" y="75" fill="#CBD5E1" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="500">Exact Möbius-inverted integer counts cross-checked against brute force (B = 1…8, 0 discrepancies) up to 149,165,935,120 clocks at B = 100</text>
+
+<!-- Panel A -->
+<rect x="20" y="114" width="522" height="404" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0" filter="url(#cardShadow)"/>
+<rect x="20" y="114" width="522" height="32" rx="10" fill="#0369A1"/>
+<text x="36" y="135" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">A. Exact Counts vs. Asymptotic Laws (Log–Log Scale, B = 1 to 100)</text>
+<line x1="82.00" y1="160.00" x2="82.00" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="82.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">1</text>
+<line x1="185.54" y1="160.00" x2="185.54" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="185.54" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">3</text>
+<line x1="233.68" y1="160.00" x2="233.68" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="233.68" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">5</text>
+<line x1="299.00" y1="160.00" x2="299.00" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="299.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">10</text>
+<line x1="364.32" y1="160.00" x2="364.32" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="364.32" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">20</text>
+<line x1="450.68" y1="160.00" x2="450.68" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="450.68" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">50</text>
+<line x1="516.00" y1="160.00" x2="516.00" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="516.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">100</text>
+<line x1="82.00" y1="433.57" x2="516.00" y2="433.57" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="74.00" y="437.57" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">10<tspan baseline-shift="super" font-size="72%">1</tspan></text>
+<line x1="82.00" y1="383.83" x2="516.00" y2="383.83" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="74.00" y="387.83" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">10<tspan baseline-shift="super" font-size="72%">3</tspan></text>
+<line x1="82.00" y1="334.09" x2="516.00" y2="334.09" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="74.00" y="338.09" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">10<tspan baseline-shift="super" font-size="72%">5</tspan></text>
+<line x1="82.00" y1="284.35" x2="516.00" y2="284.35" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="74.00" y="288.35" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">10<tspan baseline-shift="super" font-size="72%">7</tspan></text>
+<line x1="82.00" y1="234.61" x2="516.00" y2="234.61" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="74.00" y="238.61" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">10<tspan baseline-shift="super" font-size="72%">9</tspan></text>
+<line x1="82.00" y1="184.87" x2="516.00" y2="184.87" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="74.00" y="188.87" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">10<tspan baseline-shift="super" font-size="72%">11</tspan></text>
+
+<line x1="82.00" y1="160.00" x2="82.00" y2="446.00" stroke="#0F172A" stroke-width="2.0"/>
+<line x1="82.00" y1="446.00" x2="516.00" y2="446.00" stroke="#0F172A" stroke-width="2.0"/>
+<polyline points="82.00,429.34 87.42,426.23 92.85,423.13 98.28,420.02 103.70,416.91 109.12,413.80 114.55,410.69 119.98,407.58 125.40,404.47 130.82,401.37 136.25,398.26 141.68,395.15 147.10,392.04 152.52,388.93 157.95,385.82 163.38,382.71 168.80,379.60 174.22,376.50 179.65,373.39 185.08,370.28 190.50,367.17 195.92,364.06 201.35,360.95 206.78,357.84 212.20,354.73 217.62,351.63 223.05,348.52 228.48,345.41 233.90,342.30 239.32,339.19 244.75,336.08 250.18,332.97 255.60,329.87 261.02,326.76 266.45,323.65 271.88,320.54 277.30,317.43 282.72,314.32 288.15,311.21 293.58,308.10 299.00,305.00 304.42,301.89 309.85,298.78 315.28,295.67 320.70,292.56 326.12,289.45 331.55,286.34 336.98,283.23 342.40,280.13 347.82,277.02 353.25,273.91 358.68,270.80 364.10,267.69 369.52,264.58 374.95,261.47 380.38,258.37 385.80,255.26 391.22,252.15 396.65,249.04 402.08,245.93 407.50,242.82 412.92,239.71 418.35,236.60 423.78,233.50 429.20,230.39 434.62,227.28 440.05,224.17 445.48,221.06 450.90,217.95 456.32,214.84 461.75,211.73 467.18,208.63 472.60,205.52 478.02,202.41 483.45,199.30 488.88,196.19 494.30,193.08 499.72,189.97 505.15,186.87 510.58,183.76 516.00,180.65" fill="none" stroke="#059669" stroke-width="2.8" stroke-dasharray="6 4"/>
+<polyline points="82.00,436.83 87.42,434.34 92.85,431.86 98.28,429.37 103.70,426.88 109.12,424.39 114.55,421.91 119.98,419.42 125.40,416.93 130.82,414.45 136.25,411.96 141.68,409.47 147.10,406.99 152.52,404.50 157.95,402.01 163.38,399.53 168.80,397.04 174.22,394.55 179.65,392.06 185.08,389.58 190.50,387.09 195.92,384.60 201.35,382.12 206.78,379.63 212.20,377.14 217.62,374.66 223.05,372.17 228.48,369.68 233.90,367.19 239.32,364.71 244.75,362.22 250.18,359.73 255.60,357.25 261.02,354.76 266.45,352.27 271.88,349.79 277.30,347.30 282.72,344.81 288.15,342.33 293.58,339.84 299.00,337.35 304.42,334.86 309.85,332.38 315.28,329.89 320.70,327.40 326.12,324.92 331.55,322.43 336.98,319.94 342.40,317.46 347.82,314.97 353.25,312.48 358.68,309.99 364.10,307.51 369.52,305.02 374.95,302.53 380.38,300.05 385.80,297.56 391.22,295.07 396.65,292.59 402.08,290.10 407.50,287.61 412.92,285.13 418.35,282.64 423.78,280.15 429.20,277.66 434.62,275.18 440.05,272.69 445.48,270.20 450.90,267.72 456.32,265.23 461.75,262.74 467.18,260.26 472.60,257.77 478.02,255.28 483.45,252.79 488.88,250.31 494.30,247.82 499.72,245.33 505.15,242.85 510.58,240.36 516.00,237.87" fill="none" stroke="#0284C7" stroke-width="2.8" stroke-dasharray="6 4"/>
+<circle cx="82.00" cy="431.60" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="147.32" cy="391.06" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="185.54" cy="368.15" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="212.65" cy="353.25" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="233.68" cy="340.74" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="250.86" cy="331.64" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="265.39" cy="322.93" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="277.97" cy="316.12" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="289.07" cy="309.64" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="299.00" cy="304.26" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="316.18" cy="294.54" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="337.21" cy="282.42" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="364.32" cy="267.11" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="385.35" cy="255.05" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="402.54" cy="245.38" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="450.68" cy="217.88" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+  <circle cx="516.00" cy="180.55" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.6"/>
+<circle cx="82.00" cy="431.60" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="147.32" cy="403.89" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="185.54" cy="386.51" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="212.65" cy="375.06" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="233.68" cy="365.20" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="250.86" cy="358.15" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="265.39" cy="351.19" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="277.97" cy="345.86" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="289.07" cy="340.70" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="299.00" cy="336.48" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="316.18" cy="328.76" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="337.21" cy="319.08" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="364.32" cy="306.91" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="385.35" cy="297.27" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="402.54" cy="289.58" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="450.68" cy="267.61" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+  <circle cx="516.00" cy="237.77" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.6"/>
+<text x="299" y="484" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">Integer Coefficient &amp; Hole Ceiling B (Log Scale)</text>
+<rect x="92" y="168" width="248" height="72" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<circle cx="108" cy="186" r="4.5" fill="#059669" stroke="#064E3B" stroke-width="1.5"/>
+<text x="120" y="190" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="800">N<tspan baseline-shift="sub" font-size="72%">clocks</tspan>(B,B) ~ (1440/π<tspan baseline-shift="super" font-size="72%">4</tspan>)·B<tspan baseline-shift="super" font-size="72%">5</tspan></text>
+<circle cx="108" cy="208" r="4.0" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.5"/>
+<text x="120" y="212" fill="#0C4A6E" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="800">N<tspan baseline-shift="sub" font-size="72%">red</tspan>(B) ~ (720/π<tspan baseline-shift="super" font-size="72%">4</tspan>)·B<tspan baseline-shift="super" font-size="72%">4</tspan></text>
+<text x="104" y="231" fill="#475569" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700">B = 100 exact: 149.17B clocks (−0.90%)</text>
+<text x="506" y="499" text-anchor="end" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="800">B = 3 exact: 4,268 clocks ≈ 4,444 atlas</text>
+
+<!-- Panel B -->
+<rect x="558" y="114" width="542" height="404" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0" filter="url(#cardShadow)"/>
+<rect x="558" y="114" width="542" height="32" rx="10" fill="#0F172A"/>
+<text x="574" y="135" fill="#FDE68A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">B. 2-Adic Parity Oscillation in Relative Error: (V(B)/ζ(4) − N<tspan baseline-shift="sub" font-size="72%">red</tspan>) / N<tspan baseline-shift="sub" font-size="72%">red</tspan></text>
+<line x1="616.00" y1="446.00" x2="1056.00" y2="446.00" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="608.00" y="450.00" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">-2%</text>
+<line x1="616.00" y1="414.22" x2="1056.00" y2="414.22" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="608.00" y="418.22" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">-1%</text>
+<line x1="616.00" y1="382.44" x2="1056.00" y2="382.44" stroke="#0F172A" stroke-width="2.0"/>
+<text x="608.00" y="386.44" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+0%</text>
+<line x1="616.00" y1="318.89" x2="1056.00" y2="318.89" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="608.00" y="322.89" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+2%</text>
+<line x1="616.00" y1="255.33" x2="1056.00" y2="255.33" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="608.00" y="259.33" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+4%</text>
+<line x1="616.00" y1="191.78" x2="1056.00" y2="191.78" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="608.00" y="195.78" text-anchor="end" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+6%</text>
+
+<line x1="616.00" y1="160.00" x2="616.00" y2="446.00" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="621.57" y="240.20" width="18.19" height="142.24" rx="3" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="630.67" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">3</text>
+<text x="630.67" y="234.20" text-anchor="middle" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="800">+4.48%</text>
+<rect x="650.91" y="180.87" width="18.19" height="201.57" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="660.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">4</text>
+<rect x="680.24" y="382.44" width="18.19" height="12.56" rx="3" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="689.33" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">5</text>
+<text x="689.33" y="407.00" text-anchor="middle" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="800">-0.40%</text>
+<rect x="709.57" y="246.11" width="18.19" height="136.33" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="718.67" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">6</text>
+<text x="718.67" y="240.11" text-anchor="middle" fill="#9A3412" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="800">+4.29%</text>
+<rect x="738.91" y="382.44" width="18.19" height="23.40" rx="3" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="748.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">7</text>
+<text x="748.00" y="417.85" text-anchor="middle" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="800">-0.74%</text>
+<rect x="768.24" y="328.90" width="18.19" height="53.54" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="777.33" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">8</text>
+<rect x="797.57" y="382.44" width="18.19" height="11.85" rx="3" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="806.67" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">9</text>
+<rect x="826.91" y="328.21" width="18.19" height="54.23" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="836.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">10</text>
+<text x="836.00" y="322.21" text-anchor="middle" fill="#9A3412" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="800">+1.71%</text>
+<rect x="856.24" y="333.53" width="18.19" height="48.91" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="865.33" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">12</text>
+<rect x="885.57" y="382.44" width="18.19" height="12.10" rx="3" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="894.67" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">15</text>
+<rect x="914.91" y="371.55" width="18.19" height="10.89" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="924.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">20</text>
+<text x="924.00" y="365.55" text-anchor="middle" fill="#9A3412" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="800">+0.34%</text>
+<rect x="944.24" y="382.44" width="18.19" height="19.59" rx="3" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="953.33" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">25</text>
+<rect x="973.57" y="366.93" width="18.19" height="15.52" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="982.67" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">30</text>
+<rect x="1002.91" y="380.27" width="18.19" height="2.17" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="1012.00" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">50</text>
+<rect x="1032.24" y="380.04" width="18.19" height="2.40" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>
+<text x="1041.33" y="464.00" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">100</text>
+<text x="1041.33" y="374.04" text-anchor="middle" fill="#9A3412" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="800">+0.076%</text>
+
+<text x="836" y="484" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">Box Ceiling B (Every Odd B ≥ 5 Negative · Every Even B Positive)</text>
+<rect x="730" y="166" width="356" height="74" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<rect x="744" y="178" width="12" height="12" rx="3" fill="#EA580C"/>
+<text x="764" y="188" fill="#7C2D12" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" font-weight="800">Even B: k = 2 floor exact → +0.5·B<tspan baseline-shift="super" font-size="72%">3</tspan> over-subtraction</text>
+<rect x="744" y="198" width="12" height="12" rx="3" fill="#059669"/>
+<text x="764" y="208" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.4" font-weight="800">Odd B: ⌊B/2⌋ = (B−1)/2 → −1.5·B<tspan baseline-shift="super" font-size="72%">3</tspan> under-subtraction</text>
+<text x="744" y="229" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">Envelope O(B<tspan baseline-shift="super" font-size="72%">−1</tspan>): +4.48% (B=3) → +0.076% (B=100)</text>
+
+<!-- Bottom Theorem Banner -->
+<rect x="20" y="532" width="1080" height="72" rx="11" fill="#0F172A" filter="url(#cardShadow)"/>
+<text x="40" y="558" fill="#6EE7B7" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">Exact Analytic &amp; Computational Verification Summary (Zero External Dependencies)</text>
+<text x="40" y="582" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.4" font-weight="700">V(B) = 2B<tspan baseline-shift="super" font-size="72%">2</tspan>(2B+1)<tspan baseline-shift="super" font-size="72%">2</tspan> · P(gcd=1) = 1/ζ(4) = 90/π<tspan baseline-shift="super" font-size="72%">4</tspan> ≈ 0.9239384 · IntPole Defect ~ (8/ζ(3))·B<tspan baseline-shift="super" font-size="72%">3</tspan>·ln(B) · Verified B = 1…100</text>
+
+</svg>

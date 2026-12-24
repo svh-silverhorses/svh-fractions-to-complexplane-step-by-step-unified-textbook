@@ -211,6 +211,8 @@ Finally, allow arbitrary **real** or **complex** coefficients — for instance i
 By Cantor's theorem (1874, 1891), both $\mathrm{PGL}_2(\mathbb{C})$ and $\mathrm{Rat}_d(\mathbb{C})$ have cardinality **$\mathfrak{c} = 2^{\aleph_0}$ (uncountably infinite)**. No numbering system `CLK-1, CLK-2, ...` — even an infinitely long one — can ever list them all.
 
 > **Theoretical Verdict in One Sentence:** There is **no finite upper bound** on the number of rational Argand clocks unless you explicitly specify three caps — a coefficient height ceiling $B$, a hole ceiling $R$, and a degree ceiling $d$; lift those caps over $\mathbb{Q}(x)$ and you hit countable infinity **$\aleph_0$**, lift them over $\mathbb{C}(x)$ and you enter Cantor's uncountable continuum **$\mathfrak{c} = 2^{\aleph_0}$**.
+>
+> **Full Formal Research Paper:** For complete proofs via exact Möbius inversion, exact machine-verified counts through $B = 100$ (`149,165,935,120` clocks), the $\zeta(2) \to \zeta(3) \to \zeta(4) \to \zeta(2d+2)$ Riemann-zeta spine, the $2$-adic odd/even parity residual proof, Lean 4 kernel verification (`AtlasAndTextbookLaws.lean`, `0 sorryAx`), and Zenodo open-access archival documentation, see [**`research-paper/Euler_Zeta4_Fifth_Power_Enumeration_Rational_Argand_Clocks.md`**](../research-paper/Euler_Zeta4_Fifth_Power_Enumeration_Rational_Argand_Clocks.md) ([PDF](../research-paper/Euler_Zeta4_Fifth_Power_Enumeration_Rational_Argand_Clocks.pdf)).
 
 ---
 

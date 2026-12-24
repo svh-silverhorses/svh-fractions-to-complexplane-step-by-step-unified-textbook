@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" width="1120" height="624" role="img" aria-label="Four-rung cardinality ladder with Lean 4 kernel verification and Zenodo open-access DOI stack">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.11"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="624" rx="14" fill="#F8FAFC"/>
+  <rect x="2" y="2" width="1116" height="620" rx="13" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="16" y="16" width="1088" height="84" rx="11" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="16" y="95" width="1088" height="5" rx="2.5" fill="url(#accentStripe)"/>
+<text x="36" y="49" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800">Figure 2. Four-Rung Cardinality Ladder, Lean 4 Formalization &amp; Zenodo Open-Access Stack</text>
+<text x="36" y="75" fill="#CBD5E1" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="500">Bridging finite calibrated Argand dials to ℵ<tspan baseline-shift="sub" font-size="72%">0</tspan> (Lean 4 verified) and 𝔠 = 2<tspan baseline-shift="super" font-size="72%">ℵ₀</tspan> with open-access Zenodo DOIs &amp; DigiCert RFC 3161</text>
+<rect x="20" y="114" width="1080" height="86" rx="11" fill="#F0F9FF" stroke="#0C4A6E" stroke-width="2.1" filter="url(#cardShadow)"/>
+<rect x="20" y="114" width="12" height="86" rx="4" fill="#0284C7"/>
+<text x="46" y="139" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">RUNG 1 · FIXED DIAL FACE</text>
+<text x="46" y="163" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Finite Rim (72 ticks on 12:60) · Infinite Fiber per Spoke</text>
+<text x="46" y="185" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">Scaling (K, p) → (mK, mp) locks g(0) = A − K/p while varying slope g′(0) = −K/(mp<tspan baseline-shift="super" font-size="72%">2</tspan>); sliding holes r ∈ ℤ\{0, p} stay on the same spoke.</text>
+<rect x="20" y="212" width="1080" height="86" rx="11" fill="#ECFDF5" stroke="#064E3B" stroke-width="2.1" filter="url(#cardShadow)"/>
+<rect x="20" y="212" width="12" height="86" rx="4" fill="#059669"/>
+<text x="46" y="237" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">RUNG 2 · BOUNDED INTEGER BOX [−B, B]</text>
+<text x="46" y="261" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Exact Finite Maximum via Euler's ζ(4) = π<tspan baseline-shift="super" font-size="72%">4</tspan> / 90 Fifth-Power Law</text>
+<text x="46" y="283" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">N<tspan baseline-shift="sub" font-size="72%">red</tspan>(B) = (720/π<tspan baseline-shift="super" font-size="72%">4</tspan>)·B<tspan baseline-shift="super" font-size="72%">4</tspan> + O(B<tspan baseline-shift="super" font-size="72%">3</tspan>) · N<tspan baseline-shift="sub" font-size="72%">clocks</tspan>(B, B) = (1440/π<tspan baseline-shift="super" font-size="72%">4</tspan>)·B<tspan baseline-shift="super" font-size="72%">5</tspan> + O(B<tspan baseline-shift="super" font-size="72%">4</tspan>) · Exact B = 100: 149,165,935,120 clocks.</text>
+<rect x="20" y="310" width="1080" height="86" rx="11" fill="#FAF5FF" stroke="#4C1D95" stroke-width="2.1" filter="url(#cardShadow)"/>
+<rect x="20" y="310" width="12" height="86" rx="4" fill="#7C3AED"/>
+<text x="46" y="335" fill="#4C1D95" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">RUNG 3 · ALL RATIONAL CLOCKS OVER ℚ(x)</text>
+<text x="46" y="359" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Countably Infinite Cardinality ℵ<tspan baseline-shift="sub" font-size="72%">0</tspan> — KERNEL-VERIFIED IN LEAN 4</text>
+<text x="46" y="381" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">AtlasAndTextbookLaws.lean proves 2B<tspan baseline-shift="super" font-size="72%">2</tspan>(2B+1)<tspan baseline-shift="super" font-size="72%">2</tspan> box law &amp; Countable (Polynomial ℚ × Polynomial ℚ) with 0 sorryAx (#print axioms logged).</text>
+<rect x="20" y="408" width="1080" height="86" rx="11" fill="#FFF7ED" stroke="#7C2D12" stroke-width="2.1" filter="url(#cardShadow)"/>
+<rect x="20" y="408" width="12" height="86" rx="4" fill="#C2410C"/>
+<text x="46" y="433" fill="#7C2D12" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">RUNG 4 · REAL &amp; COMPLEX FRACTAL SPACE ℂ(x)</text>
+<text x="46" y="457" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Uncountable Continuum 𝔠 = 2<tspan baseline-shift="super" font-size="72%">ℵ₀</tspan> — Lie Group PGL<tspan baseline-shift="sub" font-size="72%">2</tspan>(ℂ) &amp; Rat<tspan baseline-shift="sub" font-size="72%">d</tspan>(ℂ)</text>
+<text x="46" y="479" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">Degree 1 forms 3-complex-dim PGL<tspan baseline-shift="sub" font-size="72%">2</tspan>(ℂ); degree d ≥ 2 forms (2d+1)-complex-dim Rat<tspan baseline-shift="sub" font-size="72%">d</tspan>(ℂ) where Möbius circles shatter into Julia fractals.</text>
+
+
+<!-- Verification & Archival Architecture Row -->
+<rect x="20" y="512" width="530" height="96" rx="11" fill="#0F172A" filter="url(#cardShadow)"/>
+<text x="38" y="537" fill="#6EE7B7" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Lean 4 + Mathlib4 Kernel Verification (v4.37.0-rc2)</text>
+<text x="38" y="559" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6">A1: 67 Beal/NT + A2: 8 Atlas/Textbook = 75 Lean 4 (0 sorryAx)</text>
+<text x="38" y="578" fill="#E2E8F0" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6">+ B: 19 Exact-ℚ PWZ/DLMF = 94/94 (100% Machine-Verified)</text>
+<text x="38" y="596" fill="#93C5FD" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2">#print axioms: [propext, Classical.choice, Quot.sound] only</text>
+
+<rect x="570" y="512" width="530" height="96" rx="11" fill="#0F172A" filter="url(#cardShadow)"/>
+<text x="588" y="537" fill="#FDE68A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Zenodo Open-Access General-Purpose Repository &amp; DigiCert TSA</text>
+<text x="588" y="559" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.4">Textbook: 10.5281/zenodo.25586302 · Atlas: .25586298</text>
+<text x="588" y="578" fill="#E2E8F0" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.4">Synthesis: 10.5281/zenodo.25588205 · Foundations: .25140123</text>
+<text x="588" y="596" fill="#6EE7B7" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2">CERN/OpenAIRE Open-Access DOIs (non-peer-reviewed) + RFC 3161</text>
+
+</svg>
