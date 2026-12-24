@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "SVH Unified Textbook: From Basic Fractions to Calibrated Argand Clocks on Phi (With 4,444-Clock Critical-Fractile Atlas)"
+message: "If you use the rational-to-Argand-clock textbook, 4,444 verified rational expressions dataset, or sequence-pattern study guide in this repository, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Pyles
+    given-names: Jonathan
+    affiliation: "Independent Researcher, SVH — Silver Horses"
+version: "2026.12.23"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
+url: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
+abstract: >-
+  Step-by-step GitHub-native mathematics textbook and machine-verified catalog mapping
+  4,444 distinct single-variable rational expressions (11 classifications x 404 entries)
+  onto calibrated dual-scale Argand clocks on the extended complex plane Phi, complete
+  with Bezel-Barrier Tangents, Newsvendor critical fractiles, 24 custom vector SVG
+  figures, an RFC 4180 4,444-row CSV dataset, and a theoretical pattern and cardinality
+  study guide.
+keywords:
+  - Rational Functions
+  - Argand Circle
+  - Mobius Transformations
+  - Extended Complex Plane
+  - Newsvendor Critical Fractile
+  - Mathematics Textbook
+  - Vector Diagrams
+  - Bezel-Barrier Tangents
+references:
+  - type: software
+    title: "The SVH Beal Conjecture Program (Foundations Edition)"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25140123"
+    year: 2026

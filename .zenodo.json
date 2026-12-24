@@ -1,0 +1,33 @@
+{
+  "title": "SVH Unified Textbook: From Basic Fractions to Calibrated Argand Clocks on Phi (4,444-Clock Atlas & Study Guide)",
+  "description": "Step-by-step mathematics textbook and verified 4,444-clock rational-expression catalog (11 classifications x 404 entries) mapping single-variable rational functions onto calibrated dual-scale Argand clocks on the extended complex plane Phi = C U {infinity}, featuring origin tangent calculus, Bezel-Barrier Tangents, Newsvendor critical fractiles, 24 vector SVG diagrams, an RFC 4180 CSV dataset, and a sequence-pattern and theoretical-maximum cardinality study guide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "2026.12.23",
+  "publication_date": "2026-12-23",
+  "creators": [
+    {
+      "name": "Pyles, Jonathan",
+      "affiliation": "Independent Researcher, SVH — Silver Horses"
+    }
+  ],
+  "keywords": [
+    "Rational Functions",
+    "Argand Circle",
+    "Extended Complex Plane",
+    "Mobius Transformations",
+    "Newsvendor Model",
+    "Calculus Education",
+    "Complex Analysis",
+    "Open Educational Resource"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25140123",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ],
+  "access_right": "open"
+}
