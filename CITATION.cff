@@ -1,34 +1,54 @@
 cff-version: 1.2.0
-title: "SVH Unified Textbook: From Basic Fractions to Calibrated Argand Clocks on Phi (With 4,444-Clock Critical-Fractile Atlas)"
-message: "If you use the rational-to-Argand-clock textbook, 4,444 verified rational expressions dataset, or sequence-pattern study guide in this repository, please cite it using the metadata below."
+title: "SVH Unified Textbook & Research Paper: Rational Argand Clocks on Phi, Euler's Zeta(4) Fifth-Power Enumeration, and the 4,444-Clock Atlas"
+message: "If you use the rational-to-Argand-clock textbook, 4,444 verified rational expressions dataset, sequence-pattern study guide, or Euler zeta(4) fifth-power enumeration research paper in this repository, please cite it using the metadata below."
 type: software
 authors:
   - family-names: Pyles
     given-names: Jonathan
     affiliation: "Independent Researcher, SVH — Silver Horses"
-version: "2026.12.23"
+version: "2026.12.23.1"
 doi: "10.5281/zenodo.25586302"
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
 url: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
 abstract: >-
-  Step-by-step GitHub-native mathematics textbook and machine-verified catalog mapping
-  4,444 distinct single-variable rational expressions (11 classifications x 404 entries)
-  onto calibrated dual-scale Argand clocks on the extended complex plane Phi, complete
-  with Bezel-Barrier Tangents, Newsvendor critical fractiles, 24 custom vector SVG
-  figures, an RFC 4180 4,444-row CSV dataset, and a theoretical pattern and cardinality
-  study guide.
+  Step-by-step GitHub-native mathematics textbook, machine-verified 4,444-clock
+  critical-fractile atlas (11 classifications x 404 entries), hypergeometric Ch03
+  and 3D harmonic guides, and the companion research paper on the Riemann-zeta spine
+  of rational Argand clocks on Phi: proving Euler's zeta(4) fifth-power enumeration
+  law (verified exactly through B = 100 giving 149,165,935,120 clocks), 2-adic parity
+  residuals at k = 2, and the four-rung transfinite cardinality ladder linked to
+  Lean 4 + Mathlib4 kernel verification (AtlasAndTextbookLaws.lean, 0 sorryAx),
+  with 31 vector SVG figures and exact CSV datasets.
 keywords:
   - Rational Functions
   - Argand Circle
   - Mobius Transformations
   - Extended Complex Plane
+  - Riemann Zeta Function
+  - Euler Zeta(4)
+  - Mobius Inversion
   - Newsvendor Critical Fractile
+  - Lean 4
   - Mathematics Textbook
   - Vector Diagrams
   - Bezel-Barrier Tangents
 references:
+  - type: software
+    title: "SVH Beal Conjecture Program: Unified Hypergeometric & Mathlib4 Synthesis (v2026.12.23.1)"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25588205"
+    year: 2026
+  - type: software
+    title: "SVH Comparative Theorem Benchmark Atlas"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25586298"
+    year: 2026
   - type: software
     title: "The SVH Beal Conjecture Program (Foundations Edition)"
     authors:

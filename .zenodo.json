@@ -1,9 +1,9 @@
 {
-  "title": "SVH Unified Textbook: From Basic Fractions to Calibrated Argand Clocks on Phi (4,444-Clock Atlas & Study Guide)",
-  "description": "Step-by-step mathematics textbook and verified 4,444-clock rational-expression catalog (11 classifications x 404 entries) mapping single-variable rational functions onto calibrated dual-scale Argand clocks on the extended complex plane Phi = C U {infinity}, featuring origin tangent calculus, Bezel-Barrier Tangents, Newsvendor critical fractiles, 24 vector SVG diagrams, an RFC 4180 CSV dataset, and a sequence-pattern and theoretical-maximum cardinality study guide.",
+  "title": "SVH Unified Textbook & Research Paper: Rational Argand Clocks on Phi, Euler's Zeta(4) Fifth-Power Enumeration, and the 4,444-Clock Atlas",
+  "description": "Step-by-step mathematics textbook, verified 4,444-clock rational-expression catalog (11 classifications x 404 entries), hypergeometric Ch03 & 3D animation guides, and the companion research paper 'The Riemann-Zeta Spine of Rational Argand Clocks on Phi: Euler's zeta(4) Fifth-Power Enumeration, 2-Adic Parity Residuals, and the Transfinite Cardinality Ladder' (PDF, amsart LaTeX, GitHub Markdown, exact Mobius-inversion verifier through B = 100 giving 149,165,935,120 clocks, 17-row CSV, and 31 vector SVG figures), linked to Lean 4 + Mathlib4 kernel verification (AtlasAndTextbookLaws.lean, 0 sorryAx) in the companion SVH Synthesis archive.",
   "upload_type": "software",
   "license": "MIT",
-  "version": "2026.12.23",
+  "version": "2026.12.23.1",
   "publication_date": "2026-12-23",
   "creators": [
     {
@@ -16,12 +16,28 @@
     "Argand Circle",
     "Extended Complex Plane",
     "Mobius Transformations",
+    "Riemann Zeta Function",
+    "Euler Zeta(4)",
+    "Mobius Inversion",
     "Newsvendor Model",
+    "Lean 4",
     "Calculus Education",
     "Complex Analysis",
     "Open Educational Resource"
   ],
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25588205",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25586298",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
     {
       "identifier": "10.5281/zenodo.25140123",
       "relation": "isSupplementTo",
