@@ -70,7 +70,7 @@ $$
 Because $\sum_{k=1}^{B} k^{-3} \le \zeta(3) \lt \infty$ and $\sum_{k \gt B} k^{-4} = O(B^{-3})$, the leading term and error term close cleanly to
 
 $$
-N_{\text{red}}(B) = \frac{8}{\zeta(4)} B^4 + O(B^3) = \frac{720}{\pi^4} B^4 + O(B^3) \approx 7.3915068\thinspace B^4 + O(B^3).
+N_{\text{red}}(B) = \frac{8}{\zeta(4)} B^4 + O(B^3) = \frac{720}{\pi^4} B^4 + O(B^3) \approx 7.3915072\thinspace B^4 + O(B^3).
 $$
 
 > **Contrast With Basic Fractions:** Ordinary 2-integer fractions $a/b$ have a primitive survival rate of only $1/\zeta(2) = 6/\pi^2 \approx 0.6079$ (`60.79%`). Four independent integers are far less likely to be hit simultaneously by the same prime, so `92.39%` survive.
@@ -94,7 +94,7 @@ which is strictly lower order than $O(B^4)$. Substituting into $2R \cdot N_{\tex
 $$
 N_{\text{clocks}}(B, R) = \frac{1440}{\pi^4} B^4 R + O\bigl(B^3 R + B^3 \log B\bigr),
 \qquad
-N_{\text{clocks}}(B, B) = \frac{1440}{\pi^4} B^5 + O(B^4) \approx 14.7830136\thinspace B^5 + O(B^4).
+N_{\text{clocks}}(B, B) = \frac{1440}{\pi^4} B^5 + O(B^4) \approx 14.7830144\thinspace B^5 + O(B^4).
 $$
 
 ---
