@@ -234,7 +234,7 @@ end
 
 puts "=== SVH GITHUB TEXTBOOK AUDIT (GITHUB MATHJAX + REXML + TABLES) ==="
 md_files = Dir.glob(File.join(ROOT, "**", "*.md")).sort
-svg_files = (Dir.glob(File.join(ROOT, "figures", "*.svg")) + Dir.glob(File.join(ROOT, "research-paper", "figures", "*.svg"))).sort
+svg_files = (Dir.glob(File.join(ROOT, "figures", "*.svg")) + Dir.glob(File.join(ROOT, "Euler_Zeta4_Fifth_Power_Enumeration_Rational_Argand_Clocks", "figures", "*.svg"))).sort
 
 issues = 0
 md_files.each { |f| issues += audit_markdown(f) }
