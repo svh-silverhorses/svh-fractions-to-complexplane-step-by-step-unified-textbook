@@ -1604,7 +1604,7 @@ guide = <<~MD
 
   ## 4. How the 11 Categorizations Organize All 4,444 Clocks
 
-  Every single rational expression in the catalog reduces to canonical form $g(x) = \\frac{ax + b}{cx + d} = A + \\frac{K}{x - z_{\\text{pole}}}$ with $c \\gt 0$, $ad - bc \\neq 0$, and removed factor $(x - r)$. Rather than dumping 4,444 unsorted formulas into one giant list, the atlas sorts them into **11 distinct mathematical classifications** (`404` verified clocks per class, $11 \\times 404 = 4{,}444$):
+  Every one of the 4,444 degree-1-reducible rational expressions in this catalog reduces to canonical form $g(x) = \\frac{ax + b}{cx + d} = A + \\frac{K}{x - z_{\\text{pole}}}$ with $c \\gt 0$, $ad - bc \\neq 0$, and removed factor $(x - r)$ (arbitrary higher-degree multi-pole rational expressions decompose via Euclidean division and partial fractions in Chapter 3, Section 3.4). Rather than dumping 4,444 unsorted formulas into one giant list, the atlas sorts them into **11 distinct mathematical classifications** (`404` verified clocks per class, $11 \\times 404 = 4{,}444$):
 
   ### Master 11-Class Categorization Matrix
 

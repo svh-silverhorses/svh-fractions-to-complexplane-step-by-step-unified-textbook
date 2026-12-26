@@ -20,7 +20,7 @@
 | **1** | **3D Harmonic Argand Clock ($1/1 \dots 1/360$)** | Full 360° Master Harmonic Bezel, dual-scale `M : kM` rings, recursive tangential circle packing ($r_H = \frac{\sin(\pi/H)}{1 + \sin(\pi/H)}$), Lobe $L_H$ vs. Seam $S_H$ rays, coprime/prime fraction highlights, floating 3D cosine wave crown $T_H(\theta) = \cos(H\theta)$, twin $H\times$ geared harmonic sub-dials, and orthogonal **Bezel-Barrier Tangents** at 90°. |
 | **2** | **360° Circle of Harmonies Tower** | Vertical cylindrical spectrum stacking all 360 integer harmonics $H = 1 \dots 360$, highlighting all **24 divisors of 360** as exact cyan resonance rings and all **72 prime harmonics $p \le 360$** along a golden prime-fraction helix. |
 | **3** | **Extended Plane $\Phi$ & Möbius / Apollonius** | Two-tier 3D lift of $g(z) = \frac{az + b}{cz + d}$ on $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$, mapping concentric circles $\lvert z \rvert = R$ onto $w$-plane Möbius circles, unrolling $\lvert z \rvert = \lvert p \rvert$ into the exact vertical line $\mathrm{Re}(w) = A - \frac{K}{2p}$, spinning the $-2\theta$ derivative vector along the Isometric Ring $R_{\text{iso}} = \sqrt{\lvert K \rvert}$, and triggering degree-2 rational Julia clouds whenever $\varepsilon \neq 0$. |
-| **4** | **Hypergeometric Series & Roots-of-Unity Filter** | Live bridge into the upcoming Chapter **"How to build hypergeometric series for every rational expression"**: expands $g(x) = g(0) + g'(0)x \cdot {}_1F_0\left(1;\enspace -;\enspace \frac{x}{p}\right)$, applies the $H$-harmonic roots-of-unity filter keeping strictly $n \equiv H \pmod{2H}$, compares against SVH ${}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\enspace 1, 1;\enspace t\right)$, and gauges the quantum optical entanglement witness $W_H = \pm q^{-H/2}$. |
+| **4** | **Hypergeometric Series & Roots-of-Unity Filter** | Live bridge into [**Chapter 3 — How to Build Hypergeometric Series for Every Rational Expression**](../chapters/Ch03_How_to_Build_Hypergeometric_Series_for_Every_Rational_Expression.md): expands degree-1 reduced Möbius maps via $`g(x) = g(0) + g'(0)x \cdot {}_1F_0\left(1;\enspace -;\enspace \frac{x}{p}\right)`$ (collapsing to a single $`{}_1F_0`$ iff $a = 0$ or $b = 0$ per Ch. 3 Theorem 3.1, including Newsvendor $\phi(x)$ and Bose–Einstein/Planck $`\mu(t)`$ ), applies the $H$-harmonic roots-of-unity filter keeping strictly $n \equiv H \pmod{2H}$, compares against the reverse index-ratio motive SVH $`{}_3F_2\left(\tfrac{2}{3}, \tfrac{11}{12}, \tfrac{17}{12};\enspace 1, 1;\enspace t\right)`$, and gauges the quantum optical entanglement witness $W_H = \pm q^{-H/2}$. |
 | **5** | **Split Calibration Deck** | Side-by-side 3D Harmonic Argand Clock paired with the live Cartesian hyperbola, exact tangent lines $T_0(x)$ and $T_{x_0}(x)$, cobweb staircase, Standard Normal bell curve $\Phi_{\text{norm}}$ ($F^{\ast} / z^{\ast}$), and harmonic moment bar chart $M_L(m)$ vs. $M_S(m)$. |
 
 ---
@@ -29,7 +29,7 @@
 
 ### A. Single-Variable Rational Term Sliders & Universal 7-Step Calibration
 
-Sliding integer terms $(a, b, c, d, r)$ constructs the unreduced rational function and its reduced canonical mixed form instantaneously:
+Sliding integer terms $(a, b, c, d, r)$ constructs any degree-1-reducible rational expression (and awakens genuine degree-2 rational Julia dynamics whenever $\varepsilon \neq 0$) together with its reduced canonical mixed form instantaneously:
 
 $$
 R_{\varepsilon}(x) = \frac{(x - r)(ax + b) + \varepsilon}{(x - r)(cx + d)} \enspace\xrightarrow{\enspace\varepsilon = 0\enspace}\enspace g(x) = \frac{ax + b}{cx + d} = A + \frac{K}{x - p},
@@ -52,7 +52,7 @@ $$
 
 ### C. Bridge Into Next Chapter: *How to Build Hypergeometric Series for Every Rational Expression*
 
-Every reduced single-variable rational term admits an exact hypergeometric expansion inside its disk of convergence $\lvert x \rvert \lt \lvert p \rvert$:
+Every reduced degree-1 Möbius rational map $g(x) = (ax + b)/(cx + d)$ admits an exact inner geometric/hypergeometric expansion inside its disk of convergence $\lvert x \rvert \lt \lvert p \rvert$ — collapsing to a single $`{}_1F_0`$ iff $a = 0$ (unshifted) or $b = 0$ ($x$-shifted, including Newsvendor $\phi(x)$ and Bose–Einstein/Planck $`\mu(t)`$ ) and splitting canonically as $`g(0) + g'(0)x\cdot {}_1F_0`$ whenever $a, b \neq 0$ (Chapter 3, Theorem 3.1; arbitrary higher-degree multi-pole rational maps decompose via partial fractions into finite linear combinations of pole blocks in Chapter 3, Section 3.4):
 
 $$
 g(x) = g(0) + g'(0)\thinspace x \cdot {}_1F_0\left(1;\enspace -;\enspace \frac{x}{p}\right) = g(0) + g'(0)\thinspace x \cdot {}_2F_1\left(1, 1;\enspace 1;\enspace \frac{x}{p}\right),

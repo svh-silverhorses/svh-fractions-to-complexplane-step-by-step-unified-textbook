@@ -16,7 +16,7 @@
 
 > **Figure 1 (3D Isometric Overview — `Top +36°`):** The flagship classic rational expression $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ (`CLK-0001`, reduced $g(x) = 1 + \frac{1}{x + 2}$) calibrated live on its `12 : 72` Argand clock ($48$ outer ticks, $7.50^\circ$ step) with the floating 3D harmonic wave crown $T_6(\theta) = \cos(6\theta)$, twin $6\times$ geared harmonic sub-dials, the emerald asymptote spoke ($A = 1$), the hollow removable hole $(3,\enspace 6/5)$, the crimson flagship origin spoke (`3/2 : 9` at $45.0^\circ$), and its orthogonal 90° **Bezel-Barrier Tangent**.
 
-Every complex number inside this observatory is framed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin** on the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$. Rather than viewing static textbook diagrams one fraction at a time, you can slide the algebraic terms of **any single-variable rational expression** and sweep across **all 360 integer harmonics** in real time at 60 FPS, inspecting both the top dial and the conjugate underneath dial through full unclamped 360° spherical rotation.
+Every complex number inside this observatory is framed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin** on the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$. Rather than viewing static textbook diagrams one fraction at a time, you can slide the algebraic terms of **any degree-1-reducible rational expression** (and break factor cancellation with $\varepsilon \neq 0$ to awaken genuine degree-2 Julia maps) and sweep across **all 360 integer harmonics** in real time at 60 FPS, inspecting both the top dial and the conjugate underneath dial through full unclamped 360° spherical rotation.
 
 ### Quick 30-Second Workspace Map
 
@@ -122,17 +122,17 @@ where $A = a/c$, $p = -d/c$, $K = (bc - ad)/c^2$, $g(0) = b/d$, $g'(0) = (ad - b
 
 ### Leading Directly Into Chapter 3: *"How to Build Hypergeometric Series for Every Rational Expression"*
 
-The right-hand **Hypergeometric** tab exposes the exact algebraic bridge connecting every single-variable rational expression in Chapters 1 and 2 directly into generalized hypergeometric series ${}_pF_q$:
+The right-hand **Hypergeometric** tab exposes the exact algebraic bridge connecting every degree-1-reducible rational expression in Chapters 1 and 2 — and arbitrary higher-degree rational functions via partial fractions — into generalized hypergeometric building blocks ${}_pF_q$:
 
-1. **Degree-1 Rational Functions as Exact ${}_1F_0$ and ${}_2F_1$ Series:** Inside its disk of convergence $\lvert x \rvert \lt \lvert p \rvert$, every reduced rational map $g(x) = A + \frac{K}{x - p}$ expands with zero approximation error as:
+1. **Degree-1 Rational Functions & the Theorem 3.1 Single-Term Dichotomy:** Inside its disk of convergence $\lvert x \rvert \lt \lvert p \rvert$, every reduced degree-1 Möbius map $g(x) = \frac{ax + b}{cx + d} = A + \frac{K}{x - p}$ expands with zero approximation error as:
 
 $$
 g(x) = g(0) + g'(0)\thinspace x \cdot {}_1F_0\left(1;\enspace -;\enspace \frac{x}{p}\right) = g(0) + g'(0)\thinspace x \cdot {}_2F_1\left(1, 1;\enspace 1;\enspace \frac{x}{p}\right) = \sum_{n=0}^{\infty} b_n x^n,
 $$
 
-with $b_0 = g(0)$ and $b_n = -K / p^{n+1}$ for every $n \ge 1$.
+with $b_0 = g(0)$ and $b_n = -K / p^{n+1}$ for every $n \ge 1$ — collapsing to a single ${}_1F_0$ series **if and only if** $a = 0$ (unshifted, Class 08) or $b = 0$ ($x$-shifted, Class 02, including Newsvendor $\phi(x) = \frac{x}{x + 1}$ and Bose–Einstein/Planck $\mu(t) = \frac{t}{1 - t}$), and splitting canonically as constant + shifted ${}_1F_0$ whenever $a, b \neq 0$.
 
-2. **Higher-Degree Partial Fractions & Generalized Poles:** Any higher-degree rational function $P(x)/Q(x)$ decomposes into a polynomial plus pole terms $\frac{K_j}{(x - p_j)^{m_j}}$, and every pole of multiplicity $m$ is itself an exact hypergeometric series via rising Pochhammer symbols $(m)_n = m(m+1)\cdots(m+n-1)$:
+2. **Higher-Degree Partial Fractions & Generalized Poles:** Any higher-degree rational function $P(x)/Q(x) \in \mathbb{C}(x)$ decomposes via Euclidean polynomial division and partial fractions into a polynomial plus a finite linear combination of pole terms $`\frac{K_{j,k}}{(x - p_j)^k}`$ inside the nearest-pole disk $`\lvert x \rvert \lt \min_j \lvert p_j \rvert`$ (collapsing into a single $`{}_{d+1}F_d`$ strictly in the repeated single-pole case $P(u)/(1 - u)^m$ with $\deg P \lt m$, $P(0) \neq 0$, and index roots $`\alpha_j \notin \mathbb{Z}_{\le 0}`$ ), where every pole of multiplicity $m$ is itself an exact hypergeometric series via rising Pochhammer symbols $(m)_n = m(m+1)\cdots(m+n-1)$:
 
 $$
 \frac{1}{(1 - x/p)^m} = \sum_{n=0}^{\infty} \frac{(m)_n}{n!}\left(\frac{x}{p}\right)^n = {}_1F_0\left(m;\enspace -;\enspace \frac{x}{p}\right) = {}_2F_1\left(m, 1;\enspace 1;\enspace \frac{x}{p}\right).

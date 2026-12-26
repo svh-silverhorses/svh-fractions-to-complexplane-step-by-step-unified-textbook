@@ -1,6 +1,6 @@
 # Chapter 1 — From Basic Fractions to Calibrated Argand Clocks on $\Phi$
 
-> **Guide Scope:** A complete step-by-step guide for mapping any single-variable rational function $R(x)$ onto its directly proportional Argand circle — with full limits, Calculus 1 derivatives, exact tangent lines, Newsvendor critical fractiles, and complex-plane fractals.
+> **Guide Scope:** A complete step-by-step guide for mapping any degree-1-reducible single-variable rational function $R(x)$ onto its directly proportional Argand circle — with full limits, Calculus 1 derivatives, exact tangent lines, Newsvendor critical fractiles, higher-degree partial-fraction extensions (Section 1.6 and Chapter 3), and complex-plane fractals.
 
 > **Series:** SVH ✧ Silver Horses — ⚜ The Philosophers  
 > **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
@@ -15,13 +15,13 @@
 
 Before touching complex numbers or fractals, every single mechanism in this chapter grows out of **elementary arithmetic fractions** — reducing $\frac{15}{25}$ to $\frac{3}{5}$, rewriting an improper fraction like $\frac{5}{3}$ as $1 + \frac{2}{3}$, and locking two measuring rings in a constant ratio $1 : k$.
 
-In this opening chapter you will learn the **exact step-by-step engineering protocol** for taking **any single-variable rational fraction**, starting with our brand-new flagship worked example
+In this opening chapter you will learn the **exact step-by-step engineering protocol** for taking **any degree-1-reducible single-variable rational fraction**, starting with our brand-new flagship worked example
 
 $$
 Q(x) = \frac{x^2 - 2x - 15}{x^2 - 4x - 5},
 $$
 
-and carrying it all the way from basic fraction rules through quadratic factoring, Euclidean GCD locks, hole and pole limits, first and second derivatives, **explicit tangent lines on both Cartesian graphs and circle boundary borders**, to constructing its own custom-adjusted **12 : 60 Argand clock** (with 72 outer sixth-hour ticks and 60 inner 1:5 units). We then compare that clock directly against the classic **12 : 72 (48-tick)** reference fraction $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ and the **Newsvendor critical fractile** $\phi(x) = \frac{x}{x + 1}$, proving why **every** rational fraction automatically builds directly proportional Argand circles inside the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ — where every complex number is viewed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin**.
+and carrying it all the way from basic fraction rules through quadratic factoring, Euclidean GCD locks, hole and pole limits, first and second derivatives, **explicit tangent lines on both Cartesian graphs and circle boundary borders**, to constructing its own custom-adjusted **12 : 60 Argand clock** (with 72 outer sixth-hour ticks and 60 inner 1:5 units). We then compare that clock directly against the classic **12 : 72 (48-tick)** reference fraction $R(x) = \frac{x^2 - 9}{x^2 - x - 6}$ and the **Newsvendor critical fractile** $\phi(x) = \frac{x}{x + 1}$, proving why **every non-degenerate degree-1 rational fraction** automatically builds directly proportional Argand circles inside the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ (while arbitrary higher-degree rational maps split via partial fractions into finite sums of these pole terms and act locally as infinitesimal conformal circle maps wherever $R'(z_0) \neq 0$) — where every complex number is viewed geometrically as a **fractal vector or the endpoint of a rotation vector anchored at the origin**.
 
 ---
 
@@ -336,7 +336,7 @@ with k = 1 tracing the vertical bisector $\mathrm{Re}(z) = -2$, k = 0.5 giving c
 
 ---
 
-## 1.3 The Universal 7-Step Protocol for Mapping ANY Single-Variable Rational Function onto Its Argand Circle
+## 1.3 The Universal 7-Step Protocol for Mapping Any Degree-1-Reducible Rational Function onto Its Argand Circle
 
 Use the exact checklist below whenever you are handed **any** new single-variable rational fraction $R(x) = \frac{P(x)}{Q(x)}$ that reduces to degree 1:
 
@@ -447,7 +447,7 @@ Notice the **Reciprocal Mirror Symmetry** across the vertical `12/72`–`6/36` d
 
 ---
 
-## 1.6 Why ANY Rational Fraction Generates Directly Proportional Argand Circles on $\Phi$
+## 1.6 Why Every Degree-1 Rational Fraction Generates Directly Proportional Argand Circles on $\Phi$
 
 Take **any** degree-1 rational fraction $f(z) = \frac{az + b}{cz + d}$ ($c \neq 0$, $ad - bc \neq 0$). Division puts it into canonical mixed form:
 
@@ -483,9 +483,9 @@ $$
 \tilde{f}_k'(k z) = k \cdot f'(z) \cdot \frac{1}{k} = f'(z).
 $$
 
-![Figure 1.6: Universal proof showing why any rational fraction creates directly proportional Argand circles via Apollonius, pole-to-asymptote inversion, and 1:k conjugacy](../figures/fig_06_universal_any_rational_fraction_circles.svg)
+![Figure 1.6: Universal proof showing why every degree-1 rational fraction creates directly proportional Argand circles via Apollonius, pole-to-asymptote inversion, and 1:k conjugacy](../figures/fig_06_universal_any_rational_fraction_circles.svg)
 
-> **Figure 1.6:** Summary of all three universal circle generators for any rational fraction on $\Phi$ — Apollonius constant-ratio circles with Bezel-Barrier Tangent (left), pole-to-asymptote circle inversion with −2θ derivative arrow, and 1:k conjugacy (right).
+> **Figure 1.6:** Summary of all three universal circle generators for every non-degenerate degree-1 rational fraction on $\Phi$ — Apollonius constant-ratio circles with Bezel-Barrier Tangent (left), pole-to-asymptote circle inversion with −2θ derivative arrow, and 1:k conjugacy (right); higher-degree rational maps decompose via partial fractions into finite sums of these pole terms (Chapter 3, Section 3.4).
 
 ---
 
