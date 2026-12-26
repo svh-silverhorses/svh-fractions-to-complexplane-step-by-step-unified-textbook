@@ -1,10 +1,10 @@
 {
   "title": "SVH Unified Textbook & Research Paper: Rational Argand Clocks on Phi, Euler's Zeta(4) Fifth-Power Enumeration, and the 4,444-Clock Atlas",
-  "description": "Step-by-step mathematics textbook, verified 4,444-clock rational-expression catalog (11 classifications x 404 entries), hypergeometric Ch03 & 3D animation guides, and the companion research paper 'The Riemann-Zeta Spine of Rational Argand Clocks on Phi: Euler's zeta(4) Fifth-Power Enumeration, 2-Adic Parity Residuals, and the Transfinite Cardinality Ladder' (PDF, amsart LaTeX, GitHub Markdown, exact Mobius-inversion verifier through B = 100 giving 149,165,935,120 clocks, 17-row CSV, and 31 vector SVG figures), linked to Lean 4 + Mathlib4 kernel verification (AtlasAndTextbookLaws.lean, 0 sorryAx) in the companion SVH Synthesis archive.",
+  "description": "Step-by-step mathematics textbook, verified 4,444-clock degree-1 rational-expression catalog (11 classifications x 404 entries), hypergeometric Ch03 & 3D animation guides (v2026.12.26 precision edition enforcing degree-1-reducible scope for g(x) = A + K/(x - p), Ch03 Theorem 3.1 single-term 1F0 dichotomy including Newsvendor phi(x) and Bose-Einstein/Planck mu(t) vs. canonical split, Euclidean division + partial-fraction finite combinations for higher-degree rational maps, and repeated single-pole (d+1)Fd collapse conditions), and the companion research paper in Euler_Zeta4_Fifth_Power_Enumeration_Rational_Argand_Clocks/ ('The Riemann-Zeta Spine of Rational Argand Clocks on Phi: Euler's zeta(4) Fifth-Power Enumeration, 2-Adic Parity Residuals, and the Transfinite Cardinality Ladder', PDF, amsart LaTeX, GitHub Markdown, exact Mobius-inversion verifier through B = 100 giving 149,165,935,120 clocks, 17-row CSV, and 31 vector SVG figures), linked to Lean 4 + Mathlib4 kernel verification (AtlasAndTextbookLaws.lean, 0 sorryAx) in the companion SVH Synthesis archive.",
   "upload_type": "software",
   "license": "MIT",
-  "version": "2026.12.23.1",
-  "publication_date": "2026-12-23",
+  "version": "2026.12.26",
+  "publication_date": "2026-12-26",
   "creators": [
     {
       "name": "Pyles, Jonathan",
@@ -43,6 +43,12 @@
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25640972",
+      "relation": "isSupplementedBy",
+      "scheme": "doi",
+      "resource_type": "publication-article"
     }
   ],
   "access_right": "open"

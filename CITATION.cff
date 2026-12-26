@@ -6,16 +6,19 @@ authors:
   - family-names: Pyles
     given-names: Jonathan
     affiliation: "Independent Researcher, SVH — Silver Horses"
-version: "2026.12.23.1"
-doi: "10.5281/zenodo.25589062"
-date-released: "2026-12-23"
+version: "2026.12.26"
+doi: "10.5281/zenodo.25586301"
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
 url: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
 abstract: >-
   Step-by-step GitHub-native mathematics textbook, machine-verified 4,444-clock
-  critical-fractile atlas (11 classifications x 404 entries), hypergeometric Ch03
-  and 3D harmonic guides, and the companion research paper on the Riemann-zeta spine
+  degree-1 critical-fractile atlas (11 classifications x 404 entries), hypergeometric Ch03
+  (enforcing degree-1-reducible scope, Theorem 3.1 single-term 1F0 dichotomy including
+  Newsvendor and Bose-Einstein/Planck vs. canonical split, and partial-fraction decomposition
+  for higher-degree rational maps) and 3D harmonic guides, and the companion research paper
+  in Euler_Zeta4_Fifth_Power_Enumeration_Rational_Argand_Clocks/ on the Riemann-zeta spine
   of rational Argand clocks on Phi: proving Euler's zeta(4) fifth-power enumeration
   law (verified exactly through B = 100 giving 149,165,935,120 clocks), 2-adic parity
   residuals at k = 2, and the four-rung transfinite cardinality ladder linked to
